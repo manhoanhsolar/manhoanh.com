@@ -601,14 +601,17 @@ renderCats(); pick("all", false);
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
   const key=p=>(p.i||"").replace(/\D/g,"")||String(ALL.indexOf(p));
-  function open(k){
+  let SPEC=null;
+  async function open(k){
     const p=ALL.find(x=>key(x)===String(k)); if(!p) return;
     const m=document.getElementById("amy-modal"), b=document.getElementById("amy-mbody");
-    b.innerHTML=`<div class="amy-m"><div>${p.i?`<img src="dss/${p.i}" alt="${esc(p.n)}">`:""}</div><div>
+    const body=sp=>`<div class="amy-m"><div>${p.i?`<img src="dss/${p.i}" alt="${esc(p.n)}">`:""}</div><div>
       <h3>${esc(p.n)}</h3><div style="color:var(--muted);font-size:13.5px;margin-bottom:8px">${esc(p.g)}</div>
+      ${sp===null?"<p>Đang tải thông số…</p>":sp.length?`<ul>${sp.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"<p style=\"margin:10px 0\">Gọi hoặc Zalo để được tư vấn thông số chi tiết.</p>"}
       <div class="price">Giá: Liên hệ</div><div class="card-actions" style="margin-top:10px"><a class="btn btn-red" href="tel:0987576188">Gọi 0987 576 188</a>
       ${MO.zbtn("cam-"+k,p.n,"","Gửi Zalo")}</div>${MO.share("cam-"+k,p.n,"")}</div></div>`;
-    if(!m.open) m.showModal(); MO.opened("cam-"+k,p.n);
+    b.innerHTML=body(SPEC?(SPEC[k]||[]):null); if(!m.open) m.showModal(); MO.opened("cam-"+k,p.n);
+    if(!SPEC){try{SPEC=await fetch("dss-specs.json?v=20261202").then(r=>r.json());}catch(e){SPEC={};} if(m.open) b.innerHTML=body(SPEC[k]||[]);}
   }
   document.getElementById("dss-grid").addEventListener("click",e=>{const t=e.target.closest(".amy-pick"); if(t) open(t.dataset.k);});
   document.getElementById("dss-grid").addEventListener("keydown",e=>{const t=e.target.closest(".amy-pick"); if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault(); open(t.dataset.k);}});
@@ -621,7 +624,7 @@ renderCats(); pick("all", false);
       const media=p.i?`<img src="dss/${p.i}" alt="${esc(p.n)} – Mạnh Oanh Tuyên Quang" loading="lazy" width="500" height="500">`:svg(ICON("camera"));
       const k=key(p);
       return `<article class="card"><div class="thumb amy-pick" data-k="${k}" tabindex="0" role="button" aria-label="Xem ${esc(p.n)}">${media}<span class="tag">${esc(p.g)}</span></div>
-        <div class="card-body"><h3 class="sku amy-pick" data-k="${k}">${esc(p.n)}</h3><div class="price">Giá: Liên hệ</div>
+        <div class="card-body"><h3 class="sku amy-pick" data-k="${k}">${esc(p.n)}</h3><button class="amy-more-btn amy-pick" data-k="${k}" type="button">Xem thông số ›</button><div class="price">Giá: Liên hệ</div>
         <div class="card-actions"><a class="btn btn-red" href="tel:0987576188">Gọi</a>
         ${MO.zbtn("cam-"+k,p.n,"")}</div></div></article>`;}).join("");
     document.getElementById("dss-more").style.display=L.length>shown?"":"none";
