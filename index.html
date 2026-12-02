@@ -611,7 +611,7 @@ renderCats(); pick("all", false);
       <div class="price">Giá: Liên hệ</div><div class="card-actions" style="margin-top:10px"><a class="btn btn-red" href="tel:0987576188">Gọi 0987 576 188</a>
       ${MO.zbtn("cam-"+k,p.n,"","Gửi Zalo")}</div>${MO.share("cam-"+k,p.n,"")}</div></div>`;
     b.innerHTML=body(SPEC?(SPEC[k]||[]):null); if(!m.open) m.showModal(); MO.opened("cam-"+k,p.n);
-    if(!SPEC){try{SPEC=await fetch("dss-specs.json?v=20261202").then(r=>r.json());}catch(e){SPEC={};} if(m.open) b.innerHTML=body(SPEC[k]||[]);}
+    if(!SPEC){try{SPEC=await fetch("dss-specs.json?v=20261202b").then(r=>r.json());}catch(e){SPEC={};} if(m.open) b.innerHTML=body(SPEC[k]||[]);}
   }
   document.getElementById("dss-grid").addEventListener("click",e=>{const t=e.target.closest(".amy-pick"); if(t) open(t.dataset.k);});
   document.getElementById("dss-grid").addEventListener("keydown",e=>{const t=e.target.closest(".amy-pick"); if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault(); open(t.dataset.k);}});
