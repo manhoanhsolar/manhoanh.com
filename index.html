@@ -315,7 +315,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Cáp &amp; phụ kiện kết nối JASOZ</h2>
-        <p>Mạnh Oanh là đại lý JASOZ — cáp HDMI, DisplayPort, Type-C, USB, cáp mạng, hub, bộ chuyển đổi, card mạng, loa. Bấm vào sản phẩm để xem tính năng, thông số và giá từng loại.</p>
+        <p>Mạnh Oanh là đại lý JASOZ — cáp HDMI, DisplayPort, Type-C, USB, cáp mạng, hub, bộ chuyển đổi, card mạng, loa. Bấm vào sản phẩm để xem tính năng, thông số và giá từng loại. Giá niêm yết <b>chưa gồm VAT</b>.</p>
       </div>
       <div class="filters" id="jz-filters"></div>
       <div class="dss-search"><input id="jz-q" type="search" placeholder="Tìm mã hoặc tên, ví dụ: HDMI 8K, H118, Type-C…" aria-label="Tìm sản phẩm JASOZ"></div>
@@ -585,7 +585,7 @@ renderCats(); pick("all", false);
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
   const vnd=n=>n.toLocaleString("vi-VN")+"₫";
-  const priceTxt=p=>p.p?((p.px>p.p?"từ ":"")+vnd(p.p)):"Liên hệ";
+  const priceTxt=p=>p.p?((p.px>p.p?"từ ":"")+vnd(p.p)+' <small style="font-weight:400;color:var(--muted)">(chưa VAT)</small>'):"Liên hệ";
   const $=id=>document.getElementById(id);
   function list(){const k=norm(q.trim()); return ALL.filter(p=>(grp==="Tất cả"||p.g===grp)&&(!k||norm(p.n+" "+p.s).includes(k)));}
   function filters(){$("jz-filters").innerHTML=GROUPS.map(g=>`<button class="chip ${g===grp?"active":""}" data-g="${esc(g)}">${esc(g)}</button>`).join("");}
