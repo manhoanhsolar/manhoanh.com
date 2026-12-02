@@ -489,7 +489,7 @@ renderCats(); pick("all", false);
   document.getElementById("dss-q").addEventListener("input",e=>{q=e.target.value; shown=PAGE; render();});
   document.getElementById("dss-more").addEventListener("click",()=>{shown+=PAGE; render();});
   filters();
-  fetch("dss-products.json").then(r=>r.json()).then(d=>{ALL=d; render();}).catch(()=>{document.getElementById("dss-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
+  fetch("dss-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render();}).catch(()=>{document.getElementById("dss-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
 })();
 document.getElementById("yr").textContent = new Date().getFullYear();
 document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
