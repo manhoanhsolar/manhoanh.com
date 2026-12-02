@@ -209,7 +209,7 @@
     <nav id="nav">
       <ul>
         <li><a href="#san-pham">Sản phẩm</a></li>
-        <li><a href="#dss">Dahua – Imou</a></li>
+        <li><a href="#dss">Dahua – Imou – Pantum</a></li>
         <li><a href="#dich-vu">Dịch vụ</a></li>
         <li><a href="#gioi-thieu">Giới thiệu</a></li>
         <li><a href="#lien-he">Liên hệ</a></li>
@@ -270,11 +270,11 @@
   <section id="dss">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Camera Dahua, Imou &amp; thiết bị DSS</h2>
+        <h2>Camera Dahua, Imou, máy in Pantum &amp; thiết bị DSS</h2>
         <p>Mạnh Oanh là đại lý của DSS Việt Nam tại Tuyên Quang. Giá: <b>Liên hệ</b> — gọi hoặc Zalo 0987 576 188 để có báo giá theo ngày.</p>
       </div>
       <div class="filters" id="dss-filters"></div>
-      <div class="dss-search"><input id="dss-q" type="search" placeholder="Tìm mã hoặc tên sản phẩm, ví dụ: IPC-HFW, Imou, switch…" aria-label="Tìm sản phẩm DSS"></div>
+      <div class="dss-search"><input id="dss-q" type="search" placeholder="Tìm mã hoặc tên sản phẩm, ví dụ: IPC-HFW, Imou, Pantum, switch…" aria-label="Tìm sản phẩm DSS"></div>
       <p class="dss-count" id="dss-count"></p>
       <div class="grid" id="dss-grid"></div>
       <div style="text-align:center;margin-top:22px"><button class="btn btn-line" id="dss-more" type="button">Xem thêm sản phẩm</button></div>
@@ -469,7 +469,7 @@ renderCats(); pick("all", false);
 /* ===== Sản phẩm DSS (Dahua, Imou, TP-Link…) – dữ liệu trong dss-products.json, ảnh trong thư mục dss/ ===== */
 (function(){
   const PAGE=24; let ALL=[], grp="Tất cả", q="", shown=PAGE;
-  const GROUPS=["Tất cả","Camera Dahua","Camera Imou Wi-Fi","Đầu ghi hình","Thiết bị mạng","Smarthome, chuông hình, kiểm soát","Phụ kiện, thẻ nhớ, ổ cứng"];
+  const GROUPS=["Tất cả","Camera Dahua","Camera Imou Wi-Fi","Đầu ghi hình","Thiết bị mạng","Smarthome, chuông hình, kiểm soát","Phụ kiện, thẻ nhớ, ổ cứng","Máy in Pantum"];
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
   function list(){const k=norm(q.trim()); return ALL.filter(p=>(grp==="Tất cả"||p.g===grp)&&(!k||norm(p.n).includes(k)));}
