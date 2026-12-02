@@ -97,7 +97,7 @@ def page(title, desc, canon, body, img="", ld=None):
 <header><div class="w hd"><a class="brand" href="/"><img src="/logo-512.jpg" alt="Logo Mạnh Oanh"><span>MẠNH OANH<small>Thiết bị công nghệ Tuyên Quang</small></span></a>
 <a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a></div></header><main class="w">{body}</main>
 <footer><div class="w"><b>Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh</b><br>Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang · Mở cửa 7:30–22:00 hằng ngày<br>
-Điện thoại / Zalo: <a href="tel:{PHONE}">0987 576 188</a> · <a href="tel:{PHONE2}">0968 187 531</a> · MST 5000827751<br><a href="/">Về trang chủ manhoanh.com</a> · <a href="/danh-muc/">Tất cả danh mục</a></div></footer></body></html>"""
+Điện thoại / Zalo: <a href="tel:{PHONE}">0987 576 188</a> · <a href="tel:{PHONE2}">0968 187 531</a> · MST 5000827751<br><a href="/">Về trang chủ manhoanh.com</a> · <a href="/danh-muc/">Tất cả danh mục</a> · <a href="/tu-van/">Tư vấn</a></div></footer></body></html>"""
 
 ORG = {"@type": "Organization", "name": "Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh", "url": SITE + "/", "telephone": "+84987576188"}
 
@@ -167,10 +167,92 @@ for sec in dict.fromkeys(c[0] for c in cats_html):
     body += f"<h2>{E(sec)}</h2><ul>" + "".join(f'<li><a href="/danh-muc/{c[2]}/">{E(c[1])}</a> ({c[3]})</li>' for c in cats_html if c[0] == sec) + "</ul>"
 write("danh-muc/index.html", page("Danh mục sản phẩm | Mạnh Oanh Tuyên Quang", "Toàn bộ danh mục sản phẩm của Mạnh Oanh Tuyên Quang: camera, máy in, phụ kiện, camera ô tô, điện mặt trời.", SITE + "/danh-muc/", body))
 
+
+# ---- bài viết tư vấn (tools/bai-viet/*.md) ----
+def inline(t):
+    t = E(t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    return re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', t)
+
+def md(src):
+    out, lines, i = [], src.strip().split("\n"), 0
+    while i < len(lines):
+        l = lines[i].rstrip()
+        if not l: i += 1; continue
+        if l.startswith("## "): out.append(f"<h2>{inline(l[3:])}</h2>"); i += 1; continue
+        if l.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                c = [x.strip() for x in lines[i].strip().strip("|").split("|")]
+                if not all(re.fullmatch(r"-+", x) for x in c): rows.append(c)
+                i += 1
+            out.append('<table class="t"><tr>' + "".join(f"<th>{inline(x)}</th>" for x in rows[0]) + "</tr>" +
+                       "".join("<tr>" + "".join(f"<td>{inline(x)}</td>" for x in r) + "</tr>" for r in rows[1:]) + "</table>")
+            continue
+        m = re.match(r"(- |\d+\. )", l)
+        if m:
+            tag = "ul" if l.startswith("- ") else "ol"; items_ = []
+            while i < len(lines) and re.match(r"(- |\d+\. )", lines[i]):
+                items_.append(re.sub(r"^(- |\d+\. )", "", lines[i].rstrip())); i += 1
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items_) + f"</{tag}>"); continue
+        para = []
+        while i < len(lines) and lines[i].strip() and not re.match(r"(## |\||- |\d+\. )", lines[i]):
+            para.append(lines[i].strip()); i += 1
+        out.append(f"<p>{inline(' '.join(para))}</p>")
+    return "\n".join(out)
+
+arts = []
+AD = os.path.join(ROOT, "tools", "bai-viet")
+if os.path.isdir(AD):
+    for f in sorted(os.listdir(AD)):
+        if not f.endswith(".md"): continue
+        head, body_md = open(os.path.join(AD, f), encoding="utf-8").read().split("\n---\n", 1)
+        meta = dict(x.split(": ", 1) for x in head.strip().split("\n"))
+        arts.append(dict(slug=re.sub(r"^\d+-", "", f[:-3]), title=meta["title"], desc=meta["desc"],
+                         cats=[c.strip() for c in meta.get("cats", "").split(",") if c.strip()], body=md(body_md)))
+ART_CSS = "<style>.art{background:#fff;border:1px solid #eee;border-radius:16px;padding:24px 28px;max-width:820px}.art p,.art li{font-size:16.5px}.art h2{margin-top:28px}table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}table.t th,table.t td{border:1px solid #e5e5e5;padding:8px;text-align:left}table.t th{background:#f6f6f6}.cta{background:#fff5f6;border:1px solid #f3c4cb;border-radius:12px;padding:16px;margin:22px 0}</style>"
+bycat = {}
+for it in items: bycat.setdefault(it["cat_slug"], []).append(it)
+for a in arts:
+    url = f"{SITE}/tu-van/{a['slug']}/"
+    rel = []
+    for c in a["cats"]:
+        pool = sorted(bycat.get(c, []), key=lambda x: (not x["img"], not x["price"]))
+        rel += pool[:3]
+    rel = rel[:8]
+    others = "".join(f'<li><a href="/tu-van/{o["slug"]}/">{E(o["title"])}</a></li>' for o in arts if o is not a)
+    catl = " · ".join(f'<a href="/danh-muc/{c}/">{E(bycat[c][0]["group"])}</a>' for c in a["cats"] if c in bycat)
+    body = f"""{ART_CSS}<div class="crumb"><a href="/">Trang chủ</a> › <a href="/tu-van/">Tư vấn</a> › {E(a['title'])}</div>
+<article class="art"><h1>{E(a['title'])}</h1><div class="note">Mạnh Oanh Tuyên Quang · Cập nhật {datetime.date.today().strftime('%d/%m/%Y')}</div>
+{a['body']}
+<div class="cta"><b>Cần tư vấn hoặc báo giá?</b><br>Gọi <a href="tel:{PHONE}">0987 576 188</a> hoặc <a href="https://zalo.me/{PHONE}" target="_blank" rel="noopener">nhắn Zalo</a>. Cửa hàng Số 38 Quang Trung, P. Minh Xuân, Tuyên Quang, mở cửa 7:30–22:00.</div>
+<p class="note">Xem danh mục: {catl}</p></article>
+<h2>Sản phẩm liên quan</h2><div class="grid">{''.join(card(x) for x in rel)}</div>
+<h2>Bài tư vấn khác</h2><ul>{others}</ul>"""
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"],
+           "datePublished": TODAY, "dateModified": TODAY, "author": ORG, "publisher": ORG, "mainEntityOfPage": url,
+           "image": SITE + "/mat-tien-manh-oanh.jpg", "inLanguage": "vi"},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": SITE + "/"},
+              {"@type": "ListItem", "position": 2, "name": "Tư vấn", "item": SITE + "/tu-van/"},
+              {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}]
+    write(f"tu-van/{a['slug']}/index.html", page(a["title"] + " | Mạnh Oanh", a["desc"], url, body, "", ld).replace('content="product"', 'content="article"'))
+if arts:
+    lst = "".join(f'<li><a href="/tu-van/{a["slug"]}/"><b>{E(a["title"])}</b></a><br><span class="note">{E(a["desc"])}</span></li>' for a in arts)
+    write("tu-van/index.html", page("Tư vấn, kinh nghiệm chọn thiết bị | Mạnh Oanh Tuyên Quang",
+          "Bài tư vấn của Mạnh Oanh Tuyên Quang: điện mặt trời, camera giám sát, máy in, máy chiếu, định vị GPS.", SITE + "/tu-van/",
+          f'<div class="crumb"><a href="/">Trang chủ</a> › Tư vấn</div><h1>Tư vấn, kinh nghiệm chọn thiết bị</h1><ul class="sp" style="font-size:16px">{lst}</ul>'))
+    cards = "".join(f'<a class="tv-card" href="/tu-van/{a["slug"]}/"><b>{E(a["title"])}</b><span>{E(a["desc"][:120])}…</span></a>' for a in arts)
+    ip = os.path.join(OUT, "index.html"); h = open(ip, encoding="utf-8").read()
+    sec = f"""<section id="tu-van"><div class="wrap"><div class="sec-head"><h2>Tư vấn, kinh nghiệm</h2><p>Kinh nghiệm chọn thiết bị từ kỹ thuật Mạnh Oanh. <a href="/tu-van/">Xem tất cả bài viết</a></p></div>
+<style>.tv-grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}}.tv-card{{display:block;background:#fff;border:1px solid #eee;border-radius:14px;padding:16px;text-decoration:none;color:inherit}}.tv-card b{{display:block;color:#c8102e;margin-bottom:6px;line-height:1.35}}.tv-card span{{font-size:14px;color:#666}}@media(max-width:860px){{.tv-grid{{grid-template-columns:1fr}}}}</style>
+<div class="tv-grid">{cards}</div></div></section>"""
+    open(ip, "w", encoding="utf-8").write(h.replace("<!--TU-VAN-->", sec))
+
 # ---- sitemap + robots ----
-urls = [SITE + "/", SITE + "/danh-muc/"] + [f"{SITE}/danh-muc/{c[2]}/" for c in cats_html] + [it["url"] for it in items]
+urls = [SITE + "/", SITE + "/danh-muc/", SITE + "/tu-van/"] + [f"{SITE}/tu-van/{a['slug']}/" for a in arts] + [f"{SITE}/danh-muc/{c[2]}/" for c in cats_html] + [it["url"] for it in items]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 open(os.path.join(OUT, ".nojekyll"), "w").close()
-print(f"Đã tạo {len(items)} trang sản phẩm, {len(cats_html)} trang danh mục, sitemap {len(urls)} địa chỉ.")
+print(f"Đã tạo {len(items)} trang sản phẩm, {len(cats_html)} trang danh mục, {len(arts)} bài tư vấn, sitemap {len(urls)} địa chỉ.")
