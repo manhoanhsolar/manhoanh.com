@@ -19,6 +19,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 tools/build_pages.py
+      - name: Kiểm thử bản dựng
+        run: python3 tools/check_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
