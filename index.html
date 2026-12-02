@@ -181,6 +181,7 @@
     .hero .wrap,.contact{grid-template-columns:1fr}
     footer .wrap{grid-template-columns:1fr}
   }
+  @media (min-width:1241px){ nav li.nav-x{display:none} }
   @media (max-width:1240px){
     nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line)}
     nav.open{display:block}
@@ -248,8 +249,9 @@
         <li><a href="#van-phong">Văn phòng</a></li>
         <li><a href="#phu-kien">Phụ kiện điện tử</a></li>
         <li><a href="#camera-o-to">Camera ô tô</a></li>
-        <li><a href="#dich-vu">Dịch vụ</a></li>
-        <li><a href="#gioi-thieu">Giới thiệu</a></li>
+        <li><a href="#dien-mat-troi">Điện mặt trời</a></li>
+        <li class="nav-x"><a href="#dich-vu">Dịch vụ</a></li>
+        <li class="nav-x"><a href="#gioi-thieu">Giới thiệu</a></li>
         <li><a href="#lien-he">Liên hệ</a></li>
       </ul>
     </nav>
@@ -356,6 +358,19 @@
       <p class="dss-count" id="nv-count"></p>
       <div class="grid" id="nv-grid"></div>
       <div style="text-align:center;margin-top:22px"><button class="btn btn-line" id="nv-more" type="button">Xem thêm sản phẩm</button></div>
+    </div>
+  </section>
+  <section id="dien-mat-troi">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Điện năng lượng mặt trời</h2>
+        <p>Inverter hòa lưới, inverter hybrid lưu trữ, tấm pin, pin lithium, tủ lưu trữ, cáp DC, phụ kiện và đèn năng lượng mặt trời. Khảo sát, thiết kế, lắp đặt trọn gói tại Tuyên Quang. Bấm vào sản phẩm để xem tính năng, thông số.</p>
+      </div>
+      <div class="filters" id="sl-filters"></div>
+      <div class="dss-search"><input id="sl-q" type="search" placeholder="Tìm mã hoặc tên, ví dụ: Solis 5kW, hybrid, tấm pin 650W…" aria-label="Tìm thiết bị điện mặt trời"></div>
+      <p class="dss-count" id="sl-count"></p>
+      <div class="grid" id="sl-grid"></div>
+      <div style="text-align:center;margin-top:22px"><button class="btn btn-line" id="sl-more" type="button">Xem thêm sản phẩm</button></div>
     </div>
   </section>
   <dialog id="amy-modal"><button class="amy-x" type="button" aria-label="Đóng">×</button><div id="amy-mbody"></div></dialog>
@@ -517,7 +532,7 @@ const zaloMsg = name => "https://zalo.me/0987576188";
 /* ===== Link riêng cho từng sản phẩm: manhoanh.com/?sp=<mã>. Khách mở link -> hiện đúng sản phẩm; nút Zalo sao chép tên + link rồi mở chat Zalo của cửa hàng ===== */
 const MO=(function(){
   const SITE="https://manhoanh.com/", ZALO="https://zalo.me/0987576188";
-  const SEC={cam:"camera-giam-sat",vp:"van-phong",pk:"phu-kien",xe:"camera-o-to"}, OLD={dss:"cam",amy:"vp",jz:"pk",nv:"xe"};
+  const SEC={cam:"camera-giam-sat",vp:"van-phong",pk:"phu-kien",xe:"camera-o-to",sl:"dien-mat-troi"}, OLD={dss:"cam",amy:"vp",jz:"pk",nv:"xe"};
   const reg={}; let pending=new URLSearchParams(location.search).get("sp")||(location.hash.match(/sp=([\w-]+)/)||[])[1]||"";
   {const m=pending.match(/^(\w+)-(.*)$/); if(m&&OLD[m[1]]) pending=OLD[m[1]]+"-"+m[2];}
   const baseTitle=document.title;
@@ -745,6 +760,48 @@ renderCats(); pick("all", false);
   $("nv-more").addEventListener("click",()=>{shown+=PAGE; render();});
   filters();
   fetch("navicom-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("xe",open);}).catch(()=>{$("nv-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
+})();
+/* ===== Điện mặt trời ===== */
+(function(){
+  const PAGE=24; let ALL=[], SPEC=null, grp="Tất cả", q="", shown=PAGE;
+  const GROUPS=["Tất cả","Inverter hòa lưới","Inverter hybrid, lưu trữ","Tấm pin mặt trời","Pin lithium, tủ lưu trữ","Cáp, phụ kiện, tủ điện","Đèn năng lượng mặt trời"];
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+  const vnd=n=>n.toLocaleString("vi-VN")+"₫";
+  const priceTxt=p=>p.p?vnd(p.p)+(p.c?`<span class="jz-old">${vnd(p.c)}</span>`:""):"Liên hệ";
+  const $=id=>document.getElementById(id);
+  function list(){const k=norm(q.trim()); return ALL.filter(p=>(grp==="Tất cả"||p.g===grp)&&(!k||norm(p.n).includes(k)));}
+  function filters(){$("sl-filters").innerHTML=GROUPS.map(g=>`<button class="chip ${g===grp?"active":""}" data-g="${esc(g)}">${esc(g)}</button>`).join("");}
+  function render(){
+    const L=list(), V=L.slice(0,shown);
+    $("sl-count").textContent=L.length+" sản phẩm";
+    $("sl-grid").innerHTML=V.map(p=>{
+      const media=p.i?`<img src="solar/${p.i}" alt="${esc(p.n)} – Mạnh Oanh Tuyên Quang" loading="lazy" width="480" height="480">`:svg(ICON("solar"));
+      return `<article class="card"><div class="thumb amy-pick" data-id="${p.id}" tabindex="0" role="button" aria-label="Xem chi tiết ${esc(p.n)}">${media}<span class="tag">${esc(p.g)}</span></div>
+        <div class="card-body"><h3 class="sku amy-pick" data-id="${p.id}">${esc(p.n)}</h3><button class="amy-more-btn amy-pick" data-id="${p.id}" type="button">Xem tính năng, thông số ›</button><div class="price">Giá: ${priceTxt(p)}</div>
+        <div class="card-actions"><a class="btn btn-red" href="tel:0987576188">Gọi</a>
+        ${MO.zbtn("sl-"+p.id,p.n,(p.p?vnd(p.p):""))}</div></div></article>`;}).join("");
+    $("sl-more").style.display=L.length>shown?"":"none";
+  }
+  async function open(id){
+    const p=ALL.find(x=>String(x.id)===String(id)); if(!p) return;
+    const m=$("amy-modal"), b=$("amy-mbody");
+    const body=sp=>{
+      const desc=sp===null?"<p>Đang tải…</p>":(sp.d&&sp.d.length?`<ul>${sp.d.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"<p style=\"margin:10px 0\">Gọi hoặc Zalo để được tư vấn thông số, thiết kế hệ thống.</p>");
+      return `<div class="amy-m"><div>${p.i?`<img src="solar/${p.i}" alt="${esc(p.n)}">`:""}</div><div>
+      <h3>${esc(p.n)}</h3><div class="price">Giá: ${priceTxt(p)}</div>${desc}
+      <div class="card-actions" style="margin-top:10px"><a class="btn btn-red" href="tel:0987576188">Gọi 0987 576 188</a>
+      ${MO.zbtn("sl-"+p.id,p.n,(p.p?vnd(p.p):""),"Gửi Zalo")}</div>${MO.share("sl-"+p.id,p.n,(p.p?vnd(p.p):""))}</div></div>`;};
+    b.innerHTML=body(SPEC?(SPEC[p.id]||{}):null); if(!m.open) m.showModal(); MO.opened("sl-"+p.id,p.n);
+    if(!SPEC){try{SPEC=await fetch("solar-specs.json?v=20261202").then(r=>r.json());}catch(e){SPEC={};} if(m.open) b.innerHTML=body(SPEC[p.id]||{});}
+  }
+  $("sl-grid").addEventListener("click",e=>{const t=e.target.closest(".amy-pick"); if(t) open(t.dataset.id);});
+  $("sl-grid").addEventListener("keydown",e=>{const t=e.target.closest(".amy-pick"); if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault(); open(t.dataset.id);}});
+  $("sl-filters").addEventListener("click",e=>{const b=e.target.closest("[data-g]"); if(!b)return; grp=b.dataset.g; shown=PAGE; filters(); render();});
+  $("sl-q").addEventListener("input",e=>{q=e.target.value; shown=PAGE; render();});
+  $("sl-more").addEventListener("click",()=>{shown+=PAGE; render();});
+  filters();
+  fetch("solar-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("sl",open);}).catch(()=>{$("sl-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
 })();
 document.getElementById("yr").textContent = new Date().getFullYear();
 document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
