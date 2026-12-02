@@ -254,6 +254,32 @@ if arts:
 urls = [SITE + "/", SITE + "/danh-muc/", SITE + "/tu-van/"] + [f"{SITE}/tu-van/{a['slug']}/" for a in arts] + [f"{SITE}/danh-muc/{c[2]}/" for c in cats_html] + [it["url"] for it in items]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+INDEXNOW_KEY = "f14e740b4632dbf9741376f7c607a0ef"
+write("robots.txt", "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Bingbot", "Googlebot"])
+      + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
+# danh sách URL quan trọng để báo IndexNow (Bing, ChatGPT dùng chỉ mục Bing)
+write("indexnow-urls.txt", "\n".join(urls[:3 + len(arts) + len(cats_html)]) + "\n")
+# llms.txt: tóm tắt cho các trợ lý AI
+cat_lines = "\n".join(f"- [{c[1]}]({SITE}/danh-muc/{c[2]}/): {c[3]} sản phẩm ({c[0]})" for c in cats_html)
+art_lines = "\n".join(f"- [{a['title']}]({SITE}/tu-van/{a['slug']}/): {a['desc']}" for a in arts)
+write("llms.txt", f"""# Mạnh Oanh – Thiết bị công nghệ Tuyên Quang
+
+> Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh (MST 5000827751), cửa hàng tại Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang. Bán và lắp đặt tận nơi camera giám sát (Dahua, Imou), điện năng lượng mặt trời (tấm pin, inverter hòa lưới, hybrid, pin lưu trữ lithium), máy in, mực in, máy chiếu, máy scan, máy chấm công, máy tính, linh kiện, thiết bị mạng, phụ kiện cáp, camera hành trình và định vị GPS ô tô. Mở cửa 7:30–22:00 hằng ngày. Điện thoại/Zalo: 0987 576 188, 0968 187 531.
+
+Khu vực phục vụ: lắp đặt tận nơi tại tỉnh Tuyên Quang; khách ngoài tỉnh liên hệ để được báo giá giao hàng. Có xuất hóa đơn VAT cho cơ quan, doanh nghiệp. Tổng cộng {len(items)} sản phẩm, mỗi sản phẩm có trang riêng kèm thông số và giá (nếu có).
+
+## Trang chính
+- [Trang chủ]({SITE}/)
+- [Tất cả danh mục]({SITE}/danh-muc/)
+- [Bài tư vấn]({SITE}/tu-van/)
+- [Sơ đồ trang web]({SITE}/sitemap.xml)
+
+## Danh mục sản phẩm
+{cat_lines}
+
+## Bài tư vấn
+{art_lines}
+""")
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 print(f"Đã tạo {len(items)} trang sản phẩm, {len(cats_html)} trang danh mục, {len(arts)} bài tư vấn, sitemap {len(urls)} địa chỉ.")
