@@ -117,7 +117,8 @@
   .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.15s}
   .card:hover{box-shadow:0 10px 26px rgba(0,0,0,.07)}
   .thumb{aspect-ratio:4/3;background:#f3f3f4;display:flex;align-items:center;justify-content:center;position:relative}
-  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb img{width:100%;height:100%;object-fit:contain;background:#fff;padding:6px}
+  .thumb:has(img){background:#fff}
   .thumb svg{width:64px;height:64px;stroke:#b8b8bd}
   .tag{position:absolute;top:10px;left:10px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
   .card-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -387,8 +388,9 @@ const PRODUCTS = [
   {cat:"may-tinh", name:"Ổ cứng SSD, RAM nâng cấp", desc:"Nâng cấp máy cũ chạy nhanh lại, lắp đặt tại cửa hàng.", img:""},
 
   {cat:"camera", name:"Trọn gói camera gia đình", desc:"2–4 mắt camera, đầu ghi, xem qua điện thoại; khảo sát miễn phí.", img:""},
-  {cat:"camera", name:"Camera Wifi trong nhà", desc:"Đàm thoại 2 chiều, xoay 360°, xem con nhỏ, người già.", img:""},
-  {cat:"camera", name:"Camera ngoài trời có màu ban đêm", desc:"Chống nước, hình ảnh rõ cả khi trời tối.", img:""},
+  {cat:"camera", name:"Camera Wifi trong nhà", desc:"Đàm thoại 2 chiều, xoay 360°, xem con nhỏ, người già. Ảnh: EZVIZ C6N G1 4K.", img:"ezviz-c6n-g1-4k.jpg"},
+  {cat:"camera", name:"Camera ngoài trời có màu ban đêm", desc:"Chống nước, hình ảnh rõ cả khi trời tối. Ảnh: EZVIZ H3C 3K.", img:"ezviz-h3c-3k.jpg"},
+  {cat:"camera", name:"Camera Wifi ngoài trời xoay 360°", desc:"Quay quét toàn cảnh sân, cổng, kho bãi; xem qua điện thoại. Ảnh: EZVIZ C8C 2K⁺.", img:"ezviz-c8c-2k.jpg"},
   {cat:"camera", name:"Hệ thống camera cửa hàng, nhà xưởng", desc:"Hikvision, Dahua; thiết kế theo mặt bằng, đi dây gọn.", img:""},
   {cat:"camera", name:"Đầu ghi hình, ổ cứng lưu trữ", desc:"Lưu trữ dài ngày, xem lại dễ dàng.", img:""},
 
