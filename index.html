@@ -11,14 +11,14 @@
 <meta property="og:description" content="Máy tính, camera giám sát, máy in, định vị ô tô tại Tuyên Quang. Gọi/Zalo 0987 576 188.">
 <meta property="og:url" content="https://manhoanh.com/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://manhoanh.com/logo-512.jpg">
+<meta property="og:image" content="https://manhoanh.com/mat-tien-manh-oanh.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": ["ComputerStore", "ElectronicsStore"],
   "name": "Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh",
   "logo": "https://manhoanh.com/logo-512.jpg",
-  "image": "https://manhoanh.com/logo-512.jpg",
+  "image": "https://manhoanh.com/mat-tien-manh-oanh.jpg",
   "url": "https://manhoanh.com/",
   "telephone": "+84987576188",
   "taxID": "5000827751",
@@ -50,9 +50,13 @@
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
   .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* top bar */
   .topbar{background:var(--ink);color:#ddd;font-size:13px}
   .topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
   .topbar b{color:#fff}
+
+  /* header */
   header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
   .brand{display:flex;align-items:center;gap:10px}
@@ -69,6 +73,8 @@
   .btn-zalo{background:#0068ff;color:#fff}
   .btn-zalo:hover{background:#0052cc}
   .menu-toggle{display:none;background:none;border:0;font-size:26px;cursor:pointer}
+
+  /* hero */
   .hero{background:linear-gradient(135deg,#fff 0%,#fff4f5 100%);border-bottom:1px solid var(--line)}
   .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
   .eyebrow{display:inline-block;background:#fde7ea;color:var(--red);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:14px}
@@ -81,17 +87,28 @@
   .hero-card li{list-style:none;display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
   .hero-card li:last-child{border-bottom:0}
   .tick{color:var(--red);font-weight:800}
+  .hero-photo{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.14);background:#eee}
+  .hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .hero-photo figcaption{background:#fff;font-size:13.5px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}
+  .usp{list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:22px;font-size:14.5px}
+  .usp li{display:flex;gap:6px}
+
+  /* sections */
   section{padding:64px 0}
   .sec-head{text-align:center;max-width:720px;margin:0 auto 34px}
   .sec-head h2{font-size:30px;margin-bottom:8px}
   .sec-head p{color:var(--muted)}
   .alt{background:var(--bg)}
+
+  /* categories */
   .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
   .cat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 16px;text-align:center;cursor:pointer;transition:.15s}
   .cat:hover{border-color:var(--red);transform:translateY(-2px)}
   .cat svg{width:46px;height:46px;margin:0 auto 10px;stroke:var(--red)}
   .cat h3{font-size:16px;margin-bottom:4px}
   .cat p{font-size:13px;color:var(--muted)}
+
+  /* products */
   .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
   .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;cursor:pointer}
   .chip.active,.chip:hover{border-color:var(--red);color:var(--red);background:#fff4f5}
@@ -108,15 +125,21 @@
   .price{font-weight:800;color:var(--red);font-size:16px;margin:4px 0 8px}
   .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .card-actions .btn{padding:9px 10px;font-size:14px}
+
+  /* services */
   .services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
   .svc h3{font-size:17px;margin-bottom:8px}
   .svc ul{padding-left:18px;color:var(--muted);font-size:14.5px}
+
+  /* why */
   .why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .why div{text-align:center;padding:10px}
   .why b{display:block;font-size:17px;margin:8px 0 4px}
   .why p{color:var(--muted);font-size:14.5px}
   .why .num{font-size:30px;font-weight:800;color:var(--red)}
+
+  /* contact */
   .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:stretch}
   .contact-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
   .contact-box h3{font-size:20px;margin-bottom:14px}
@@ -124,17 +147,21 @@
   .contact-box .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
   .map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:340px}
   .map iframe{width:100%;height:100%;min-height:340px;border:0}
+
   footer{background:var(--ink);color:#c9c9cc;font-size:14px;padding:36px 0 90px}
   footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
   footer h4{color:#fff;margin-bottom:10px}
   footer li{list-style:none;padding:3px 0}
   footer a:hover{color:#fff}
   .copy{text-align:center;color:#8a8a8f;font-size:13px;margin-top:26px}
+
+  /* floating buttons */
   .float{position:fixed;right:16px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:60}
   .float a{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
   .float .f-call{background:var(--red)}
   .float .f-zalo{background:#0068ff}
   .float svg{width:24px;height:24px;fill:#fff}
+
   @media (max-width:1000px){
     .cats{grid-template-columns:repeat(3,1fr)}
     .grid,.services,.why{grid-template-columns:repeat(2,1fr)}
@@ -196,17 +223,17 @@
           <a class="btn btn-zalo" href="https://zalo.me/0987576188" target="_blank" rel="noopener">Nhắn Zalo báo giá</a>
           <a class="btn btn-line" href="#san-pham">Xem sản phẩm</a>
         </div>
-      </div>
-      <div class="hero-card">
-        <h3>Vì sao khách Tuyên Quang chọn Mạnh Oanh</h3>
-        <ul>
-          <li><span class="tick">✓</span> Cửa hàng tại 38 Quang Trung, trung tâm Minh Xuân</li>
-          <li><span class="tick">✓</span> Mở cửa 7:30–22:00 tất cả các ngày</li>
-          <li><span class="tick">✓</span> Xuất hóa đơn VAT cho cá nhân, doanh nghiệp, cơ quan</li>
-          <li><span class="tick">✓</span> Khảo sát, lắp đặt và bảo hành tận nơi</li>
+        <ul class="usp">
+          <li><span class="tick">✓</span> Mở cửa 7:30–22:00 mỗi ngày</li>
+          <li><span class="tick">✓</span> Hóa đơn VAT đầy đủ</li>
+          <li><span class="tick">✓</span> Lắp đặt, bảo hành tận nơi</li>
           <li><span class="tick">✓</span> Camera Hikvision, Dahua chính hãng</li>
         </ul>
       </div>
+      <figure class="hero-photo">
+        <img src="mat-tien-manh-oanh.jpg" alt="Mặt tiền cửa hàng Mạnh Oanh – Số 38 Quang Trung, Minh Xuân, Tuyên Quang" width="1400" height="1050" fetchpriority="high">
+        <figcaption>Cửa hàng Mạnh Oanh – Số 38 Quang Trung, phường Minh Xuân, Tuyên Quang</figcaption>
+      </figure>
     </div>
   </section>
 
