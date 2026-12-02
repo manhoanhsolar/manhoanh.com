@@ -64,7 +64,8 @@
   .brand img{height:48px;width:48px;border-radius:50%}
   .brand-text{font-weight:800;font-size:20px;letter-spacing:.5px;color:var(--red);line-height:1.1}
   .brand-text small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:0}
-  nav ul{display:flex;gap:22px;list-style:none;font-weight:600;font-size:15px}
+  nav ul{display:flex;gap:16px;list-style:none;font-weight:600;font-size:14.5px}
+  nav a,.header-cta,.brand-text,.brand-text small{white-space:nowrap}
   nav a:hover{color:var(--red)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:700;font-size:15px;border:2px solid transparent;cursor:pointer;transition:.15s}
   .btn-red{background:var(--red);color:#fff}
@@ -176,6 +177,13 @@
     .hero .wrap,.contact{grid-template-columns:1fr}
     footer .wrap{grid-template-columns:1fr}
   }
+  @media (max-width:1240px){
+    nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line)}
+    nav.open{display:block}
+    nav ul{flex-direction:column;gap:0;padding:8px 20px}
+    nav li a{display:block;padding:10px 0}
+    .menu-toggle{display:block}
+  }
   @media (max-width:760px){
     nav{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line)}
     nav.open{display:block}
@@ -227,6 +235,7 @@
         <li><a href="#dss">Camera DSS</a></li>
         <li><a href="#amy">Văn phòng</a></li>
         <li><a href="#jasoz">Phụ kiện điện tử</a></li>
+        <li><a href="#navicom">Camera ô tô</a></li>
         <li><a href="#dich-vu">Dịch vụ</a></li>
         <li><a href="#gioi-thieu">Giới thiệu</a></li>
         <li><a href="#lien-he">Liên hệ</a></li>
@@ -322,6 +331,19 @@
       <p class="dss-count" id="jz-count"></p>
       <div class="grid" id="jz-grid"></div>
       <div style="text-align:center;margin-top:22px"><button class="btn btn-line" id="jz-more" type="button">Xem thêm sản phẩm</button></div>
+    </div>
+  </section>
+  <section id="navicom">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Camera hành trình, camera ô tô &amp; định vị NAVICOM</h2>
+        <p>Mạnh Oanh là đại lý NAVICOM — camera hành trình, camera nghị định 10, camera giám sát xe khách, xe tải, container, định vị GPS. Bấm vào sản phẩm để xem tính năng, thông số. Lắp đặt tận nơi tại Tuyên Quang.</p>
+      </div>
+      <div class="filters" id="nv-filters"></div>
+      <div class="dss-search"><input id="nv-q" type="search" placeholder="Tìm mã hoặc tên, ví dụ: D4K, nghị định 10, xe tải…" aria-label="Tìm sản phẩm NAVICOM"></div>
+      <p class="dss-count" id="nv-count"></p>
+      <div class="grid" id="nv-grid"></div>
+      <div style="text-align:center;margin-top:22px"><button class="btn btn-line" id="nv-more" type="button">Xem thêm sản phẩm</button></div>
     </div>
   </section>
   <dialog id="amy-modal"><button class="amy-x" type="button" aria-label="Đóng">×</button><div id="amy-mbody"></div></dialog>
@@ -620,6 +642,49 @@ renderCats(); pick("all", false);
   $("jz-more").addEventListener("click",()=>{shown+=PAGE; render();});
   filters();
   fetch("jasoz-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render();}).catch(()=>{$("jz-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
+})();
+/* ===== Sản phẩm NAVICOM – navicom-products.json (giá) + navicom-specs.json (nổi bật h, mô tả d) ===== */
+(function(){
+  const PAGE=24; let ALL=[], SPEC=null, grp="Tất cả", q="", shown=PAGE;
+  const GROUPS=["Tất cả","Camera hành trình","Camera nghị định 10","Camera giám sát ô tô","Camera lùi, màn hình","Định vị GPS","Phụ kiện"];
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+  const vnd=n=>n.toLocaleString("vi-VN")+"₫";
+  const priceTxt=p=>p.p?vnd(p.p)+(p.c?`<span class="jz-old">${vnd(p.c)}</span>`:""):"Liên hệ";
+  const $=id=>document.getElementById(id);
+  function list(){const k=norm(q.trim()); return ALL.filter(p=>(grp==="Tất cả"||p.g===grp)&&(!k||norm(p.n+" "+p.s).includes(k)));}
+  function filters(){$("nv-filters").innerHTML=GROUPS.map(g=>`<button class="chip ${g===grp?"active":""}" data-g="${esc(g)}">${esc(g)}</button>`).join("");}
+  function render(){
+    const L=list(), V=L.slice(0,shown);
+    $("nv-count").textContent=L.length+" sản phẩm";
+    $("nv-grid").innerHTML=V.map(p=>{
+      const media=p.i?`<img src="navicom/${p.i}" alt="${esc(p.n)} – Mạnh Oanh Tuyên Quang" loading="lazy" width="480" height="480">`:svg(ICON("dinh-vi"));
+      return `<article class="card"><div class="thumb amy-pick" data-id="${p.id}" tabindex="0" role="button" aria-label="Xem chi tiết ${esc(p.n)}">${media}<span class="tag">${esc(p.g)}</span></div>
+        <div class="card-body"><h3 class="sku amy-pick" data-id="${p.id}">${esc(p.n)}</h3><button class="amy-more-btn amy-pick" data-id="${p.id}" type="button">Xem tính năng, thông số ›</button><div class="price">Giá: ${priceTxt(p)}</div>
+        <div class="card-actions"><a class="btn btn-red" href="tel:0987576188">Gọi</a>
+        <a class="btn btn-zalo" href="${zaloMsg(p.n)}" target="_blank" rel="noopener">Zalo</a></div></div></article>`;}).join("");
+    $("nv-more").style.display=L.length>shown?"":"none";
+  }
+  async function open(id){
+    const p=ALL.find(x=>String(x.id)===String(id)); if(!p) return;
+    const m=$("amy-modal"), b=$("amy-mbody");
+    const body=sp=>{
+      const hi=sp&&sp.h&&sp.h.length?`<ul style="font-weight:600">${sp.h.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"";
+      const desc=sp===null?"<p>Đang tải…</p>":(sp.d&&sp.d.length?`<ul>${sp.d.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"");
+      return `<div class="amy-m"><div>${p.i?`<img src="navicom/${p.i}" alt="${esc(p.n)}">`:""}</div><div>
+      <h3>${esc(p.n)}</h3><div class="price">Giá: ${priceTxt(p)}</div>${hi}${desc}
+      <div class="card-actions" style="margin-top:10px"><a class="btn btn-red" href="tel:0987576188">Gọi 0987 576 188</a>
+      <a class="btn btn-zalo" href="${zaloMsg(p.n)}" target="_blank" rel="noopener">Zalo</a></div></div></div>`;};
+    b.innerHTML=body(SPEC?(SPEC[p.id]||{}):null); if(!m.open) m.showModal();
+    if(!SPEC){try{SPEC=await fetch("navicom-specs.json?v=20261202").then(r=>r.json());}catch(e){SPEC={};} if(m.open) b.innerHTML=body(SPEC[p.id]||{});}
+  }
+  $("nv-grid").addEventListener("click",e=>{const t=e.target.closest(".amy-pick"); if(t) open(t.dataset.id);});
+  $("nv-grid").addEventListener("keydown",e=>{const t=e.target.closest(".amy-pick"); if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault(); open(t.dataset.id);}});
+  $("nv-filters").addEventListener("click",e=>{const b=e.target.closest("[data-g]"); if(!b)return; grp=b.dataset.g; shown=PAGE; filters(); render();});
+  $("nv-q").addEventListener("input",e=>{q=e.target.value; shown=PAGE; render();});
+  $("nv-more").addEventListener("click",()=>{shown+=PAGE; render();});
+  filters();
+  fetch("navicom-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render();}).catch(()=>{$("nv-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
 })();
 document.getElementById("yr").textContent = new Date().getFullYear();
 document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
