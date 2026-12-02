@@ -37,7 +37,8 @@ if d:
 a = load("amy-products.json"); asp = load("amy-specs.json") or {}
 if a:
     for p in a:
-        add(f"vp-{p['id']}", p["n"], p["g"], "Thiết bị văn phòng", (BIZ + p["i"]) if p.get("i") else "", asp.get(str(p["id"]), []))
+        add(f"vp-{p['id']}", p["n"], p["g"], "Thiết bị văn phòng", (BIZ + p["i"]) if p.get("i") else "", asp.get(str(p["id"]), []),
+            p.get("p", 0), p.get("c", 0), "Giá đã gồm VAT")
 j = load("jasoz-products.json"); js = load("jasoz-specs.json") or {}
 if j:
     for p in j:
