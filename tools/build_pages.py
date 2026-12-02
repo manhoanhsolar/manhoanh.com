@@ -24,8 +24,8 @@ E = lambda s: html.escape(str(s), quote=True)
 
 # ---- gom sản phẩm từ các danh mục ----
 items = []
-def add(key, name, group, sec, img, specs, price=0, old=0, note="", variants=None):
-    items.append(dict(key=key, name=name.strip(), group=group, sec=sec, img=img, specs=[s for s in specs if s],
+def add(key, name, group, sec, img, specs, price=0, old=0, note="", variants=None, model=""):
+    items.append(dict(key=key, name=name.strip(), group=group, sec=sec, img=img, specs=[s for s in specs if s], model=(model or "").strip(),
                       price=price or 0, old=old or 0, note=note, variants=variants or []))
 
 d = load("dss-products.json"); ds = load("dss-specs.json") or {}
@@ -38,24 +38,69 @@ a = load("amy-products.json"); asp = load("amy-specs.json") or {}
 if a:
     for p in a:
         add(f"vp-{p['id']}", p["n"], p["g"], "Thiết bị văn phòng", (BIZ + p["i"]) if p.get("i") else "", asp.get(str(p["id"]), []),
-            p.get("p", 0), p.get("c", 0), "Giá đã gồm VAT")
+            p.get("p", 0), p.get("c", 0), "Giá đã gồm VAT", model=p.get("s", ""))
 j = load("jasoz-products.json"); js = load("jasoz-specs.json") or {}
 if j:
     for p in j:
         s = js.get(str(p["id"]), {})
         add(f"pk-{p['id']}", p["n"], p["g"], "Phụ kiện điện tử", f"{SITE}/jasoz/{p['i']}" if p.get("i") else "",
-            s.get("d", []), p.get("p", 0), 0, "Giá chưa gồm VAT", s.get("v", []))
+            s.get("d", []), p.get("p", 0), 0, "Giá chưa gồm VAT", s.get("v", []), model=p.get("s", ""))
 n = load("navicom-products.json"); ns = load("navicom-specs.json") or {}
 if n:
     for p in n:
         s = ns.get(str(p["id"]), {})
         add(f"xe-{p['id']}", p["n"], p["g"], "Camera ô tô, định vị", f"{SITE}/navicom/{p['i']}" if p.get("i") else "",
-            s.get("h", []) + s.get("d", []), p.get("p", 0), p.get("c", 0))
+            s.get("h", []) + s.get("d", []), p.get("p", 0), p.get("c", 0), model=p.get("s", ""))
 s_ = load("solar-products.json"); ss = load("solar-specs.json") or {}
 if s_:
     for p in s_:
         add(f"sl-{p['id']}", p["n"], p["g"], "Điện năng lượng mặt trời", f"{SITE}/solar/{p['i']}" if p.get("i") else "",
             ss.get(str(p["id"]), {}).get("d", []), p.get("p", 0), p.get("c", 0))
+
+
+# ---- làm giàu dữ liệu: thương hiệu, mã model, bảo hành (chỉ lấy từ dữ liệu có sẵn, không tự tạo) ----
+BRANDS = ["Dahua", "Imou", "TP-Link", "Tenda", "Mercusys", "Ruijie", "Pantum", "Epson", "Canon", "HP", "Brother", "Ricoh", "Fuji Xerox",
+          "Fujifilm", "Kyocera", "Xerox", "Samsung", "Sharp", "Panasonic", "Toshiba", "Konica Minolta", "Lexmark", "Sony", "ViewSonic", "BenQ",
+          "Optoma", "Hitachi", "InFocus", "Plustek", "Avision", "Kodak", "ZKTeco", "Ronald Jack", "Wise Eye", "Zebra", "Honeywell", "Datalogic",
+          "Xprinter", "Godex", "TSC", "Asus", "Gigabyte", "MSI", "Intel", "AMD", "Kingston", "Western Digital", "WD", "Seagate", "Transcend",
+          "Apple", "Macbook", "Dell", "Lenovo", "Acer", "LG", "AOC", "Logitech", "Isound", "Microsoft", "Kaspersky", "Bkav", "Ugreen", "JASOZ",
+          "NAVICOM", "Solis", "Auxsol", "AIKO", "JA Solar", "Jinko", "Longi", "Trina", "Canadian Solar", "Deye", "Growatt", "Huawei", "SMA",
+          "Luxpower", "Easyway", "Dyness", "Pylontech", "Sungrow", "GoodWe", "Ezviz", "Hikvision", "1stPlayer", "Yealink", "Grandstream"]
+BRANDS = ["Xppro", "LPT", "VOC", "Eco Screen", "Elmo", "Windora", "FujiE", "Ecoprint", "ZKSoftware", "Cipherlab", "Sunkean", "DSB"] + BRANDS + ["TPlink"]
+BRAND_ALIAS = {"WD": "Western Digital", "Macbook": "Apple", "Fuji Xerox": "Fujifilm", "TPlink": "TP-Link", "ZKSoftware": "ZKTeco"}
+COMPAT_GROUPS = ("Mực in, hộp mực", "Linh kiện máy in")  # hàng tương thích: không gán thương hiệu máy in nếu không ghi "chính hãng"
+OWN_BRANDS_COMPAT = {"Xppro", "LPT"}
+DEFAULT_BRAND = {"jasoz": "JASOZ", "navicom": "NAVICOM"}
+def find_brand(it):
+    n = " " + re.split(r"\s(?:dùng cho|cho máy|cho|tương thích)\s", it["name"], maxsplit=1)[0] + " "
+    compat = it["group"] in COMPAT_GROUPS and not re.search(r"chính hãng", it["name"], re.I)
+    for b in BRANDS:
+        if re.search(r"(?<![A-Za-z0-9])" + re.escape(b) + r"(?![A-Za-z0-9])", n, re.I):
+            if compat and b not in OWN_BRANDS_COMPAT: return ""
+            return BRAND_ALIAS.get(b, b)
+    if re.search(r"\b(TL-|Archer|Deco|EAP\d|TL-SG|TL-SF)", it["name"]): return "TP-Link"
+    if re.search(r"\bOffice 365\b", it["name"]): return "Microsoft"
+    if it["key"].startswith("pk-"): return "JASOZ"
+    if it["key"].startswith("xe-"): return "NAVICOM"
+    if it["key"].startswith("cam-") and re.search(r"\b(DH|DHI|IPC|HAC|NVR|XVR|DH-)[-A-Z0-9]", it["name"]): return "Dahua"
+    return ""
+MODEL_RE = re.compile(r"\b(?:DHI?-|IPC-|HAC-|NVR|XVR|SD\d|PFS|PFM|ASN-|ASG-|S6-|AIKO-|JAM\d|TL-|EAP|Archer|Deco)[A-Z0-9][A-Z0-9./-]{2,}", re.I)
+def find_model(it):
+    if it["model"]: return it["model"]
+    m = MODEL_RE.search(it["name"])
+    if m: return m.group(0).strip("-")
+    for t in re.findall(r"\b[A-Z0-9]+(?:-[A-Z0-9]+){1,}\b", it["name"]):
+        if re.search(r"\d", t) and re.search(r"[A-Z]", t) and len(t) >= 5: return t
+    return ""
+def find_warranty(it):
+    for l in it["specs"]:
+        m = re.search(r"[Bb]ảo hành[^0-9]{0,25}(\d{1,3})\s*(tháng|năm)", l)
+        if m:
+            n = int(m.group(1)); months = n * 12 if m.group(2) == "năm" else n
+            if 1 <= months <= 300: return months
+    return 0
+for it in items:
+    it["brand"] = find_brand(it); it["mpn"] = find_model(it); it["warranty"] = find_warranty(it)
 
 seen = set()
 for it in items:
@@ -98,9 +143,23 @@ def page(title, desc, canon, body, img="", ld=None):
 <header><div class="w hd"><a class="brand" href="/"><img src="/logo-512.jpg" alt="Logo Mạnh Oanh"><span>MẠNH OANH<small>Thiết bị công nghệ Tuyên Quang</small></span></a>
 <a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a></div></header><main class="w">{body}</main>
 <footer><div class="w"><b>Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh</b><br>Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang · Mở cửa 7:30–22:00 hằng ngày<br>
-Điện thoại / Zalo: <a href="tel:{PHONE}">0987 576 188</a> · <a href="tel:{PHONE2}">0968 187 531</a> · MST 5000827751<br><a href="/">Về trang chủ manhoanh.com</a> · <a href="/danh-muc/">Tất cả danh mục</a> · <a href="/tu-van/">Tư vấn</a></div></footer></body></html>"""
+Điện thoại / Zalo: <a href="tel:{PHONE}">0987 576 188</a> · <a href="tel:{PHONE2}">0968 187 531</a> · MST 5000827751<br><a href="/">Về trang chủ manhoanh.com</a> · <a href="/danh-muc/">Tất cả danh mục</a> · <a href="/tu-van/">Tư vấn</a> · <a href="/gioi-thieu/">Giới thiệu</a><br><a href="/may-tinh-tuyen-quang/">Máy tính Tuyên Quang</a> · <a href="/camera-giam-sat-tuyen-quang/">Camera giám sát Tuyên Quang</a> · <a href="/may-in-tuyen-quang/">Máy in Tuyên Quang</a> · <a href="/dinh-vi-o-to-tuyen-quang/">Định vị ô tô Tuyên Quang</a> · <a href="/dien-nang-luong-mat-troi-tuyen-quang/">Điện mặt trời Tuyên Quang</a> · <a href="/the-nho-o-cung-tuyen-quang/">Thẻ nhớ, ổ cứng Tuyên Quang</a></div></footer></body></html>"""
 
-ORG = {"@type": "Organization", "name": "Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh", "url": SITE + "/", "telephone": "+84987576188"}
+BIZ_ID = SITE + "/#cua-hang"
+ORG = {"@type": ["LocalBusiness", "ElectronicsStore"], "@id": BIZ_ID, "name": "Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh",
+       "url": SITE + "/", "telephone": "+84987576188"}
+BUSINESS = {"@context": "https://schema.org", "@type": ["LocalBusiness", "ElectronicsStore", "ComputerStore"], "@id": BIZ_ID,
+    "name": "Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh", "alternateName": "Mạnh Oanh", "url": SITE + "/", "logo": SITE + "/logo-512.jpg",
+    "image": SITE + "/mat-tien-manh-oanh.jpg", "telephone": "+84987576188", "taxID": "5000827751", "priceRange": "₫₫",
+    "address": {"@type": "PostalAddress", "streetAddress": "Số 38 đường Quang Trung", "addressLocality": "Phường Minh Xuân",
+                "addressRegion": "Tuyên Quang", "addressCountry": "VN"},
+    "geo": {"@type": "GeoCoordinates", "latitude": 21.8146656, "longitude": 105.2141136},
+    "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+                                   "opens": "07:30", "closes": "22:00"}],
+    "contactPoint": [{"@type": "ContactPoint", "telephone": "+84987576188", "contactType": "sales", "areaServed": "VN", "availableLanguage": "vi"},
+                     {"@type": "ContactPoint", "telephone": "+84968187531", "contactType": "sales", "areaServed": "VN", "availableLanguage": "vi"}],
+    "areaServed": "Tuyên Quang",
+    "sameAs": ["https://www.facebook.com/cameragiamsatmanhoanh", "https://www.google.com/maps/place/?q=place_id:ChIJjRUtEgCtNDER9FW8hByg1TY"]}
 
 def card(it):
     pr = vnd(it["price"]) if it["price"] else "Liên hệ"
@@ -134,23 +193,29 @@ for it in items:
     img = f'<img src="{E(it["img"])}" alt="{E(it["name"])} – Mạnh Oanh Tuyên Quang">' if it["img"] else ""
     body = f"""<div class="crumb"><a href="/">Trang chủ</a> › <a href="/danh-muc/{it['cat_slug']}/">{E(it['group'])}</a> › {E(it['name'])}</div>
 <div class="pd"><div>{img}</div><div><h1>{E(it['name'])}</h1><div class="note">{E(it['sec'])} · {E(it['group'])}</div>
+<div class="note">{" · ".join(x for x in [("Thương hiệu: " + E(it["brand"])) if it["brand"] else "", ("Model: " + E(it["mpn"])) if it["mpn"] else "", ("Bảo hành: " + str(it["warranty"]) + " tháng") if it["warranty"] else "", "Mã: " + it["key"]] if x)}</div>
 <div class="price">Giá: {pr_txt}{old}</div>{note}
 <div class="acts"><a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a><a class="btn zalo" href="https://zalo.me/{PHONE}" target="_blank" rel="noopener">Nhắn Zalo</a>
 <a class="btn line" href="/?sp={it['key']}">Xem trên trang chủ</a></div>
 <p class="note">Bán và lắp đặt tận nơi tại Tuyên Quang. Cửa hàng: Số 38 Quang Trung, P. Minh Xuân. Gửi link trang này qua Zalo {PHONE} để được báo giá nhanh.</p>
 {var}<h2>Thông số kỹ thuật, tính năng</h2><ul class="sp">{specs}</ul></div></div>
 <h2>Sản phẩm cùng loại</h2><div class="grid">{''.join(card(x) for x in rel)}</div>"""
-    prod = {"@context": "https://schema.org", "@type": "Product", "name": it["name"], "description": (first or it["name"])[:500],
-            "sku": it["key"], "category": it["group"], "url": it["url"]}
+    prod = {"@context": "https://schema.org", "@type": "Product", "@id": it["url"] + "#sp", "name": it["name"],
+            "description": " ".join(it["specs"][:6])[:1000] or it["name"], "sku": it["key"], "category": it["sec"] + " > " + it["group"], "url": it["url"]}
+    if it["brand"]: prod["brand"] = {"@type": "Brand", "name": it["brand"]}
+    if it["mpn"]: prod["mpn"] = it["mpn"]
     if it["img"]: prod["image"] = [it["img"]]
     if it["price"]:
-        prod["offers"] = {"@type": "Offer", "price": it["price"], "priceCurrency": "VND", "availability": "https://schema.org/InStock",
-                          "url": it["url"], "seller": ORG}
+        # Không ghi tình trạng kho: chưa có dữ liệu tồn kho thực tế (KiotViet chưa kết nối)
+        prod["offers"] = {"@type": "Offer", "price": it["price"], "priceCurrency": "VND", "itemCondition": "https://schema.org/NewCondition",
+                          "url": it["url"], "seller": {"@id": BIZ_ID}}
+        if it["warranty"]:
+            prod["offers"]["warranty"] = {"@type": "WarrantyPromise", "durationOfWarranty": {"@type": "QuantitativeValue", "value": it["warranty"], "unitCode": "MON"}}
     crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": it["group"], "item": it["cat_url"]},
         {"@type": "ListItem", "position": 3, "name": it["name"], "item": it["url"]}]}
-    write(f"sp/{it['slug']}/index.html", page(title, desc, it["url"], body, it["img"], [prod, crumb]))
+    write(f"sp/{it['slug']}/index.html", page(title, desc, it["url"], body, it["img"], [prod, crumb, BUSINESS]))
 
 # ---- trang danh mục ----
 cats_html = []
@@ -250,8 +315,114 @@ if arts:
 <div class="tv-grid">{cards}</div></div></section>"""
     open(ip, "w", encoding="utf-8").write(h.replace("<!--TU-VAN-->", sec))
 
+
+# ---- trang giới thiệu + 6 trang địa phương (SEO Tuyên Quang) ----
+HUBS = [
+ ("may-tinh-tuyen-quang", "Máy tính, linh kiện, thiết bị mạng tại Tuyên Quang",
+  "Máy tính, linh kiện (SSD, RAM, card màn hình, mainboard), thiết bị mạng, router, switch tại Tuyên Quang. Lắp ráp, nâng cấp, sửa chữa tận nơi. Gọi/Zalo 0987 576 188.",
+  ["Lắp ráp máy tính văn phòng, máy đồ họa theo nhu cầu sử dụng.", "Nâng cấp SSD, RAM; cài đặt, vệ sinh, sửa chữa máy tính, laptop.", "Lắp đặt mạng Wi-Fi, router, switch cho gia đình, cửa hàng, cơ quan.", "Cung cấp phòng máy cho cơ quan, trường học, có xuất hóa đơn VAT."],
+  lambda it: it["group"] in ("Máy tính, linh kiện, mạng", "Thiết bị mạng", "Card mạng, Bluetooth", "Bộ chia, hub", "Cáp mạng, phụ kiện", "Phần mềm"),
+  ["camera-wifi-hay-camera-co-day-dau-ghi"]),
+ ("camera-giam-sat-tuyen-quang", "Camera giám sát tại Tuyên Quang – lắp đặt tận nơi",
+  "Lắp camera giám sát tại Tuyên Quang: camera Dahua, Imou Wi-Fi, đầu ghi, ổ cứng; khảo sát miễn phí, cài xem qua điện thoại. Gọi/Zalo 0987 576 188.",
+  ["Khảo sát miễn phí, tư vấn vị trí đặt camera cho nhà ở, cửa hàng, nhà xưởng.", "Lắp camera Wi-Fi hoặc hệ camera có dây kèm đầu ghi, đi dây gọn.", "Cài đặt xem trực tiếp, xem lại qua điện thoại cho cả gia đình.", "Bảo hành, sửa chữa, nâng cấp hệ thống camera có sẵn."],
+  lambda it: it["sec"] == "Camera giám sát" and it["group"] not in ("Máy in Pantum", "Thiết bị mạng"),
+  ["lap-camera-giam-sat-gia-dinh-tuyen-quang", "camera-wifi-hay-camera-co-day-dau-ghi", "o-cung-dau-ghi-luu-duoc-bao-nhieu-ngay"]),
+ ("may-in-tuyen-quang", "Máy in, mực in, thiết bị văn phòng tại Tuyên Quang",
+  "Máy in laser, in phun, máy in nhiệt, mực in, hộp mực, máy scan, máy chiếu, máy chấm công tại Tuyên Quang. Đổ mực, sửa máy in tận nơi. Gọi/Zalo 0987 576 188.",
+  ["Bán máy in văn phòng, máy in màu, máy in hóa đơn, máy in tem nhãn.", "Đổ mực, thay hộp mực, sửa kẹt giấy, bản in mờ.", "Máy scan, máy chiếu, màn chiếu, máy chấm công cho cơ quan, trường học.", "Bảo trì định kỳ cho doanh nghiệp, có xuất hóa đơn VAT."],
+  lambda it: it["group"] in ("Máy in", "Máy in Pantum", "Mực in, hộp mực", "Linh kiện máy in", "Máy scan", "Máy chiếu, màn chiếu", "Chấm công, mã vạch", "Máy văn phòng khác"),
+  ["chon-may-in-van-phong", "muc-in-chinh-hang-hay-tuong-thich", "chon-may-chieu-phong-hop-lop-hoc"]),
+ ("dinh-vi-o-to-tuyen-quang", "Định vị ô tô, camera hành trình tại Tuyên Quang",
+  "Định vị GPS ô tô, xe máy, camera hành trình, thiết bị giám sát hành trình cho xe kinh doanh vận tải tại Tuyên Quang. Lắp đặt kín đáo, hướng dẫn tận nơi.",
+  ["Lắp định vị GPS chống trộm, theo dõi xe qua điện thoại.", "Camera hành trình trước – sau, camera lùi, màn hình ô tô.", "Thiết bị giám sát hành trình, camera ghi hình người lái cho xe kinh doanh vận tải.", "Lắp đặt kín đáo, gọn gàng, cài app và hướng dẫn tại chỗ."],
+  lambda it: it["sec"] == "Camera ô tô, định vị",
+  ["dinh-vi-gps-o-to-xe-may", "camera-hanh-trinh-xe-kinh-doanh-van-tai"]),
+ ("dien-nang-luong-mat-troi-tuyen-quang", "Điện năng lượng mặt trời tại Tuyên Quang",
+  "Lắp điện mặt trời áp mái tại Tuyên Quang: tấm pin, inverter hòa lưới, inverter hybrid, pin lưu trữ lithium. Khảo sát miễn phí, hỗ trợ thủ tục với điện lực.",
+  ["Khảo sát mái, tính công suất theo hóa đơn tiền điện, miễn phí.", "Hệ hòa lưới và hệ hybrid có pin lưu trữ cho gia đình, cửa hàng, nhà xưởng.", "Hỗ trợ hồ sơ thông báo với điện lực theo quy định hiện hành.", "Bảo hành, bảo trì, cài app theo dõi sản lượng trên điện thoại."],
+  lambda it: it["sec"] == "Điện năng lượng mặt trời",
+  ["lap-dien-mat-troi-ap-mai-tuyen-quang", "dien-mat-troi-hoa-luoi-hay-hybrid", "cach-tinh-cong-suat-dien-mat-troi-theo-hoa-don", "chon-pin-luu-tru-lithium"]),
+ ("the-nho-o-cung-tuyen-quang", "Thẻ nhớ, ổ cứng, thiết bị lưu trữ tại Tuyên Quang",
+  "Ổ cứng SSD, HDD, ổ cứng chuyên dụng cho camera, phụ kiện lưu trữ tại Tuyên Quang. Thẻ nhớ MicroSD, SD: gọi/Zalo 0987 576 188 để hỏi mẫu và giá.",
+  ["Ổ cứng SSD, HDD cho máy tính và đầu ghi camera.", "Tư vấn dung lượng lưu trữ cho hệ camera giám sát.", "Thẻ nhớ MicroSD, SD cho camera, điện thoại: gọi hoặc Zalo để hỏi mẫu và giá.", "Cài đặt, sao chép dữ liệu khi nâng cấp ổ cứng."],
+  lambda it: bool(re.search(r"\b(SSD|HDD|ổ cứng|thẻ nhớ|micro ?sd|USB 3|flash)\b", it["name"], re.I)) or it["group"] == "Phụ kiện thẻ nhớ, ổ cứng" or it["group"] == "Phụ kiện, thẻ nhớ, ổ cứng",
+  ["o-cung-dau-ghi-luu-duoc-bao-nhieu-ngay"]),
+]
+art_by = {a["slug"]: a for a in arts}
+hub_links = []
+for slug_, h1, desc_, svc, pick, art_slugs in HUBS:
+    url = f"{SITE}/{slug_}/"
+    lst = [it for it in items if pick(it)]
+    feat = sorted(lst, key=lambda x: (not x["price"], not x["img"]))[:16]
+    cats = {}
+    for it in lst: cats.setdefault((it["cat_slug"], it["group"]), 0); cats[(it["cat_slug"], it["group"])] += 1
+    catl = "".join(f'<li><a href="/danh-muc/{c}/">{E(g)}</a> ({n} sản phẩm)</li>' for (c, g), n in sorted(cats.items(), key=lambda x: -x[1]))
+    artl = "".join(f'<li><a href="/tu-van/{a}/">{E(art_by[a]["title"])}</a></li>' for a in art_slugs if a in art_by)
+    body = f"""<div class="crumb"><a href="/">Trang chủ</a> › {E(h1)}</div>
+<h1>{E(h1)}</h1><p>{E(desc_)}</p>
+<div class="acts"><a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a><a class="btn zalo" href="https://zalo.me/{PHONE}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="btn line" href="/gioi-thieu/">Về Mạnh Oanh</a></div>
+<h2>Dịch vụ của Mạnh Oanh</h2><ul class="sp">{"".join(f"<li>{E(x)}</li>" for x in svc)}</ul>
+<h2>Danh mục sản phẩm</h2><ul class="sp">{catl}</ul>
+<h2>Sản phẩm tiêu biểu</h2><div class="grid">{"".join(card(x) for x in feat)}</div>
+{('<h2>Bài tư vấn liên quan</h2><ul class="sp">' + artl + '</ul>') if artl else ''}
+<h2>Địa chỉ cửa hàng</h2><p>Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh · Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang · Mở cửa 7:30–22:00 hằng ngày · Điện thoại/Zalo <a href="tel:{PHONE}">0987 576 188</a>, <a href="tel:{PHONE2}">0968 187 531</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJjRUtEgCtNDER9FW8hByg1TY" target="_blank" rel="noopener">Chỉ đường Google Maps</a></p>"""
+    ld = [BUSINESS, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": SITE + "/"},
+              {"@type": "ListItem", "position": 2, "name": h1, "item": url}]},
+          {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "itemListElement": [
+              {"@type": "ListItem", "position": i + 1, "url": x["url"], "name": x["name"]} for i, x in enumerate(feat)]}]
+    write(f"{slug_}/index.html", page(h1 + " | Mạnh Oanh", desc_, url, body, "", ld).replace('content="product"', 'content="website"'))
+    hub_links.append((slug_, h1, len(lst)))
+# trang giới thiệu
+about_url = SITE + "/gioi-thieu/"
+hubl = "".join(f'<li><a href="/{s_}/">{E(h)}</a></li>' for s_, h, n in hub_links)
+about = f"""<div class="crumb"><a href="/">Trang chủ</a> › Giới thiệu</div>
+<h1>Giới thiệu Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh</h1>
+<p>Mạnh Oanh là cửa hàng thiết bị công nghệ tại Tuyên Quang, cung cấp và lắp đặt tận nơi camera giám sát, điện năng lượng mặt trời, máy tính, linh kiện, thiết bị mạng, máy in, mực in, thiết bị văn phòng, định vị và camera hành trình ô tô cho gia đình, cửa hàng, doanh nghiệp và cơ quan.</p>
+<h2>Thông tin doanh nghiệp</h2><ul class="sp">
+<li>Tên công ty: Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh</li><li>Mã số thuế: 5000827751</li>
+<li>Địa chỉ: Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang</li>
+<li>Điện thoại / Zalo: <a href="tel:{PHONE}">0987 576 188</a> · <a href="tel:{PHONE2}">0968 187 531</a></li>
+<li>Giờ mở cửa: 7:30–22:00, tất cả các ngày trong tuần</li>
+<li>Bản đồ: <a href="https://www.google.com/maps/place/?q=place_id:ChIJjRUtEgCtNDER9FW8hByg1TY" target="_blank" rel="noopener">Mạnh Oanh trên Google Maps</a> · <a href="https://www.facebook.com/cameragiamsatmanhoanh" target="_blank" rel="noopener">Facebook</a></li></ul>
+<h2>Cam kết khi mua hàng</h2><ul class="sp"><li>Tư vấn đúng nhu cầu, không bán thừa cấu hình.</li><li>Xuất hóa đơn VAT đầy đủ cho cơ quan, doanh nghiệp.</li><li>Lắp đặt tận nơi tại Tuyên Quang, bàn giao và hướng dẫn sử dụng.</li><li>Hỗ trợ sau bán qua điện thoại, Zalo trong giờ mở cửa.</li></ul>
+<h2>Sản phẩm và dịch vụ</h2><ul class="sp">{hubl}<li><a href="/danh-muc/">Tất cả danh mục sản phẩm</a> ({len(items)} sản phẩm)</li><li><a href="/tu-van/">Bài tư vấn, kinh nghiệm chọn thiết bị</a></li></ul>"""
+write("gioi-thieu/index.html", page("Giới thiệu Mạnh Oanh – Thiết bị công nghệ Tuyên Quang", "Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh, MST 5000827751, Số 38 Quang Trung, P. Minh Xuân, Tuyên Quang. Camera, điện mặt trời, máy tính, máy in, định vị.", about_url, about, "",
+      [BUSINESS, {"@context": "https://schema.org", "@type": "AboutPage", "url": about_url, "about": {"@id": BIZ_ID}}]).replace('content="product"', 'content="website"'))
+
+
+# ---- OpenAI Product Feed (CSV) + báo cáo lỗi. KHÔNG tự gửi đi; chỉ tạo file để chủ doanh nghiệp duyệt ----
+import csv, io
+FEED_COLS = ["item_id", "title", "description", "url", "brand", "seller_name", "seller_url", "image_url", "availability", "price",
+             "sale_price", "mpn", "condition", "product_category", "is_eligible_search", "target_countries", "store_country"]
+rows, errs = [], {"thiếu giá (bắt buộc)": [], "thiếu thương hiệu (bắt buộc)": [], "thiếu ảnh (bắt buộc)": [], "ảnh không phải https": []}
+for it in items:
+    if not it["price"]: errs["thiếu giá (bắt buộc)"].append(it["key"]); continue
+    if not it["brand"]: errs["thiếu thương hiệu (bắt buộc)"].append(it["key"]); continue
+    if not it["img"]: errs["thiếu ảnh (bắt buộc)"].append(it["key"]); continue
+    if not it["img"].startswith("https://"): errs["ảnh không phải https"].append(it["key"]); continue
+    regular, sale = (it["old"], it["price"]) if it["old"] and it["old"] > it["price"] else (it["price"], 0)
+    descr = re.sub(r"\s+", " ", " ".join(it["specs"]))[:5000] or it["name"]
+    rows.append({"item_id": it["key"], "title": it["name"][:150], "description": descr, "url": it["url"], "brand": it["brand"],
+                 "seller_name": "Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh", "seller_url": SITE + "/", "image_url": it["img"],
+                 "availability": "unknown",  # chưa có tồn kho thực tế -> không tự ghi in_stock
+                 "price": f"{regular} VND", "sale_price": f"{sale} VND" if sale else "", "mpn": it["mpn"][:70], "condition": "new",
+                 "product_category": it["sec"] + " > " + it["group"], "is_eligible_search": "true",
+                 "target_countries": '["VN"]', "store_country": "VN"})
+buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=FEED_COLS, quoting=csv.QUOTE_MINIMAL, lineterminator="\n"); w.writeheader(); w.writerows(rows)
+write("feeds/openai-products.csv", buf.getvalue())
+rep = [f"Báo cáo OpenAI Product Feed – {TODAY}", f"Tổng sản phẩm: {len(items)}", f"Dòng hợp lệ đưa vào feed: {len(rows)}"]
+for k, v in errs.items(): rep.append(f"Bị loại – {k}: {len(v)}" + (f" (ví dụ: {', '.join(v[:8])})" if v else ""))
+rep += ["Cảnh báo chung:",
+        "- availability = unknown cho mọi dòng: chưa có tồn kho thực tế (cần nối KiotViet).",
+        "- target_countries/store_country = VN: theo đặc tả hiện tại OpenAI chỉ nhận US, CA, MX; feed chưa thể dùng cho thị trường Việt Nam.",
+        "- Chưa gửi feed cho OpenAI: cần chủ doanh nghiệp phê duyệt và tài khoản merchant của OpenAI."]
+write("feeds/openai-feed-report.txt", "\n".join(rep) + "\n")
+print("Feed:", len(rows), "dòng hợp lệ;", {k: len(v) for k, v in errs.items()})
+
 # ---- sitemap + robots ----
-urls = [SITE + "/", SITE + "/danh-muc/", SITE + "/tu-van/"] + [f"{SITE}/tu-van/{a['slug']}/" for a in arts] + [f"{SITE}/danh-muc/{c[2]}/" for c in cats_html] + [it["url"] for it in items]
+urls = [SITE + "/", SITE + "/danh-muc/", SITE + "/tu-van/", about_url] + [f"{SITE}/{h[0]}/" for h in hub_links] + [f"{SITE}/tu-van/{a['slug']}/" for a in arts] + [f"{SITE}/danh-muc/{c[2]}/" for c in cats_html] + [it["url"] for it in items]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 INDEXNOW_KEY = "f14e740b4632dbf9741376f7c607a0ef"
@@ -259,8 +430,9 @@ write("robots.txt", "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["OAI-Sear
       + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
 # danh sách URL quan trọng để báo IndexNow (Bing, ChatGPT dùng chỉ mục Bing)
-write("indexnow-urls.txt", "\n".join(urls[:3 + len(arts) + len(cats_html)]) + "\n")
+write("indexnow-urls.txt", "\n".join(urls[:4 + len(hub_links) + len(arts) + len(cats_html)]) + "\n")
 # llms.txt: tóm tắt cho các trợ lý AI
+hub_md = "\n".join(f"- [{h[1]}]({SITE}/{h[0]}/)" for h in hub_links)
 cat_lines = "\n".join(f"- [{c[1]}]({SITE}/danh-muc/{c[2]}/): {c[3]} sản phẩm ({c[0]})" for c in cats_html)
 art_lines = "\n".join(f"- [{a['title']}]({SITE}/tu-van/{a['slug']}/): {a['desc']}" for a in arts)
 write("llms.txt", f"""# Mạnh Oanh – Thiết bị công nghệ Tuyên Quang
@@ -273,6 +445,8 @@ Khu vực phục vụ: lắp đặt tận nơi tại tỉnh Tuyên Quang; khách
 - [Trang chủ]({SITE}/)
 - [Tất cả danh mục]({SITE}/danh-muc/)
 - [Bài tư vấn]({SITE}/tu-van/)
+- [Giới thiệu doanh nghiệp]({SITE}/gioi-thieu/)
+{hub_md}
 - [Sơ đồ trang web]({SITE}/sitemap.xml)
 
 ## Danh mục sản phẩm
