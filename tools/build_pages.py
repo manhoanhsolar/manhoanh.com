@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Tạo trang tĩnh cho từng sản phẩm + danh mục + sitemap.xml + robots.txt (phục vụ Google).
+Chạy: python3 tools/build_pages.py  -> xuất ra thư mục _site/ (gồm toàn bộ web + trang mới)."""
+import json, os, re, shutil, html, unicodedata, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "_site")
+SITE = "https://manhoanh.com"
+PHONE, PHONE2 = "0987576188", "0968187531"
+TODAY = datetime.date.today().isoformat()
+BIZ = "https://bizweb.dktcdn.net/thumb/large/100/169/109/products/"
+
+def load(f):
+    p = os.path.join(ROOT, f)
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+
+def slug(t):
+    t = unicodedata.normalize("NFD", t.lower()).replace("đ", "d")
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:80].strip("-")
+
+def vnd(n): return f"{n:,}".replace(",", ".") + "₫"
+E = lambda s: html.escape(str(s), quote=True)
+
+# ---- gom sản phẩm từ các danh mục ----
+items = []
+def add(key, name, group, sec, img, specs, price=0, old=0, note="", variants=None):
+    items.append(dict(key=key, name=name.strip(), group=group, sec=sec, img=img, specs=[s for s in specs if s],
+                      price=price or 0, old=old or 0, note=note, variants=variants or []))
+
+d = load("dss-products.json"); ds = load("dss-specs.json") or {}
+if d:
+    for p in d:
+        k = re.sub(r"\D", "", p.get("i", ""))
+        if not k: continue
+        add("cam-" + k, p["n"], p["g"], "Camera giám sát", f"{SITE}/dss/{p['i']}", ds.get(k, []))
+a = load("amy-products.json"); asp = load("amy-specs.json") or {}
+if a:
+    for p in a:
+        add(f"vp-{p['id']}", p["n"], p["g"], "Thiết bị văn phòng", (BIZ + p["i"]) if p.get("i") else "", asp.get(str(p["id"]), []))
+j = load("jasoz-products.json"); js = load("jasoz-specs.json") or {}
+if j:
+    for p in j:
+        s = js.get(str(p["id"]), {})
+        add(f"pk-{p['id']}", p["n"], p["g"], "Phụ kiện điện tử", f"{SITE}/jasoz/{p['i']}" if p.get("i") else "",
+            s.get("d", []), p.get("p", 0), 0, "Giá chưa gồm VAT", s.get("v", []))
+n = load("navicom-products.json"); ns = load("navicom-specs.json") or {}
+if n:
+    for p in n:
+        s = ns.get(str(p["id"]), {})
+        add(f"xe-{p['id']}", p["n"], p["g"], "Camera ô tô, định vị", f"{SITE}/navicom/{p['i']}" if p.get("i") else "",
+            s.get("h", []) + s.get("d", []), p.get("p", 0), p.get("c", 0))
+s_ = load("solar-products.json"); ss = load("solar-specs.json") or {}
+if s_:
+    for p in s_:
+        add(f"sl-{p['id']}", p["n"], p["g"], "Điện năng lượng mặt trời", f"{SITE}/solar/{p['i']}" if p.get("i") else "",
+            ss.get(str(p["id"]), {}).get("d", []), p.get("p", 0), p.get("c", 0))
+
+seen = set()
+for it in items:
+    base = slug(it["name"]) or "san-pham"
+    s = f"{base}-{it['key']}"
+    while s in seen: s += "-1"
+    seen.add(s); it["slug"] = s; it["url"] = f"{SITE}/sp/{s}/"
+groups = {}
+for it in items: groups.setdefault((it["sec"], it["group"]), []).append(it)
+used = set()
+for (sec, g), lst in groups.items():
+    gs = slug(g)
+    if gs in used: gs = slug(g + " " + sec)
+    used.add(gs)
+    for it in lst: it["cat_url"] = f"{SITE}/danh-muc/{gs}/"; it["cat_slug"] = gs
+
+CSS = """*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1f;background:#fafafa;line-height:1.55}
+a{color:#c8102e}header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}.hd{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#c8102e;font-weight:800;font-size:19px}.brand img{width:42px;height:42px;border-radius:50%}
+.brand small{display:block;color:#777;font-weight:500;font-size:11px}.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;text-decoration:none;text-align:center}
+.red{background:#c8102e;color:#fff}.zalo{background:#0068ff;color:#fff}.line{border:1.5px solid #c8102e;color:#c8102e;background:#fff}
+.crumb{font-size:13.5px;color:#777;margin:16px 0}.crumb a{color:#777}.pd{display:grid;grid-template-columns:420px 1fr;gap:28px;background:#fff;border:1px solid #eee;border-radius:16px;padding:22px}
+.pd img{width:100%;aspect-ratio:1;object-fit:contain;border:1px solid #eee;border-radius:12px;background:#fff}h1{font-size:24px;line-height:1.3;margin:0 0 8px}
+.price{color:#c8102e;font-weight:800;font-size:22px;margin:10px 0}.old{color:#999;text-decoration:line-through;font-size:15px;font-weight:400;margin-left:8px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}ul.sp{padding-left:20px}ul.sp li{margin:4px 0}table.v{border-collapse:collapse;width:100%;font-size:14.5px}
+table.v td{border-bottom:1px solid #eee;padding:7px 4px}table.v td:last-child{text-align:right;font-weight:700;color:#c8102e}
+h2{font-size:19px;margin:26px 0 10px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;text-decoration:none;color:#1d1d1f}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}.card b{display:block;font-size:14px;line-height:1.35;margin-top:6px}.card span{color:#c8102e;font-weight:700;font-size:13.5px}
+.note{color:#777;font-size:13.5px}footer{margin-top:40px;background:#1d1d1f;color:#ccc;padding:26px 0;font-size:14px}footer a{color:#fff}
+@media(max-width:760px){.pd{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:20px}.hd .btn{display:none}}"""
+
+def page(title, desc, canon, body, img="", ld=None):
+    ldj = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
+    return f"""<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
+<meta property="og:type" content="product"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{E(img or SITE + '/mat-tien-manh-oanh.jpg')}"><meta property="og:locale" content="vi_VN">
+<link rel="icon" href="/logo-512.jpg"><style>{CSS}</style>{ldj}</head><body>
+<header><div class="w hd"><a class="brand" href="/"><img src="/logo-512.jpg" alt="Logo Mạnh Oanh"><span>MẠNH OANH<small>Thiết bị công nghệ Tuyên Quang</small></span></a>
+<a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a></div></header><main class="w">{body}</main>
+<footer><div class="w"><b>Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh</b><br>Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang · Mở cửa 7:30–22:00 hằng ngày<br>
+Điện thoại / Zalo: <a href="tel:{PHONE}">0987 576 188</a> · <a href="tel:{PHONE2}">0968 187 531</a> · MST 5000827751<br><a href="/">Về trang chủ manhoanh.com</a> · <a href="/danh-muc/">Tất cả danh mục</a></div></footer></body></html>"""
+
+ORG = {"@type": "Organization", "name": "Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh", "url": SITE + "/", "telephone": "+84987576188"}
+
+def card(it):
+    pr = vnd(it["price"]) if it["price"] else "Liên hệ"
+    im = f'<img src="{E(it["img"])}" alt="{E(it["name"])}" loading="lazy">' if it["img"] else ""
+    return f'<a class="card" href="/sp/{it["slug"]}/">{im}<b>{E(it["name"])}</b><span>{pr}</span></a>'
+
+def write(rel, txt):
+    p = os.path.join(OUT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w", encoding="utf-8").write(txt)
+
+# ---- chép toàn bộ web gốc sang _site ----
+if os.path.exists(OUT): shutil.rmtree(OUT)
+shutil.copytree(ROOT, OUT, ignore=shutil.ignore_patterns(".git", ".github", "_site", "tools", "*.py"))
+
+for it in items:
+    lst = groups[(it["sec"], it["group"])]
+    idx = lst.index(it); rel = (lst[idx + 1:] + lst[:idx])[:8]
+    pr_txt = vnd(it["price"]) if it["price"] else "Liên hệ"
+    first = next((s for s in it["specs"] if len(s) > 20), "")
+    desc = f"{it['name']} – {('giá ' + pr_txt) if it['price'] else 'giá tốt'} tại Mạnh Oanh Tuyên Quang. {first}"[:300]
+    title = f"{it['name']} – Giá tốt tại Tuyên Quang | Mạnh Oanh"
+    if len(title) > 95: title = f"{it['name'][:70]}… | Mạnh Oanh Tuyên Quang"
+    specs = "".join(f"<li>{E(s)}</li>" for s in it["specs"][:80]) or "<li>Gọi hoặc Zalo để được tư vấn thông số chi tiết.</li>"
+    var = ""
+    if it["variants"]:
+        var = '<h2>Giá theo loại</h2><table class="v">' + "".join(
+            f'<tr><td>{E(v.get("l") or "Tiêu chuẩn")} {("(" + E(v["c"]) + ")") if v.get("c") else ""}</td><td>{vnd(v["p"])}</td></tr>' for v in it["variants"] if v.get("p")) + "</table>"
+    old = f'<span class="old">{vnd(it["old"])}</span>' if it["old"] else ""
+    note = f'<div class="note">{E(it["note"])}</div>' if it["note"] and it["price"] else ""
+    msg = f"Chào Mạnh Oanh, tôi muốn mua sản phẩm: {it['name']}\n{it['url']}"
+    img = f'<img src="{E(it["img"])}" alt="{E(it["name"])} – Mạnh Oanh Tuyên Quang">' if it["img"] else ""
+    body = f"""<div class="crumb"><a href="/">Trang chủ</a> › <a href="/danh-muc/{it['cat_slug']}/">{E(it['group'])}</a> › {E(it['name'])}</div>
+<div class="pd"><div>{img}</div><div><h1>{E(it['name'])}</h1><div class="note">{E(it['sec'])} · {E(it['group'])}</div>
+<div class="price">Giá: {pr_txt}{old}</div>{note}
+<div class="acts"><a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a><a class="btn zalo" href="https://zalo.me/{PHONE}" target="_blank" rel="noopener">Nhắn Zalo</a>
+<a class="btn line" href="/?sp={it['key']}">Xem trên trang chủ</a></div>
+<p class="note">Bán và lắp đặt tận nơi tại Tuyên Quang. Cửa hàng: Số 38 Quang Trung, P. Minh Xuân. Gửi link trang này qua Zalo {PHONE} để được báo giá nhanh.</p>
+{var}<h2>Thông số kỹ thuật, tính năng</h2><ul class="sp">{specs}</ul></div></div>
+<h2>Sản phẩm cùng loại</h2><div class="grid">{''.join(card(x) for x in rel)}</div>"""
+    prod = {"@context": "https://schema.org", "@type": "Product", "name": it["name"], "description": (first or it["name"])[:500],
+            "sku": it["key"], "category": it["group"], "url": it["url"]}
+    if it["img"]: prod["image"] = [it["img"]]
+    if it["price"]:
+        prod["offers"] = {"@type": "Offer", "price": it["price"], "priceCurrency": "VND", "availability": "https://schema.org/InStock",
+                          "url": it["url"], "seller": ORG}
+    crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": it["group"], "item": it["cat_url"]},
+        {"@type": "ListItem", "position": 3, "name": it["name"], "item": it["url"]}]}
+    write(f"sp/{it['slug']}/index.html", page(title, desc, it["url"], body, it["img"], [prod, crumb]))
+
+# ---- trang danh mục ----
+cats_html = []
+for (sec, g), lst in groups.items():
+    gs = lst[0]["cat_slug"]; url = f"{SITE}/danh-muc/{gs}/"
+    title = f"{g} tại Tuyên Quang – {len(lst)} sản phẩm | Mạnh Oanh"
+    desc = f"{g}: {len(lst)} sản phẩm chính hãng, giá tốt, lắp đặt tận nơi tại Tuyên Quang. Gọi/Zalo 0987 576 188."
+    body = f"""<div class="crumb"><a href="/">Trang chủ</a> › <a href="/danh-muc/">Danh mục</a> › {E(g)}</div>
+<h1>{E(g)} tại Tuyên Quang</h1><p class="note">{E(sec)} · {len(lst)} sản phẩm. Bấm vào sản phẩm để xem thông số và giá. Gọi/Zalo <a href="tel:{PHONE}">0987 576 188</a> để được tư vấn.</p>
+<div class="grid">{''.join(card(x) for x in lst)}</div>"""
+    write(f"danh-muc/{gs}/index.html", page(title, desc, url, body))
+    cats_html.append((sec, g, gs, len(lst)))
+body = '<h1>Danh mục sản phẩm Mạnh Oanh Tuyên Quang</h1>'
+for sec in dict.fromkeys(c[0] for c in cats_html):
+    body += f"<h2>{E(sec)}</h2><ul>" + "".join(f'<li><a href="/danh-muc/{c[2]}/">{E(c[1])}</a> ({c[3]})</li>' for c in cats_html if c[0] == sec) + "</ul>"
+write("danh-muc/index.html", page("Danh mục sản phẩm | Mạnh Oanh Tuyên Quang", "Toàn bộ danh mục sản phẩm của Mạnh Oanh Tuyên Quang: camera, máy in, phụ kiện, camera ô tô, điện mặt trời.", SITE + "/danh-muc/", body))
+
+# ---- sitemap + robots ----
+urls = [SITE + "/", SITE + "/danh-muc/"] + [f"{SITE}/danh-muc/{c[2]}/" for c in cats_html] + [it["url"] for it in items]
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+open(os.path.join(OUT, ".nojekyll"), "w").close()
+print(f"Đã tạo {len(items)} trang sản phẩm, {len(cats_html)} trang danh mục, sitemap {len(urls)} địa chỉ.")
