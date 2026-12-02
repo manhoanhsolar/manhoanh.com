@@ -216,6 +216,14 @@
   .jz-var{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 12px}
   .jz-var td{border-bottom:1px solid var(--line);padding:6px 4px}
   .jz-var td:last-child{text-align:right;font-weight:700;color:var(--red);white-space:nowrap}
+  #mo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;max-width:min(92vw,520px);z-index:9999;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  #mo-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .mo-share{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+  .mo-share-t{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+  .mo-link{display:flex;gap:8px}
+  .mo-link input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;font-family:inherit;color:#333;background:#fafafa}
+  .mo-link .btn{padding:8px 12px;font-size:13.5px;white-space:nowrap}
+  .mo-sharebtn{margin-top:8px;padding:8px 12px;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -506,6 +514,35 @@ const PRODUCTS = [
 const ICON = id => (CATS.find(c=>c.id===id)||CATS[0]).icon;
 const svg = inner => `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
 const zaloMsg = name => "https://zalo.me/0987576188";
+/* ===== Link riêng cho từng sản phẩm: manhoanh.com/?sp=<mã>. Khách mở link -> hiện đúng sản phẩm; nút Zalo sao chép tên + link rồi mở chat Zalo của cửa hàng ===== */
+const MO=(function(){
+  const SITE="https://manhoanh.com/", ZALO="https://zalo.me/0987576188";
+  const SEC={dss:"dss",amy:"amy",jz:"jasoz",nv:"navicom"};
+  const reg={}; const pending=new URLSearchParams(location.search).get("sp")||(location.hash.match(/sp=([\w-]+)/)||[])[1]||"";
+  const baseTitle=document.title;
+  const e=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const link=k=>SITE+"?sp="+encodeURIComponent(k);
+  const msg=(k,n,p)=>`Chào Mạnh Oanh, tôi muốn mua sản phẩm: ${n}${p?` – giá ${p}`:""}\n${link(k)}`;
+  function copy(t){let ok=false;try{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:-1000px;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);ok=document.execCommand("copy");a.remove();}catch(_){}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).catch(()=>{});ok=true;} return ok;}
+  function toast(t){let d=document.getElementById("mo-toast");if(!d){d=document.createElement("div");d.id="mo-toast";document.body.appendChild(d);}d.textContent=t;d.classList.add("show");clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove("show"),5000);}
+  function send(k,n,p){const ok=copy(msg(k,n,p));window.open(ZALO,"_blank","noopener");toast(ok?"Đã sao chép tên + link sản phẩm. Trong Zalo, dán (giữ ngón tay → Dán) rồi bấm Gửi để nhân viên báo giá.":"Hãy gửi link sản phẩm này qua Zalo 0987 576 188: "+link(k));}
+  document.addEventListener("click",ev=>{
+    const s=ev.target.closest("[data-send]"); if(s){ev.preventDefault();send(s.dataset.send,s.dataset.name,s.dataset.price);return;}
+    const c=ev.target.closest("[data-copylink]"); if(c){ev.preventDefault();const k=c.dataset.copylink;toast(copy(link(k))?"Đã sao chép link sản phẩm.":"Link: "+link(k));return;}
+    const sh=ev.target.closest("[data-share]"); if(sh){ev.preventDefault();const k=sh.dataset.share;navigator.share({title:sh.dataset.name,text:msg(k,sh.dataset.name,sh.dataset.price)}).catch(()=>{});}
+  });
+  return {
+    link,
+    zbtn:(k,n,p,label)=>`<button class="btn btn-zalo" type="button" data-send="${e(k)}" data-name="${e(n)}" data-price="${e(p||"")}">${label||"Zalo"}</button>`,
+    share:(k,n,p)=>`<div class="mo-share"><div class="mo-share-t">Gửi sản phẩm này cho nhân viên bán hàng:</div>
+      <div class="mo-link"><input readonly value="${e(link(k))}" aria-label="Link sản phẩm" onclick="this.select()"><button type="button" class="btn btn-line" data-copylink="${e(k)}">Sao chép link</button></div>
+      ${navigator.share?`<button type="button" class="btn btn-line mo-sharebtn" data-share="${e(k)}" data-name="${e(n)}" data-price="${e(p||"")}">Chia sẻ…</button>`:""}</div>`,
+    opened:(k,n)=>{try{history.replaceState(null,"","?sp="+encodeURIComponent(k));}catch(_){}document.title=n+" – Mạnh Oanh Tuyên Quang";},
+    closed:()=>{try{history.replaceState(null,"",location.pathname);}catch(_){}document.title=baseTitle;},
+    ready:(pre,fn)=>{reg[pre]=fn;if(pending.startsWith(pre+"-")){const s=document.getElementById(SEC[pre]);if(s)s.scrollIntoView();fn(pending.slice(pre.length+1));}}
+  };
+})();
 
 function renderCats(){
   document.getElementById("cats").innerHTML = CATS.map(c=>`
@@ -547,6 +584,18 @@ renderCats(); pick("all", false);
   const GROUPS=["Tất cả","Camera Dahua","Camera Imou Wi-Fi","Đầu ghi hình","Thiết bị mạng","Smarthome, chuông hình, kiểm soát","Phụ kiện, thẻ nhớ, ổ cứng","Máy in Pantum"];
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+  const key=p=>(p.i||"").replace(/\D/g,"")||String(ALL.indexOf(p));
+  function open(k){
+    const p=ALL.find(x=>key(x)===String(k)); if(!p) return;
+    const m=document.getElementById("amy-modal"), b=document.getElementById("amy-mbody");
+    b.innerHTML=`<div class="amy-m"><div>${p.i?`<img src="dss/${p.i}" alt="${esc(p.n)}">`:""}</div><div>
+      <h3>${esc(p.n)}</h3><div style="color:var(--muted);font-size:13.5px;margin-bottom:8px">${esc(p.g)} · Hàng DSS Việt Nam phân phối</div>
+      <div class="price">Giá: Liên hệ</div><div class="card-actions" style="margin-top:10px"><a class="btn btn-red" href="tel:0987576188">Gọi 0987 576 188</a>
+      ${MO.zbtn("dss-"+k,p.n,"","Gửi Zalo")}</div>${MO.share("dss-"+k,p.n,"")}</div></div>`;
+    if(!m.open) m.showModal(); MO.opened("dss-"+k,p.n);
+  }
+  document.getElementById("dss-grid").addEventListener("click",e=>{const t=e.target.closest(".amy-pick"); if(t) open(t.dataset.k);});
+  document.getElementById("dss-grid").addEventListener("keydown",e=>{const t=e.target.closest(".amy-pick"); if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault(); open(t.dataset.k);}});
   function list(){const k=norm(q.trim()); return ALL.filter(p=>(grp==="Tất cả"||p.g===grp)&&(!k||norm(p.n).includes(k)));}
   function filters(){document.getElementById("dss-filters").innerHTML=GROUPS.map(g=>`<button class="chip ${g===grp?"active":""}" data-g="${esc(g)}">${esc(g)}</button>`).join("");}
   function render(){
@@ -554,17 +603,18 @@ renderCats(); pick("all", false);
     document.getElementById("dss-count").textContent=L.length+" sản phẩm";
     document.getElementById("dss-grid").innerHTML=V.map(p=>{
       const media=p.i?`<img src="dss/${p.i}" alt="${esc(p.n)} – Mạnh Oanh Tuyên Quang" loading="lazy" width="500" height="500">`:svg(ICON("camera"));
-      return `<article class="card"><div class="thumb">${media}<span class="tag">${esc(p.g)}</span></div>
-        <div class="card-body"><h3 class="sku">${esc(p.n)}</h3><div class="price">Giá: Liên hệ</div>
+      const k=key(p);
+      return `<article class="card"><div class="thumb amy-pick" data-k="${k}" tabindex="0" role="button" aria-label="Xem ${esc(p.n)}">${media}<span class="tag">${esc(p.g)}</span></div>
+        <div class="card-body"><h3 class="sku amy-pick" data-k="${k}">${esc(p.n)}</h3><div class="price">Giá: Liên hệ</div>
         <div class="card-actions"><a class="btn btn-red" href="tel:0987576188">Gọi</a>
-        <a class="btn btn-zalo" href="${zaloMsg(p.n)}" target="_blank" rel="noopener">Zalo</a></div></div></article>`;}).join("");
+        ${MO.zbtn("dss-"+k,p.n,"")}</div></div></article>`;}).join("");
     document.getElementById("dss-more").style.display=L.length>shown?"":"none";
   }
   document.getElementById("dss-filters").addEventListener("click",e=>{const b=e.target.closest("[data-g]"); if(!b)return; grp=b.dataset.g; shown=PAGE; filters(); render();});
   document.getElementById("dss-q").addEventListener("input",e=>{q=e.target.value; shown=PAGE; render();});
   document.getElementById("dss-more").addEventListener("click",()=>{shown+=PAGE; render();});
   filters();
-  fetch("dss-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render();}).catch(()=>{document.getElementById("dss-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
+  fetch("dss-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("dss",open);}).catch(()=>{document.getElementById("dss-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
 })();
 /* ===== Sản phẩm Á Mỹ – amy-products.json (danh sách) + amy-specs.json (thông số, tải khi mở) ===== */
 (function(){
@@ -585,7 +635,7 @@ renderCats(); pick("all", false);
       return `<article class="card"><div class="thumb amy-pick" data-id="${p.id}" tabindex="0" role="button" aria-label="Xem thông số ${esc(p.n)}">${media}<span class="tag">${esc(p.g)}</span></div>
         <div class="card-body"><h3 class="sku amy-pick" data-id="${p.id}">${esc(p.n)}</h3><button class="amy-more-btn amy-pick" data-id="${p.id}" type="button">Xem thông số ›</button><div class="price">Giá: Liên hệ</div>
         <div class="card-actions"><a class="btn btn-red" href="tel:0987576188">Gọi</a>
-        <a class="btn btn-zalo" href="${zaloMsg(p.n)}" target="_blank" rel="noopener">Zalo</a></div></div></article>`;}).join("");
+        ${MO.zbtn("amy-"+p.id,p.n,"")}</div></div></article>`;}).join("");
     $("amy-more").style.display=L.length>shown?"":"none";
   }
   async function open(id){
@@ -595,18 +645,19 @@ renderCats(); pick("all", false);
       <h3>${esc(p.n)}</h3>${p.s?`<div style="color:var(--muted);font-size:13.5px">Mã: ${esc(p.s)}</div>`:""}
       ${sp===null?"<p>Đang tải thông số…</p>":sp.length?`<ul>${sp.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"<p style=\"margin:10px 0\">Gọi hoặc Zalo để được tư vấn thông số chi tiết.</p>"}
       <div class="price">Giá: Liên hệ</div><div class="card-actions" style="margin-top:10px"><a class="btn btn-red" href="tel:0987576188">Gọi 0987 576 188</a>
-      <a class="btn btn-zalo" href="${zaloMsg(p.n)}" target="_blank" rel="noopener">Zalo</a></div></div></div>`;
-    b.innerHTML=body(SPEC?(SPEC[p.id]||[]):null); if(!m.open) m.showModal();
+      ${MO.zbtn("amy-"+p.id,p.n,"","Gửi Zalo")}</div>${MO.share("amy-"+p.id,p.n,"")}</div></div>`;
+    b.innerHTML=body(SPEC?(SPEC[p.id]||[]):null); if(!m.open) m.showModal(); MO.opened("amy-"+p.id,p.n);
     if(!SPEC){try{SPEC=await fetch("amy-specs.json?v=20261202").then(r=>r.json());}catch(e){SPEC={};} if(m.open) b.innerHTML=body(SPEC[p.id]||[]);}
   }
   $("amy-grid").addEventListener("click",e=>{const t=e.target.closest(".amy-pick"); if(t) open(t.dataset.id);});
   $("amy-grid").addEventListener("keydown",e=>{const t=e.target.closest(".amy-pick"); if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault(); open(t.dataset.id);}});
   $("amy-modal").addEventListener("click",e=>{if(e.target.id==="amy-modal"||e.target.closest(".amy-x")) $("amy-modal").close();});
+  $("amy-modal").addEventListener("close",()=>MO.closed());
   $("amy-filters").addEventListener("click",e=>{const b=e.target.closest("[data-g]"); if(!b)return; grp=b.dataset.g; shown=PAGE; filters(); render();});
   $("amy-q").addEventListener("input",e=>{q=e.target.value; shown=PAGE; render();});
   $("amy-more").addEventListener("click",()=>{shown+=PAGE; render();});
   filters();
-  fetch("amy-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render();}).catch(()=>{$("amy-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
+  fetch("amy-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("amy",open);}).catch(()=>{$("amy-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
 })();
 /* ===== Sản phẩm JASOZ – jasoz-products.json (có giá) + jasoz-specs.json (tính năng, thông số, giá từng loại) ===== */
 (function(){
@@ -627,7 +678,7 @@ renderCats(); pick("all", false);
       return `<article class="card"><div class="thumb amy-pick" data-id="${p.id}" tabindex="0" role="button" aria-label="Xem chi tiết ${esc(p.n)}">${media}<span class="tag">${esc(p.g)}</span></div>
         <div class="card-body"><h3 class="sku amy-pick" data-id="${p.id}">${esc(p.n)}</h3><button class="amy-more-btn amy-pick" data-id="${p.id}" type="button">Xem tính năng, thông số ›</button><div class="price">Giá: ${priceTxt(p)}</div>
         <div class="card-actions"><a class="btn btn-red" href="tel:0987576188">Gọi</a>
-        <a class="btn btn-zalo" href="${zaloMsg(p.n)}" target="_blank" rel="noopener">Zalo</a></div></div></article>`;}).join("");
+        ${MO.zbtn("jz-"+p.id,p.n,(p.p?vnd(p.p)+" chưa VAT":""))}</div></div></article>`;}).join("");
     $("jz-more").style.display=L.length>shown?"":"none";
   }
   async function open(id){
@@ -639,8 +690,8 @@ renderCats(); pick("all", false);
       return `<div class="amy-m"><div>${p.i?`<img src="jasoz/${p.i}" alt="${esc(p.n)}">`:""}</div><div>
       <h3>${esc(p.n)}</h3><div class="price">Giá: ${priceTxt(p)}</div>${vars}${desc}
       <div class="card-actions" style="margin-top:10px"><a class="btn btn-red" href="tel:0987576188">Gọi 0987 576 188</a>
-      <a class="btn btn-zalo" href="${zaloMsg(p.n)}" target="_blank" rel="noopener">Zalo</a></div></div></div>`;};
-    b.innerHTML=body(SPEC?(SPEC[p.id]||{}):null); if(!m.open) m.showModal();
+      ${MO.zbtn("jz-"+p.id,p.n,(p.p?vnd(p.p)+" chưa VAT":""),"Gửi Zalo")}</div>${MO.share("jz-"+p.id,p.n,(p.p?vnd(p.p)+" chưa VAT":""))}</div></div>`;};
+    b.innerHTML=body(SPEC?(SPEC[p.id]||{}):null); if(!m.open) m.showModal(); MO.opened("jz-"+p.id,p.n);
     if(!SPEC){try{SPEC=await fetch("jasoz-specs.json?v=20261202").then(r=>r.json());}catch(e){SPEC={};} if(m.open) b.innerHTML=body(SPEC[p.id]||{});}
   }
   $("jz-grid").addEventListener("click",e=>{const t=e.target.closest(".amy-pick"); if(t) open(t.dataset.id);});
@@ -649,7 +700,7 @@ renderCats(); pick("all", false);
   $("jz-q").addEventListener("input",e=>{q=e.target.value; shown=PAGE; render();});
   $("jz-more").addEventListener("click",()=>{shown+=PAGE; render();});
   filters();
-  fetch("jasoz-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render();}).catch(()=>{$("jz-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
+  fetch("jasoz-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("jz",open);}).catch(()=>{$("jz-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
 })();
 /* ===== Sản phẩm NAVICOM – navicom-products.json (giá) + navicom-specs.json (nổi bật h, mô tả d) ===== */
 (function(){
@@ -670,7 +721,7 @@ renderCats(); pick("all", false);
       return `<article class="card"><div class="thumb amy-pick" data-id="${p.id}" tabindex="0" role="button" aria-label="Xem chi tiết ${esc(p.n)}">${media}<span class="tag">${esc(p.g)}</span></div>
         <div class="card-body"><h3 class="sku amy-pick" data-id="${p.id}">${esc(p.n)}</h3><button class="amy-more-btn amy-pick" data-id="${p.id}" type="button">Xem tính năng, thông số ›</button><div class="price">Giá: ${priceTxt(p)}</div>
         <div class="card-actions"><a class="btn btn-red" href="tel:0987576188">Gọi</a>
-        <a class="btn btn-zalo" href="${zaloMsg(p.n)}" target="_blank" rel="noopener">Zalo</a></div></div></article>`;}).join("");
+        ${MO.zbtn("nv-"+p.id,p.n,(p.p?vnd(p.p):""))}</div></div></article>`;}).join("");
     $("nv-more").style.display=L.length>shown?"":"none";
   }
   async function open(id){
@@ -682,8 +733,8 @@ renderCats(); pick("all", false);
       return `<div class="amy-m"><div>${p.i?`<img src="navicom/${p.i}" alt="${esc(p.n)}">`:""}</div><div>
       <h3>${esc(p.n)}</h3><div class="price">Giá: ${priceTxt(p)}</div>${hi}${desc}
       <div class="card-actions" style="margin-top:10px"><a class="btn btn-red" href="tel:0987576188">Gọi 0987 576 188</a>
-      <a class="btn btn-zalo" href="${zaloMsg(p.n)}" target="_blank" rel="noopener">Zalo</a></div></div></div>`;};
-    b.innerHTML=body(SPEC?(SPEC[p.id]||{}):null); if(!m.open) m.showModal();
+      ${MO.zbtn("nv-"+p.id,p.n,(p.p?vnd(p.p):""),"Gửi Zalo")}</div>${MO.share("nv-"+p.id,p.n,(p.p?vnd(p.p):""))}</div></div>`;};
+    b.innerHTML=body(SPEC?(SPEC[p.id]||{}):null); if(!m.open) m.showModal(); MO.opened("nv-"+p.id,p.n);
     if(!SPEC){try{SPEC=await fetch("navicom-specs.json?v=20261202").then(r=>r.json());}catch(e){SPEC={};} if(m.open) b.innerHTML=body(SPEC[p.id]||{});}
   }
   $("nv-grid").addEventListener("click",e=>{const t=e.target.closest(".amy-pick"); if(t) open(t.dataset.id);});
@@ -692,7 +743,7 @@ renderCats(); pick("all", false);
   $("nv-q").addEventListener("input",e=>{q=e.target.value; shown=PAGE; render();});
   $("nv-more").addEventListener("click",()=>{shown+=PAGE; render();});
   filters();
-  fetch("navicom-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render();}).catch(()=>{$("nv-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
+  fetch("navicom-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("nv",open);}).catch(()=>{$("nv-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
 })();
 document.getElementById("yr").textContent = new Date().getFullYear();
 document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
