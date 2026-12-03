@@ -247,6 +247,7 @@
         <li><a href="#san-pham">Sản phẩm</a></li>
         <li><a href="#camera-giam-sat">Camera giám sát</a></li>
         <li><a href="#van-phong">Văn phòng</a></li>
+        <li><a href="#linh-kien-may-tinh">Linh kiện máy tính</a></li>
         <li><a href="#phu-kien">Phụ kiện điện tử</a></li>
         <li><a href="#camera-o-to">Camera ô tô</a></li>
         <li><a href="#dien-mat-troi">Điện mặt trời</a></li>
@@ -332,6 +333,19 @@
       <p class="dss-count" id="amy-count"></p>
       <div class="grid" id="amy-grid"></div>
       <div style="text-align:center;margin-top:22px"><button class="btn btn-line" id="amy-more" type="button">Xem thêm sản phẩm</button></div>
+    </div>
+  </section>
+  <section id="linh-kien-may-tinh">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Linh kiện máy tính: card đồ họa (VGA)</h2>
+        <p>Card màn hình NVIDIA GeForce RTX 50, RTX 30, GTX và card đồ họa chuyên dụng của Asus, MSI, Gigabyte, Palit, Zotac… Bấm vào sản phẩm để xem thông số. Lắp ráp, nâng cấp máy tính tận nơi tại Tuyên Quang.</p>
+      </div>
+      <div class="filters" id="mt-filters"></div>
+      <div class="dss-search"><input id="mt-q" type="search" placeholder="Tìm mã hoặc tên, ví dụ: RTX 5060, 3060 12GB, Asus…" aria-label="Tìm linh kiện máy tính"></div>
+      <p class="dss-count" id="mt-count"></p>
+      <div class="grid" id="mt-grid"></div>
+      <div style="text-align:center;margin-top:22px"><button class="btn btn-line" id="mt-more" type="button">Xem thêm sản phẩm</button></div>
     </div>
   </section>
   <section id="phu-kien">
@@ -511,7 +525,7 @@ const zaloMsg = name => "https://zalo.me/0987576188";
 /* ===== Link riêng cho từng sản phẩm: manhoanh.com/?sp=<mã>. Khách mở link -> hiện đúng sản phẩm; nút Zalo sao chép tên + link rồi mở chat Zalo của cửa hàng ===== */
 const MO=(function(){
   const SITE="https://manhoanh.com/", ZALO="https://zalo.me/0987576188";
-  const SEC={cam:"camera-giam-sat",vp:"van-phong",pk:"phu-kien",xe:"camera-o-to",sl:"dien-mat-troi"}, OLD={dss:"cam",amy:"vp",jz:"pk",nv:"xe"};
+  const SEC={cam:"camera-giam-sat",vp:"van-phong",pk:"phu-kien",xe:"camera-o-to",sl:"dien-mat-troi",mt:"linh-kien-may-tinh"}, OLD={dss:"cam",amy:"vp",jz:"pk",nv:"xe"};
   const reg={}; let want=""; let pending=new URLSearchParams(location.search).get("sp")||(location.hash.match(/sp=([\w-]+)/)||[])[1]||"";
   {const m=pending.match(/^(\w+)-(.*)$/); if(m&&OLD[m[1]]) pending=OLD[m[1]]+"-"+m[2];}
   const baseTitle=document.title;
@@ -751,6 +765,49 @@ renderCats(); pick("all", false);
   $("nv-more").addEventListener("click",()=>{shown+=PAGE; render();});
   filters();
   fetch("navicom-products.json?v=20261202").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("xe",open);}).catch(()=>{$("nv-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
+})();
+/* ===== Linh kiện máy tính ===== */
+(function(){
+  const PAGE=24; let ALL=[], SPEC=null, grp="Tất cả", q="", shown=PAGE;
+  const GROUPS=["Tất cả","Card RTX 50 series","Card RTX 30, 20 series","Card GTX, GT","Card đồ họa chuyên dụng"];
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+  const vnd=n=>n.toLocaleString("vi-VN")+"₫";
+  const priceTxt=p=>p.p?vnd(p.p)+(p.c?`<span class="jz-old">${vnd(p.c)}</span>`:""):"Liên hệ";
+  const $=id=>document.getElementById(id);
+  function list(){const k=norm(q.trim()); return ALL.filter(p=>(grp==="Tất cả"||p.g===grp)&&(!k||norm(p.n+" "+p.s).includes(k)));}
+  function filters(){$("mt-filters").innerHTML=GROUPS.map(g=>`<button class="chip ${g===grp?"active":""}" data-g="${esc(g)}">${esc(g)}</button>`).join("");}
+  function render(){
+    const L=list(), V=L.slice(0,shown);
+    $("mt-count").textContent=L.length+" sản phẩm";
+    $("mt-grid").innerHTML=V.map(p=>{
+      const media=p.i?`<img src="pc/${p.i}" alt="${esc(p.n)} – Mạnh Oanh Tuyên Quang" loading="lazy" width="480" height="480">`:svg(ICON("may-tinh"));
+      return `<article class="card"><div class="thumb amy-pick" data-id="${p.id}" tabindex="0" role="button" aria-label="Xem chi tiết ${esc(p.n)}">${media}<span class="tag">${esc(p.g)}</span></div>
+        <div class="card-body"><h3 class="sku amy-pick" data-id="${p.id}">${esc(p.n)}</h3><button class="amy-more-btn amy-pick" data-id="${p.id}" type="button">Xem tính năng, thông số ›</button><div class="price">Giá: ${priceTxt(p)}</div>
+        <div class="card-actions"><a class="btn btn-red" href="tel:0987576188">Gọi</a>
+        ${MO.zbtn("mt-"+p.id,p.n,(p.p?vnd(p.p):""))}</div></div></article>`;}).join("");
+    $("mt-more").style.display=L.length>shown?"":"none";
+  }
+  async function open(id){
+    const p=ALL.find(x=>String(x.id)===String(id)); if(!p) return;
+    const m=$("amy-modal"), b=$("amy-mbody");
+    const body=sp=>{
+      const hi=sp&&sp.h&&sp.h.length?`<ul style="font-weight:600">${sp.h.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"";
+      const desc=sp===null?"<p>Đang tải…</p>":(sp.d&&sp.d.length?`<ul>${sp.d.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"");
+      return `<div class="amy-m"><div>${p.i?`<img src="pc/${p.i}" alt="${esc(p.n)}">`:""}</div><div>
+      <h3>${esc(p.n)}</h3><div class="price">Giá: ${priceTxt(p)}</div>${hi}${desc}
+      <div class="card-actions" style="margin-top:10px"><a class="btn btn-red" href="tel:0987576188">Gọi 0987 576 188</a>
+      ${MO.zbtn("mt-"+p.id,p.n,(p.p?vnd(p.p):""),"Gửi Zalo")}</div>${MO.share("mt-"+p.id,p.n,(p.p?vnd(p.p):""))}</div></div>`;};
+    b.innerHTML=body(SPEC?(SPEC[p.id]||{}):null); if(!m.open) m.showModal(); MO.opened("mt-"+p.id,p.n);
+    if(!SPEC){try{SPEC=await fetch("pc-specs.json?v=20261203").then(r=>r.json());}catch(e){SPEC={};} if(m.open) b.innerHTML=body(SPEC[p.id]||{});}
+  }
+  $("mt-grid").addEventListener("click",e=>{const t=e.target.closest(".amy-pick"); if(t) open(t.dataset.id);});
+  $("mt-grid").addEventListener("keydown",e=>{const t=e.target.closest(".amy-pick"); if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault(); open(t.dataset.id);}});
+  $("mt-filters").addEventListener("click",e=>{const b=e.target.closest("[data-g]"); if(!b)return; grp=b.dataset.g; shown=PAGE; filters(); render();});
+  $("mt-q").addEventListener("input",e=>{q=e.target.value; shown=PAGE; render();});
+  $("mt-more").addEventListener("click",()=>{shown+=PAGE; render();});
+  filters();
+  fetch("pc-products.json?v=20261203").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("mt",open);}).catch(()=>{$("mt-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
 })();
 /* ===== Điện mặt trời ===== */
 (function(){
