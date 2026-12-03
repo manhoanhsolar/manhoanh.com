@@ -8,3 +8,5 @@ Chạy thử trên máy: `python3 tools/build_pages.py && python3 tools/check_si
 Đăng web: GitHub Actions (`.github/workflows/pages.yml`) tự chạy khi có thay đổi trên nhánh `main`. Bản dự phòng: Cloudflare Pages `manhoanh-com.pages.dev`, cùng lệnh dựng, thư mục kết quả `_site`.
 
 Nguyên tắc: không tự tạo giá, tồn kho, thương hiệu hay thông tin doanh nghiệp; chỉ dùng dữ liệu có nguồn.
+
+Lưu ý: ứng dụng "Cloudflare Workers and Pages" trên GitHub phải được cấp quyền vào kho manhoanh.com (Settings → Applications → Configure), nếu không bản dự phòng sẽ không tự cập nhật.
