@@ -133,7 +133,7 @@ for (sec, g), lst in groups.items():
     used.add(gs)
     for it in lst: it["cat_url"] = f"{SITE}/danh-muc/{gs}/"; it["cat_slug"] = gs
 
-CSS = """*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1f;background:#fafafa;line-height:1.55}
+CSS = """*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17202b;background:#f4f5f7;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:#c8102e}header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5}
 .w{max-width:1100px;margin:0 auto;padding:0 18px}.hd{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#c8102e;font-weight:800;font-size:19px}.brand img{width:42px;height:42px;border-radius:50%}
@@ -147,6 +147,7 @@ table.v td{border-bottom:1px solid #eee;padding:7px 4px}table.v td:last-child{te
 h2{font-size:19px;margin:26px 0 10px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;text-decoration:none;color:#1d1d1f}
 .card img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}.card b{display:block;font-size:14px;line-height:1.35;margin-top:6px}.card span{color:#c8102e;font-weight:700;font-size:13.5px}
 .note{color:#777;font-size:13.5px}footer{margin-top:40px;background:#1d1d1f;color:#ccc;padding:26px 0;font-size:14px}footer a{color:#fff}
+.pd,.card{border-color:#e4e7ec}.card{transition:border-color .15s}.card:hover{border-color:#f0b3bd}.card b{font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.btn{border-radius:10px}h1{letter-spacing:-.015em}.crumb a{text-decoration:none}
 @media(max-width:760px){.pd{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:20px}.hd .btn{display:none}}"""
 
 def page(title, desc, canon, body, img="", ld=None):
@@ -155,7 +156,7 @@ def page(title, desc, canon, body, img="", ld=None):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="product"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{E(img or SITE + '/mat-tien-manh-oanh.jpg')}"><meta property="og:locale" content="vi_VN">
-<link rel="icon" href="/logo-512.jpg"><style>{CSS}</style>{ldj}</head><body>
+<link rel="icon" href="/logo-512.jpg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet"><style>{CSS}</style>{ldj}</head><body>
 <header><div class="w hd"><a class="brand" href="/"><img src="/logo-512.jpg" alt="Logo Mạnh Oanh"><span>MẠNH OANH<small>Thiết bị công nghệ Tuyên Quang</small></span></a>
 <a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a></div></header><main class="w">{body}</main>
 <footer><div class="w"><b>Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh</b><br>Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang · Mở cửa 7:30–22:00 hằng ngày<br>
