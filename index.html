@@ -597,7 +597,7 @@ renderCats(); pick("all", false);
       <div class="price">${PR(p)}</div><div class="card-actions" style="margin-top:10px"><a class="btn btn-red" href="tel:0987576188">Gọi 0987 576 188</a>
       ${MO.zbtn("cam-"+k,p.n,PT(p),"Gửi Zalo")}</div>${MO.share("cam-"+k,p.n,PT(p))}</div></div>`;
     b.innerHTML=body(SPEC?(SPEC[k]||[]):null); if(!m.open) m.showModal(); MO.opened("cam-"+k,p.n);
-    if(!SPEC){try{SPEC=await fetch("dss-specs.json?v=20261203b").then(r=>r.json());}catch(e){SPEC={};} if(m.open) b.innerHTML=body(SPEC[k]||[]);}
+    if(!SPEC){try{SPEC=await fetch("dss-specs.json?v=20261203c").then(r=>r.json());}catch(e){SPEC={};} if(m.open) b.innerHTML=body(SPEC[k]||[]);}
   }
   document.getElementById("dss-grid").addEventListener("click",e=>{const t=e.target.closest(".amy-pick"); if(t) open(t.dataset.k);});
   document.getElementById("dss-grid").addEventListener("keydown",e=>{const t=e.target.closest(".amy-pick"); if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault(); open(t.dataset.k);}});
@@ -619,7 +619,7 @@ renderCats(); pick("all", false);
   document.getElementById("dss-q").addEventListener("input",e=>{q=e.target.value; shown=PAGE; render();});
   document.getElementById("dss-more").addEventListener("click",()=>{shown+=PAGE; render();});
   filters();
-  fetch("dss-products.json?v=20261203b").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("cam",open);}).catch(()=>{document.getElementById("dss-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
+  fetch("dss-products.json?v=20261203c").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("cam",open);}).catch(()=>{document.getElementById("dss-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
 })();
 /* ===== Thiết bị văn phòng ===== */
 (function(){
