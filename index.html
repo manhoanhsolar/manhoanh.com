@@ -44,6 +44,7 @@
   "sameAs": ["https://www.facebook.com/cameragiamsatmanhoanh", "https://www.google.com/maps/place/?q=place_id:ChIJjRUtEgCtNDER9FW8hByg1TY"]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --red:#c8102e; --red-dark:#9e0b23; --ink:#1d1d1f; --muted:#5f6368;
@@ -225,6 +226,93 @@
   .mo-link input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;font-family:inherit;color:#333;background:#fafafa}
   .mo-link .btn{padding:8px 12px;font-size:13.5px;white-space:nowrap}
   .mo-sharebtn{margin-top:8px;padding:8px 12px;font-size:13.5px}
+
+  /* ===== Giao diện 2026-12: gọn, dễ đọc ===== */
+  :root{--red:#c8102e;--red-dark:#8e0a1f;--ink:#17202b;--muted:#5b6573;--line:#e4e7ec;--bg:#f4f5f7;--radius:12px}
+  body{font-size:15.5px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  h1,h2,h3{letter-spacing:-.015em}
+  :focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  /* header: không chồng chữ */
+  header .wrap{height:64px}
+  .brand img{height:42px;width:42px}
+  .brand-text{font-size:19px}
+  nav ul{gap:4px;font-size:14px;font-weight:600}
+  nav a{display:block;padding:8px 10px;border-radius:8px;color:#2b3440}
+  nav a:hover{background:#fff1f3;color:var(--red)}
+  .header-cta{padding:9px 18px;font-size:14.5px}
+  @media (max-width:1320px){
+    nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(23,32,43,.08)}
+    nav.open{display:block}
+    nav ul{flex-direction:column;gap:0;padding:8px 14px}
+    nav li a{padding:12px 10px}
+    nav li.nav-x{display:block}
+    .menu-toggle{display:block}
+  }
+  /* hero */
+  .hero{background:#fff}
+  .hero .wrap{padding-top:44px;padding-bottom:44px}
+  .hero h1{font-size:clamp(28px,3.4vw,42px);line-height:1.15;font-weight:800}
+  .hero p{font-size:16.5px;line-height:1.65}
+  .eyebrow{font-weight:600;background:#fff1f3}
+  .usp{color:#2b3440}
+  /* tiêu đề mục: canh trái, gọn */
+  section{padding:52px 0}
+  .sec-head{text-align:left;max-width:none;margin:0 0 20px;padding-left:14px;border-left:4px solid var(--red)}
+  .sec-head h2{font-size:clamp(22px,2.3vw,28px);line-height:1.25;font-weight:800;margin-bottom:6px}
+  .sec-head p{font-size:15px;max-width:760px;line-height:1.6}
+  section + section{border-top:1px solid var(--line)}
+  .alt{background:var(--bg)}
+  /* bộ lọc: một hàng, vuốt ngang */
+  .filters{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 -20px 14px;padding:2px 20px 8px;scrollbar-width:thin;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{height:6px}.filters::-webkit-scrollbar-thumb{background:#d5d9df;border-radius:6px}
+  .chip{flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--line);padding:7px 14px;font-size:13.5px;font-weight:600;color:#2b3440;background:#fff;transition:background .15s,border-color .15s}
+  .chip:hover{border-color:#f0b3bd;color:var(--red);background:#fff}
+  .chip.active{background:var(--red);border-color:var(--red);color:#fff}
+  /* tìm kiếm + số lượng */
+  .dss-search{max-width:none;margin:0 0 8px}
+  .dss-search input{max-width:560px;padding:12px 16px 12px 42px;border:1px solid var(--line);border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235b6573' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center}
+  .dss-search input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.12)}
+  .dss-count{text-align:left;font-size:13px;margin-bottom:14px}
+  /* thẻ sản phẩm */
+  .grid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);transition:border-color .15s,box-shadow .15s}
+  .card:hover{border-color:#f0b3bd;box-shadow:0 6px 18px rgba(23,32,43,.06)}
+  .thumb{aspect-ratio:1/1;background:#fff;border-bottom:1px solid #f0f1f4}
+  .thumb img{padding:14px;mix-blend-mode:multiply}
+  .tag{top:8px;left:8px;font-size:11px;font-weight:600;padding:2px 8px;background:rgba(255,255,255,.92);color:var(--muted);border-color:var(--line);max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card-body{padding:12px 14px 14px;gap:4px}
+  .card-body h3,.card-body h3.sku{font-size:14px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.9em}
+  .amy-more-btn{font-size:12.5px;font-weight:600}
+  .price{font-size:17px;margin:6px 0 10px;letter-spacing:-.01em}
+  .card-actions{gap:6px}
+  .card-actions .btn{padding:8px 8px;font-size:13.5px;border-radius:9px}
+  .btn{border-radius:10px}
+  .hero .actions .btn,.contact-box .actions .btn{padding:12px 20px}
+  /* danh mục */
+  .cats{gap:12px}
+  .cat{padding:20px 14px;border-radius:var(--radius)}
+  .cat:hover{transform:none;border-color:var(--red);background:#fffafb}
+  .cat svg{width:40px;height:40px}
+  /* modal chi tiết */
+  #amy-modal{border-radius:16px;max-width:820px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+  .amy-m{grid-template-columns:300px 1fr;gap:24px;padding:24px}
+  .amy-m img{border-radius:12px;padding:10px}
+  .amy-m h3{font-size:19px}
+  .amy-m .price{font-size:21px}
+  .amy-m ul{font-size:14px;line-height:1.6}
+  .amy-m ul li{margin:2px 0}
+  .svc,.contact-box{border-radius:var(--radius)}
+  footer{background:var(--ink)}
+  @media (max-width:760px){
+    section{padding:40px 0}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}
+    .card-body{padding:10px}
+    .card-body h3,.card-body h3.sku{font-size:13.5px}
+    .price{font-size:15.5px}
+    .thumb img{padding:8px}
+    .hero .wrap{padding-top:28px;padding-bottom:32px}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
