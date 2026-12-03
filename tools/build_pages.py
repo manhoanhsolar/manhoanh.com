@@ -322,12 +322,12 @@ for a in arts:
     write(f"tu-van/{a['slug']}/index.html", page(a["title"] + " | Mạnh Oanh", a["desc"], url, body, "", ld).replace('content="product"', 'content="article"'))
 if arts:
     lst = "".join(f'<li><a href="/tu-van/{a["slug"]}/"><b>{E(a["title"])}</b></a><br><span class="note">{E(a["desc"])}</span></li>' for a in arts)
-    write("tu-van/index.html", page("Tư vấn, kinh nghiệm chọn thiết bị | Mạnh Oanh Tuyên Quang",
+    write("tu-van/index.html", page("Tin tức, tư vấn chọn thiết bị | Mạnh Oanh Tuyên Quang",
           "Bài tư vấn của Mạnh Oanh Tuyên Quang: điện mặt trời, camera giám sát, máy in, máy chiếu, định vị GPS.", SITE + "/tu-van/",
-          f'<div class="crumb"><a href="/">Trang chủ</a> › Tư vấn</div><h1>Tư vấn, kinh nghiệm chọn thiết bị</h1><ul class="sp" style="font-size:16px">{lst}</ul>'))
+          f'<div class="crumb"><a href="/">Trang chủ</a> › Tin tức</div><h1>Tin tức, tư vấn chọn thiết bị</h1><ul class="sp" style="font-size:16px">{lst}</ul>'))
     cards = "".join(f'<a class="tv-card" href="/tu-van/{a["slug"]}/"><b>{E(a["title"])}</b><span>{E(a["desc"][:120])}…</span></a>' for a in arts)
     ip = os.path.join(OUT, "index.html"); h = open(ip, encoding="utf-8").read()
-    sec = f"""<section id="tu-van"><div class="wrap"><div class="sec-head"><h2>Tư vấn, kinh nghiệm</h2><p>Kinh nghiệm chọn thiết bị từ kỹ thuật Mạnh Oanh. <a href="/tu-van/">Xem tất cả bài viết</a></p></div>
+    sec = f"""<section id="tu-van"><div class="wrap"><div class="sec-head"><h2>Tin tức, tư vấn</h2><p>Thông tin mới và kinh nghiệm chọn thiết bị từ kỹ thuật Mạnh Oanh. <a href="/tu-van/">Xem tất cả bài viết</a></p></div>
 <style>.tv-grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}}.tv-card{{display:block;background:#fff;border:1px solid #eee;border-radius:14px;padding:16px;text-decoration:none;color:inherit}}.tv-card b{{display:block;color:#c8102e;margin-bottom:6px;line-height:1.35}}.tv-card span{{font-size:14px;color:#666}}@media(max-width:860px){{.tv-grid{{grid-template-columns:1fr}}}}</style>
 <div class="tv-grid">{cards}</div></div></section>"""
     open(ip, "w", encoding="utf-8").write(h.replace("<!--TU-VAN-->", sec))
