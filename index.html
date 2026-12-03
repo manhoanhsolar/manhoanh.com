@@ -239,8 +239,9 @@
   nav ul{gap:4px;font-size:14px;font-weight:600}
   nav a{display:block;padding:8px 10px;border-radius:8px;color:#2b3440}
   nav a:hover{background:#fff1f3;color:var(--red)}
-  .header-cta{padding:9px 18px;font-size:14.5px}
-  @media (max-width:1320px){
+  .header-cta{padding:9px 18px;font-size:14.5px;margin-left:auto}
+  header .wrap{gap:12px}
+  @media (max-width:1440px){
     nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(23,32,43,.08)}
     nav.open{display:block}
     nav ul{flex-direction:column;gap:0;padding:8px 14px}
@@ -287,6 +288,8 @@
   .card-actions{gap:6px}
   .card-actions .btn{padding:8px 8px;font-size:13.5px;border-radius:9px}
   .btn{border-radius:10px}
+  .card-actions .btn-red{background:#fff;color:var(--red);border-color:#f0b3bd}
+  .card-actions .btn-red:hover{background:#fff1f3}
   .hero .actions .btn,.contact-box .actions .btn{padding:12px 20px}
   /* danh mục */
   .cats{gap:12px}
@@ -311,6 +314,8 @@
     .price{font-size:15.5px}
     .thumb img{padding:8px}
     .hero .wrap{padding-top:28px;padding-bottom:32px}
+    .sec-head p{font-size:14px}
+    .sec-head{padding-left:12px}
   }
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
