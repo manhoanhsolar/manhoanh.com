@@ -61,7 +61,7 @@ pcd = load("pc-products.json"); pcs = load("pc-specs.json") or {}
 if pcd:
     for p in pcd:
         s = pcs.get(str(p["id"]), {})
-        add(f"mt-{p['id']}", p["n"], p["g"], "Máy tính, linh kiện", f"{SITE}/pc/{p['i']}" if p.get("i") else "",
+        add(f"mt-{p['id']}", p["n"], p["g"], "Máy tính, linh kiện", (p["i"] if p["i"].startswith("http") else f"{SITE}/pc/{p['i']}") if p.get("i") else "",
             s.get("h", []) + s.get("d", []), p.get("p", 0), p.get("c", 0), model=p.get("s", ""))
 
 
@@ -73,14 +73,22 @@ BRANDS = ["Dahua", "Imou", "TP-Link", "Tenda", "Mercusys", "Ruijie", "Pantum", "
           "Apple", "Macbook", "Dell", "Lenovo", "Acer", "LG", "AOC", "Logitech", "Isound", "Microsoft", "Kaspersky", "Bkav", "Ugreen", "JASOZ",
           "NAVICOM", "Solis", "Auxsol", "AIKO", "JA Solar", "Jinko", "Longi", "Trina", "Canadian Solar", "Deye", "Growatt", "Huawei", "SMA",
           "Luxpower", "Easyway", "Dyness", "Pylontech", "Sungrow", "GoodWe", "Ezviz", "Hikvision", "1stPlayer", "Yealink", "Grandstream"]
-BRANDS = ["ARKTEK", "Gainward", "Zotac", "Palit", "Colorful", "JGINYUE", "Simorchip", "OCPC", "Inno3D", "PNY", "Manli", "Leadtek", "Ninja", "T-Wolf", "Xppro", "LPT", "VOC", "Eco Screen", "Elmo", "Windora", "FujiE", "Ecoprint", "ZKSoftware", "Cipherlab", "Sunkean", "DSB"] + BRANDS + ["TPlink"]
-BRAND_ALIAS = {"WD": "Western Digital", "Macbook": "Apple", "Fuji Xerox": "Fujifilm", "TPlink": "TP-Link", "ZKSoftware": "ZKTeco"}
+BRANDS = ["E-DRA", "EDRA", "Aula", "Dareu", "Fuhlen", "Kenoo", "Aigo", "Xigmatek", "VSP", "Hiksemi", "Lexar", "Adata", "XPG", "Corsair", "Cooler Master", "NZXT", "Deepcool", "ID-Cooling", "Jonsbo", "Lian Li", "Thermaltake", "Silicon Power", "Kingmax", "TeamGroup", "T-Force", "GreatWall", "AGI", "SSTC", "Duan", "AIWA", "AiVision", "Xiaomi", "North Bayou", "Hyperwork", "Ergotek", "Centaur", "Rapoo", "Razer", "SteelSeries", "HyperX", "Mikrotik", "Thermal Grizzly", "Segotep", "Sama", "Golden Field", "Vitra", "Forgame", "Montech", "Phanteks", "Arctic", "Noctua", "Thermalright", "Asrock", "Biostar", "Edifier", "Microlab", "Fantech", "Akko", "Leopold", "Crucial", "Totolink", "Orico", "Unitek", "NVIDIA", "Galax", "Philips", "Mobell", "ARKTEK", "Gainward", "Zotac", "Palit", "Colorful", "JGINYUE", "Simorchip", "OCPC", "Inno3D", "PNY", "Manli", "Leadtek", "Ninja", "T-Wolf", "Xppro", "LPT", "VOC", "Eco Screen", "Elmo", "Windora", "FujiE", "Ecoprint", "ZKSoftware", "Cipherlab", "Sunkean", "DSB"] + BRANDS + ["TPlink"]
+BRAND_ALIAS = {"EDRA": "E-DRA", "XPG": "Adata", "T-Force": "TeamGroup", "WD": "Western Digital", "Macbook": "Apple", "Fuji Xerox": "Fujifilm", "TPlink": "TP-Link", "ZKSoftware": "ZKTeco"}
 COMPAT_GROUPS = ("Mực in, hộp mực", "Linh kiện máy in")  # hàng tương thích: không gán thương hiệu máy in nếu không ghi "chính hãng"
 OWN_BRANDS_COMPAT = {"Xppro", "LPT"}
 DEFAULT_BRAND = {"jasoz": "JASOZ", "navicom": "NAVICOM"}
 def find_brand(it):
     n = " " + re.split(r"\s(?:dùng cho|cho máy|cho|tương thích)\s", it["name"], maxsplit=1)[0] + " "
+    if it["group"] == "Máy tính lắp ráp (PC)":
+        n = " " + " ".join(re.sub(r"^(PC|COMBO LINH KI\S*)\s+", "", it["name"], flags=re.I).split()[:2]) + " "
     compat = it["group"] in COMPAT_GROUPS and not re.search(r"chính hãng", it["name"], re.I)
+    if it["key"].startswith("mt-"):  # linh kiện máy tính: lấy thương hiệu xuất hiện sớm nhất trong tên
+        best = None
+        for b in BRANDS:
+            m = re.search(r"(?<![A-Za-z0-9])" + re.escape(b) + r"(?![A-Za-z0-9])", n, re.I)
+            if m and (best is None or m.start() < best[0]): best = (m.start(), b)
+        return BRAND_ALIAS.get(best[1], best[1]) if best else ""
     for b in BRANDS:
         if re.search(r"(?<![A-Za-z0-9])" + re.escape(b) + r"(?![A-Za-z0-9])", n, re.I):
             if compat and b not in OWN_BRANDS_COMPAT: return ""
