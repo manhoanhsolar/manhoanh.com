@@ -33,7 +33,7 @@ if d:
     for p in d:
         k = re.sub(r"\D", "", p.get("i", ""))
         if not k: continue
-        add("cam-" + k, p["n"], p["g"], "Camera giám sát", p.get("u") or f"{SITE}/dss/{p['i']}", ds.get(k, []), p.get("p", 0), p.get("c", 0))
+        add("cam-" + k, p["n"], p["g"], "Camera giám sát", ((p["u"] if p["u"].startswith("http") else f"{SITE}/{p['u']}") if p.get("u") else f"{SITE}/dss/{p['i']}"), ds.get(k, []), p.get("p", 0), p.get("c", 0))
 a = load("amy-products.json"); asp = load("amy-specs.json") or {}
 if a:
     for p in a:
