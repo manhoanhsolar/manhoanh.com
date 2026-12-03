@@ -808,7 +808,7 @@ renderCats(); pick("all", false);
   $("mt-q").addEventListener("input",e=>{q=e.target.value; shown=PAGE; render();});
   $("mt-more").addEventListener("click",()=>{shown+=PAGE; render();});
   filters();
-  fetch("pc-products.json?v=20261203b").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("mt",open);}).catch(()=>{$("mt-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
+  fetch("pc-products.json?v=20261203c").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("mt",open);}).catch(()=>{$("mt-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
 })();
 /* ===== Điện mặt trời ===== */
 (function(){
