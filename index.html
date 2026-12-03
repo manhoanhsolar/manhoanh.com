@@ -581,7 +581,7 @@ renderCats(); pick("all", false);
 /* ===== Camera giám sát, thiết bị mạng ===== */
 (function(){
   const PAGE=24; let ALL=[], grp="Tất cả", q="", shown=PAGE;
-  const GROUPS=["Tất cả","Camera Dahua","Camera Dahua HDCVI","Camera Wi-Fi Dahua","Camera Imou Wi-Fi","Trọn bộ camera Dahua","Đầu ghi hình","Thiết bị mạng","Smarthome, chuông hình, kiểm soát","Phụ kiện, thẻ nhớ, ổ cứng","Máy in Pantum"];
+  const GROUPS=["Tất cả","Camera Dahua","Camera Dahua HDCVI","Camera Wi-Fi Dahua","Camera Imou Wi-Fi","Trọn bộ camera Dahua","Camera Hikvision","Camera Wi-Fi Hikvision","Trọn bộ camera Hikvision","Camera Ezviz Wi-Fi","Đầu ghi hình","Thiết bị mạng","Smarthome, chuông hình, kiểm soát","Phụ kiện, thẻ nhớ, ổ cứng","Máy in Pantum"];
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
   const key=p=>(p.i||"").replace(/\D/g,"")||String(ALL.indexOf(p));
@@ -597,7 +597,7 @@ renderCats(); pick("all", false);
       <div class="price">${PR(p)}</div><div class="card-actions" style="margin-top:10px"><a class="btn btn-red" href="tel:0987576188">Gọi 0987 576 188</a>
       ${MO.zbtn("cam-"+k,p.n,PT(p),"Gửi Zalo")}</div>${MO.share("cam-"+k,p.n,PT(p))}</div></div>`;
     b.innerHTML=body(SPEC?(SPEC[k]||[]):null); if(!m.open) m.showModal(); MO.opened("cam-"+k,p.n);
-    if(!SPEC){try{SPEC=await fetch("dss-specs.json?v=20261203").then(r=>r.json());}catch(e){SPEC={};} if(m.open) b.innerHTML=body(SPEC[k]||[]);}
+    if(!SPEC){try{SPEC=await fetch("dss-specs.json?v=20261203b").then(r=>r.json());}catch(e){SPEC={};} if(m.open) b.innerHTML=body(SPEC[k]||[]);}
   }
   document.getElementById("dss-grid").addEventListener("click",e=>{const t=e.target.closest(".amy-pick"); if(t) open(t.dataset.k);});
   document.getElementById("dss-grid").addEventListener("keydown",e=>{const t=e.target.closest(".amy-pick"); if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault(); open(t.dataset.k);}});
@@ -619,7 +619,7 @@ renderCats(); pick("all", false);
   document.getElementById("dss-q").addEventListener("input",e=>{q=e.target.value; shown=PAGE; render();});
   document.getElementById("dss-more").addEventListener("click",()=>{shown+=PAGE; render();});
   filters();
-  fetch("dss-products.json?v=20261203").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("cam",open);}).catch(()=>{document.getElementById("dss-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
+  fetch("dss-products.json?v=20261203b").then(r=>r.json()).then(d=>{ALL=d; render(); MO.ready("cam",open);}).catch(()=>{document.getElementById("dss-count").textContent="Không tải được danh sách, vui lòng gọi 0987 576 188.";});
 })();
 /* ===== Thiết bị văn phòng ===== */
 (function(){
