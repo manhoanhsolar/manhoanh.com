@@ -57,6 +57,13 @@ if s_:
         add(f"sl-{p['id']}", p["n"], p["g"], "Điện năng lượng mặt trời", f"{SITE}/solar/{p['i']}" if p.get("i") else "",
             ss.get(str(p["id"]), {}).get("d", []), p.get("p", 0), p.get("c", 0))
 
+pcd = load("pc-products.json"); pcs = load("pc-specs.json") or {}
+if pcd:
+    for p in pcd:
+        s = pcs.get(str(p["id"]), {})
+        add(f"mt-{p['id']}", p["n"], p["g"], "Máy tính, linh kiện", f"{SITE}/pc/{p['i']}" if p.get("i") else "",
+            s.get("h", []) + s.get("d", []), p.get("p", 0), p.get("c", 0), model=p.get("s", ""))
+
 
 # ---- làm giàu dữ liệu: thương hiệu, mã model, bảo hành (chỉ lấy từ dữ liệu có sẵn, không tự tạo) ----
 BRANDS = ["Dahua", "Imou", "TP-Link", "Tenda", "Mercusys", "Ruijie", "Pantum", "Epson", "Canon", "HP", "Brother", "Ricoh", "Fuji Xerox",
@@ -66,7 +73,7 @@ BRANDS = ["Dahua", "Imou", "TP-Link", "Tenda", "Mercusys", "Ruijie", "Pantum", "
           "Apple", "Macbook", "Dell", "Lenovo", "Acer", "LG", "AOC", "Logitech", "Isound", "Microsoft", "Kaspersky", "Bkav", "Ugreen", "JASOZ",
           "NAVICOM", "Solis", "Auxsol", "AIKO", "JA Solar", "Jinko", "Longi", "Trina", "Canadian Solar", "Deye", "Growatt", "Huawei", "SMA",
           "Luxpower", "Easyway", "Dyness", "Pylontech", "Sungrow", "GoodWe", "Ezviz", "Hikvision", "1stPlayer", "Yealink", "Grandstream"]
-BRANDS = ["Xppro", "LPT", "VOC", "Eco Screen", "Elmo", "Windora", "FujiE", "Ecoprint", "ZKSoftware", "Cipherlab", "Sunkean", "DSB"] + BRANDS + ["TPlink"]
+BRANDS = ["ARKTEK", "Gainward", "Zotac", "Palit", "Colorful", "JGINYUE", "Simorchip", "OCPC", "Inno3D", "PNY", "Manli", "Leadtek", "Ninja", "T-Wolf", "Xppro", "LPT", "VOC", "Eco Screen", "Elmo", "Windora", "FujiE", "Ecoprint", "ZKSoftware", "Cipherlab", "Sunkean", "DSB"] + BRANDS + ["TPlink"]
 BRAND_ALIAS = {"WD": "Western Digital", "Macbook": "Apple", "Fuji Xerox": "Fujifilm", "TPlink": "TP-Link", "ZKSoftware": "ZKTeco"}
 COMPAT_GROUPS = ("Mực in, hộp mực", "Linh kiện máy in")  # hàng tương thích: không gán thương hiệu máy in nếu không ghi "chính hãng"
 OWN_BRANDS_COMPAT = {"Xppro", "LPT"}
@@ -100,6 +107,7 @@ def find_warranty(it):
             if 1 <= months <= 300: return months
     return 0
 for it in items:
+    it["used"] = it["key"].startswith("mt-") and bool(re.search(r"like new", it["name"], re.I))
     it["brand"] = find_brand(it); it["mpn"] = find_model(it); it["warranty"] = find_warranty(it)
 
 seen = set()
@@ -207,7 +215,7 @@ for it in items:
     if it["img"]: prod["image"] = [it["img"]]
     if it["price"]:
         # Không ghi tình trạng kho: chưa có dữ liệu tồn kho thực tế (KiotViet chưa kết nối)
-        prod["offers"] = {"@type": "Offer", "price": it["price"], "priceCurrency": "VND", "itemCondition": "https://schema.org/NewCondition",
+        prod["offers"] = {"@type": "Offer", "price": it["price"], "priceCurrency": "VND", "itemCondition": "https://schema.org/" + ("UsedCondition" if it.get("used") else "NewCondition"),
                           "url": it["url"], "seller": {"@id": BIZ_ID}}
         if it["warranty"]:
             prod["offers"]["warranty"] = {"@type": "WarrantyPromise", "durationOfWarranty": {"@type": "QuantitativeValue", "value": it["warranty"], "unitCode": "MON"}}
@@ -321,7 +329,7 @@ HUBS = [
  ("may-tinh-tuyen-quang", "Máy tính, linh kiện, thiết bị mạng tại Tuyên Quang",
   "Máy tính, linh kiện (SSD, RAM, card màn hình, mainboard), thiết bị mạng, router, switch tại Tuyên Quang. Lắp ráp, nâng cấp, sửa chữa tận nơi. Gọi/Zalo 0987 576 188.",
   ["Lắp ráp máy tính văn phòng, máy đồ họa theo nhu cầu sử dụng.", "Nâng cấp SSD, RAM; cài đặt, vệ sinh, sửa chữa máy tính, laptop.", "Lắp đặt mạng Wi-Fi, router, switch cho gia đình, cửa hàng, cơ quan.", "Cung cấp phòng máy cho cơ quan, trường học, có xuất hóa đơn VAT."],
-  lambda it: it["group"] in ("Máy tính, linh kiện, mạng", "Thiết bị mạng", "Card mạng, Bluetooth", "Bộ chia, hub", "Cáp mạng, phụ kiện", "Phần mềm"),
+  lambda it: it["sec"] == "Máy tính, linh kiện" or it["group"] in ("Máy tính, linh kiện, mạng", "Thiết bị mạng", "Card mạng, Bluetooth", "Bộ chia, hub", "Cáp mạng, phụ kiện", "Phần mềm"),
   ["camera-wifi-hay-camera-co-day-dau-ghi"]),
  ("camera-giam-sat-tuyen-quang", "Camera giám sát tại Tuyên Quang – lắp đặt tận nơi",
   "Lắp camera giám sát tại Tuyên Quang: camera Dahua, Imou Wi-Fi, đầu ghi, ổ cứng; khảo sát miễn phí, cài xem qua điện thoại. Gọi/Zalo 0987 576 188.",
@@ -407,7 +415,7 @@ for it in items:
     rows.append({"item_id": it["key"], "title": it["name"][:150], "description": descr, "url": it["url"], "brand": it["brand"],
                  "seller_name": "Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh", "seller_url": SITE + "/", "image_url": it["img"],
                  "availability": "unknown",  # chưa có tồn kho thực tế -> không tự ghi in_stock
-                 "price": f"{regular} VND", "sale_price": f"{sale} VND" if sale else "", "mpn": it["mpn"][:70], "condition": "new",
+                 "price": f"{regular} VND", "sale_price": f"{sale} VND" if sale else "", "mpn": it["mpn"][:70], "condition": "used" if it.get("used") else "new",
                  "product_category": it["sec"] + " > " + it["group"], "is_eligible_search": "true",
                  "target_countries": '["VN"]', "store_country": "VN"})
 buf = io.StringIO(); w = csv.DictWriter(buf, fieldnames=FEED_COLS, quoting=csv.QUOTE_MINIMAL, lineterminator="\n"); w.writeheader(); w.writerows(rows)
