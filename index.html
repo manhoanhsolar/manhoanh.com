@@ -331,6 +331,49 @@
     section[id]{scroll-margin-top:120px}
   }
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+  /* ===== Quảng cáo trang chủ: chỉ hiện trên máy tính (>=1024px); nội dung trong quang-cao.json ===== */
+  .qc{display:none}
+  @media (min-width:1024px){
+    .qc.on{display:block}
+    .qc-bar{background:var(--red);color:#fff;font-size:14px;font-weight:500}
+    .qc-bar .wrap{display:flex;justify-content:center;align-items:center;gap:18px;padding-top:9px;padding-bottom:9px}
+    .qc-bar a{font-weight:700;text-decoration:underline}
+    .qc-b{padding:28px 0 8px}
+    .qc-b .wrap{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+    .qc-main{position:relative;border-radius:16px;overflow:hidden;background:var(--ink);color:#fff;min-height:320px}
+    .qc-slide{position:absolute;inset:0;padding:44px 48px;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;visibility:hidden;transition:opacity .5s}
+    .qc-slide.cur{opacity:1;visibility:visible}
+    .qc-tag{align-self:flex-start;background:var(--red);font-size:12px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:999px}
+    .qc-slide h2{font-size:34px;line-height:1.2;max-width:560px}
+    .qc-slide p{color:#c9ced6;font-size:16px;max-width:520px}
+    .qc-slide .btn{align-self:flex-start;background:#fff;color:var(--ink)}
+    .qc-dots{position:absolute;left:48px;bottom:18px;display:flex;gap:8px}
+    .qc-dots button{width:8px;height:8px;border-radius:4px;border:0;background:#6b7280;cursor:pointer;padding:0}
+    .qc-dots button[aria-current="true"]{width:26px;background:#fff}
+    .qc-side{display:flex;flex-direction:column;gap:16px}
+    .qc-tile{flex:1;border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;transition:.15s}
+    .qc-tile:hover{transform:translateY(-2px)}
+    .qc-tile.hong{background:#fde7ea}.qc-tile.vang{background:#fff4dc}
+    .qc-tile small{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--red)}
+    .qc-tile.vang small{color:#8a5a00}
+    .qc-tile b{font-size:20px;line-height:1.25}
+    .qc-tile span{font-size:14px;color:var(--muted)}
+    .qc-c{padding:8px 0 40px}
+    .qc-c h2{font-size:26px;margin-bottom:16px}
+    .qc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .qc-card{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px;background:#fff}
+    .qc-card .qc-tag{color:#fff}
+    .qc-card b{font-size:18px;line-height:1.3}
+    .qc-card span{font-size:14px;color:var(--muted)}
+    .qc-card em{margin-top:auto;font-style:normal;font-weight:700;color:var(--red)}
+    .qc-d{padding:0 0 8px}
+    .qc-d .in{border-radius:16px;background:var(--red);color:#fff;padding:28px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .qc-d b{display:block;font-size:24px;line-height:1.25;margin-bottom:4px}
+    .qc-d span{color:#fbd5da}
+    .qc-d .btn{background:#fff;color:var(--red);flex:none}
+  }
+  @media (min-width:1024px) and (prefers-reduced-motion:reduce){.qc-slide{transition:none}}
 </style>
 </head>
 <body>
@@ -341,6 +384,8 @@
     <span>Hotline/Zalo: <b><a href="tel:0987576188">0987 576 188</a></b> · <b><a href="tel:0968187531">0968 187 531</a></b></span>
   </div>
 </div>
+
+<div class="qc qc-bar" id="qc-bar" aria-label="Thông báo"></div>
 
 <header>
   <div class="wrap">
@@ -394,6 +439,8 @@
     </div>
   </section>
 
+  <div class="qc qc-b" id="qc-b"></div>
+
   <section id="danh-muc">
     <div class="wrap">
       <div class="sec-head">
@@ -403,6 +450,8 @@
       <div class="cats" id="cats"></div>
     </div>
   </section>
+
+  <div class="qc qc-c" id="qc-c"></div>
 
   <section id="san-pham" class="alt">
     <div class="wrap">
@@ -961,6 +1010,41 @@ renderCats(); pick("all", false);
 })();
 document.getElementById("yr").textContent = new Date().getFullYear();
 document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
+</script>
+
+<script>
+/* ===== Quảng cáo trang chủ: chỉ chạy trên máy tính (>=1024px). Sửa nội dung trong quang-cao.json ===== */
+(function(){
+  if(!window.matchMedia || !matchMedia("(min-width:1024px)").matches) return;
+  const e=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const ok=u=>/^(#[\w-]+|tel:\d+|https:\/\/zalo\.me\/\d+|https:\/\/manhoanh\.com\/[\w\-\/?=.]*)$/.test(u||"")?u:"#lien-he";
+  const ext=u=>/^https:\/\/zalo/.test(u)?' target="_blank" rel="noopener"':"";
+  const show=(id,html)=>{const el=document.getElementById(id); if(el&&html){el.innerHTML=html; el.classList.add("on");}};
+  fetch("quang-cao.json?v=20261204").then(r=>r.json()).then(q=>{
+    const a=q.thanh_thong_bao;
+    if(a&&a.bat&&a.chu) show("qc-bar",`<div class="wrap"><span>${e(a.chu)}</span>${a.nut?`<a href="${ok(a.link)}"${ext(a.link)}>${e(a.nut)}</a>`:""}</div>`);
+    const b=q.bang_ron, sl=(b&&b.bat&&b.chinh||[]).filter(x=>x.tieu_de);
+    if(sl.length){
+      const side=(b.phu||[]).filter(x=>x.tieu_de).slice(0,2).map(t=>`<a class="qc-tile ${t.mau==="vang"?"vang":"hong"}" href="${ok(t.link)}"${ext(t.link)}><small>${e(t.nhan)}</small><b>${e(t.tieu_de)}</b><span>${e(t.mo_ta)}</span></a>`).join("");
+      show("qc-b",`<div class="wrap"><div class="qc-main" aria-roledescription="băng rôn">${sl.map((x,i)=>`<div class="qc-slide${i?"":" cur"}">${x.nhan?`<span class="qc-tag">${e(x.nhan)}</span>`:""}<h2>${e(x.tieu_de)}</h2>${x.mo_ta?`<p>${e(x.mo_ta)}</p>`:""}${x.nut?`<a class="btn" href="${ok(x.link)}"${ext(x.link)}>${e(x.nut)}</a>`:""}</div>`).join("")}${sl.length>1?`<div class="qc-dots">${sl.map((x,i)=>`<button type="button" aria-label="Băng rôn ${i+1}" aria-current="${!i}"></button>`).join("")}</div>`:""}</div>${side?`<div class="qc-side">${side}</div>`:""}</div>`);
+      if(!side) document.querySelector("#qc-b .wrap").style.gridTemplateColumns="1fr";
+      if(sl.length>1){
+        const box=document.querySelector("#qc-b .qc-main"), ss=[...box.querySelectorAll(".qc-slide")], ds=[...box.querySelectorAll(".qc-dots button")]; let cur=0, t;
+        const go=i=>{ss[cur].classList.remove("cur"); ds[cur].setAttribute("aria-current","false"); cur=(i+ss.length)%ss.length; ss[cur].classList.add("cur"); ds[cur].setAttribute("aria-current","true");};
+        const run=()=>{clearInterval(t); if(!matchMedia("(prefers-reduced-motion:reduce)").matches) t=setInterval(()=>go(cur+1),6000);};
+        ds.forEach((d,i)=>d.addEventListener("click",()=>{go(i); run();})); box.addEventListener("mouseenter",()=>clearInterval(t)); box.addEventListener("mouseleave",run); run();
+      }
+    }
+    const c=q.uu_dai, cs=(c&&c.bat&&c.the||[]).filter(x=>x.tieu_de).slice(0,3);
+    if(cs.length) show("qc-c",`<div class="wrap"><h2>${e(c.tieu_de||"Ưu đãi đang có")}</h2><div class="qc-cards">${cs.map(x=>`<a class="qc-card" href="${ok(x.link)}"${ext(x.link)}>${x.nhan?`<span class="qc-tag">${e(x.nhan)}</span>`:""}<b>${e(x.tieu_de)}</b>${x.mo_ta?`<span>${e(x.mo_ta)}</span>`:""}<em>Xem chi tiết →</em></a>`).join("")}</div></div>`);
+    (q.dai_giua_trang||[]).filter(x=>x.bat&&x.tieu_de).forEach((x,i)=>{
+      const sec=document.getElementById(x.dat_sau); if(!sec) return;
+      const d=document.createElement("div"); d.className="qc qc-d on"; d.id="qc-d"+(i+1);
+      d.innerHTML=`<div class="wrap"><div class="in"><div><b>${e(x.tieu_de)}</b>${x.mo_ta?`<span>${e(x.mo_ta)}</span>`:""}</div>${x.nut?`<a class="btn" href="${ok(x.link)}"${ext(x.link)}>${e(x.nut)}</a>`:""}</div></div>`;
+      sec.after(d);
+    });
+  }).catch(()=>{});
+})();
 </script>
 </body>
 </html>
