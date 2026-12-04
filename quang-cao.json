@@ -1,5 +1,35 @@
 {
-  "_ghi_chu": "Quảng cáo trên trang chủ, CHỈ hiện trên màn hình rộng từ 1024px (máy tính). Mỗi mục có \"bat\": true/false để bật tắt. Chỉ ghi nội dung thật: không tự đặt giá, mức giảm hay khuyến mãi chưa có.",
+  "_ghi_chu": "Quảng cáo trên trang chủ, chỉ hiện trên máy tính. Mỗi mục có \"bat\": true/false để bật tắt. Chỉ ghi nội dung thật: không tự đặt giá, mức giảm hay khuyến mãi chưa có. \"hai_ben\" = hai cột quảng cáo dọc trái/phải (màn hình rộng từ 1560px); \"anh\" là đường dẫn ảnh trong repo nếu muốn thêm ảnh.",
+  "hai_ben": {
+    "bat": true,
+    "trai": {
+      "nhan": "CAMERA GIÁM SÁT",
+      "tieu_de": "Trọn gói camera cho gia đình và cửa hàng",
+      "mo_ta": "Khảo sát, lắp đặt, cài đặt xem trên điện thoại tại Tuyên Quang.",
+      "y": [
+        "Hóa đơn VAT đầy đủ",
+        "Lắp đặt, bảo hành tận nơi",
+        "Hikvision, Dahua chính hãng"
+      ],
+      "nut": "Xem camera",
+      "link": "#camera-giam-sat",
+      "anh": "",
+      "mau": "toi"
+    },
+    "phai": {
+      "nhan": "ĐIỆN MẶT TRỜI",
+      "tieu_de": "Khảo sát, thiết kế, lắp đặt trọn gói",
+      "mo_ta": "Inverter hòa lưới, hybrid lưu trữ, tấm pin, pin lithium.",
+      "y": [
+        "Tại Tuyên Quang",
+        "Mở cửa 7:30–22:00 mỗi ngày"
+      ],
+      "nut": "Nhắn Zalo báo giá",
+      "link": "https://zalo.me/0987576188",
+      "anh": "",
+      "mau": "do"
+    }
+  },
   "thanh_thong_bao": {
     "bat": true,
     "chu": "Lắp đặt camera, điện mặt trời tận nơi trong tỉnh Tuyên Quang · Hóa đơn VAT đầy đủ",
@@ -7,24 +37,68 @@
     "link": "tel:0987576188"
   },
   "bang_ron": {
-    "bat": true,
+    "bat": false,
     "chinh": [
-      {"nhan": "CAMERA GIÁM SÁT", "tieu_de": "Trọn gói camera cho gia đình và cửa hàng", "mo_ta": "Khảo sát, lắp đặt, cài đặt xem trên điện thoại tại Tuyên Quang.", "nut": "Xem camera", "link": "#camera-giam-sat"},
-      {"nhan": "ĐIỆN MẶT TRỜI", "tieu_de": "Khảo sát, thiết kế, lắp đặt trọn gói", "mo_ta": "Inverter hòa lưới, hybrid lưu trữ, tấm pin, pin lithium.", "nut": "Xem điện mặt trời", "link": "#dien-mat-troi"},
-      {"nhan": "MÁY TÍNH", "tieu_de": "Lắp ráp, nâng cấp máy tính tận nơi", "mo_ta": "PC văn phòng, gaming, đồ họa; laptop, màn hình và linh kiện.", "nut": "Xem máy tính", "link": "#linh-kien-may-tinh"}
+      {
+        "nhan": "CAMERA GIÁM SÁT",
+        "tieu_de": "Trọn gói camera cho gia đình và cửa hàng",
+        "mo_ta": "Khảo sát, lắp đặt, cài đặt xem trên điện thoại tại Tuyên Quang.",
+        "nut": "Xem camera",
+        "link": "#camera-giam-sat"
+      },
+      {
+        "nhan": "ĐIỆN MẶT TRỜI",
+        "tieu_de": "Khảo sát, thiết kế, lắp đặt trọn gói",
+        "mo_ta": "Inverter hòa lưới, hybrid lưu trữ, tấm pin, pin lithium.",
+        "nut": "Xem điện mặt trời",
+        "link": "#dien-mat-troi"
+      },
+      {
+        "nhan": "MÁY TÍNH",
+        "tieu_de": "Lắp ráp, nâng cấp máy tính tận nơi",
+        "mo_ta": "PC văn phòng, gaming, đồ họa; laptop, màn hình và linh kiện.",
+        "nut": "Xem máy tính",
+        "link": "#linh-kien-may-tinh"
+      }
     ],
     "phu": [
-      {"nhan": "VĂN PHÒNG", "tieu_de": "Máy in, mực in, máy chiếu", "mo_ta": "Máy scan, máy chấm công, linh kiện.", "link": "#van-phong", "mau": "hong"},
-      {"nhan": "CAMERA Ô TÔ", "tieu_de": "Camera hành trình, định vị GPS", "mo_ta": "Lắp đặt tận nơi tại Tuyên Quang.", "link": "#camera-o-to", "mau": "vang"}
+      {
+        "nhan": "VĂN PHÒNG",
+        "tieu_de": "Máy in, mực in, máy chiếu",
+        "mo_ta": "Máy scan, máy chấm công, linh kiện.",
+        "link": "#van-phong",
+        "mau": "hong"
+      },
+      {
+        "nhan": "CAMERA Ô TÔ",
+        "tieu_de": "Camera hành trình, định vị GPS",
+        "mo_ta": "Lắp đặt tận nơi tại Tuyên Quang.",
+        "link": "#camera-o-to",
+        "mau": "vang"
+      }
     ]
   },
   "uu_dai": {
-    "bat": true,
+    "bat": false,
     "tieu_de": "Ưu đãi đang có",
     "the": []
   },
   "dai_giua_trang": [
-    {"bat": true, "dat_sau": "camera-giam-sat", "tieu_de": "Doanh nghiệp, cơ quan cần mua số lượng lớn?", "mo_ta": "Báo giá theo dự án, hóa đơn VAT đầy đủ, lắp đặt và bảo hành tận nơi.", "nut": "Nhắn Zalo báo giá", "link": "https://zalo.me/0987576188"},
-    {"bat": true, "dat_sau": "linh-kien-may-tinh", "tieu_de": "Xem máy trực tiếp tại cửa hàng", "mo_ta": "Số 38 Quang Trung, phường Minh Xuân, Tuyên Quang · Mở cửa 7:30–22:00 mỗi ngày.", "nut": "Xem địa chỉ", "link": "#lien-he"}
+    {
+      "bat": false,
+      "dat_sau": "camera-giam-sat",
+      "tieu_de": "Doanh nghiệp, cơ quan cần mua số lượng lớn?",
+      "mo_ta": "Báo giá theo dự án, hóa đơn VAT đầy đủ, lắp đặt và bảo hành tận nơi.",
+      "nut": "Nhắn Zalo báo giá",
+      "link": "https://zalo.me/0987576188"
+    },
+    {
+      "bat": false,
+      "dat_sau": "linh-kien-may-tinh",
+      "tieu_de": "Xem máy trực tiếp tại cửa hàng",
+      "mo_ta": "Số 38 Quang Trung, phường Minh Xuân, Tuyên Quang · Mở cửa 7:30–22:00 mỗi ngày.",
+      "nut": "Xem địa chỉ",
+      "link": "#lien-he"
+    }
   ]
 }

@@ -374,6 +374,25 @@
     .qc-d .btn{background:#fff;color:var(--red);flex:none}
   }
   @media (min-width:1024px) and (prefers-reduced-motion:reduce){.qc-slide{transition:none}}
+
+  /* ===== Quảng cáo hai bên (cột dọc trái/phải, chỉ màn hình đủ rộng >=1560px, nội dung trong quang-cao.json) ===== */
+  .qc-rail{display:none}
+  @media (min-width:1560px){
+    .qc-rail.on{display:flex;position:fixed;top:130px;z-index:40;width:min(160px,calc((100vw - 1180px)/2 - 32px));min-height:600px;flex-direction:column;gap:12px;padding:22px 16px;border-radius:14px;background:var(--ink);color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.14)}
+    .qc-rail.trai{left:calc((100vw - 1180px)/4 - min(80px,calc((100vw - 1180px)/4 - 16px)))}
+    .qc-rail.phai{right:calc((100vw - 1180px)/4 - min(80px,calc((100vw - 1180px)/4 - 16px)))}
+    .qc-rail.do{background:var(--red)}
+    .qc-rail .qc-tag{align-self:flex-start;background:var(--red);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:999px}
+    .qc-rail.do .qc-tag{background:#fff;color:var(--red)}
+    .qc-rail img{width:100%;border-radius:10px;background:#fff}
+    .qc-rail b{font-size:20px;line-height:1.25}
+    .qc-rail p{font-size:14px;line-height:1.5;color:#d6dae0}
+    .qc-rail.do p{color:#fbd5da}
+    .qc-rail .btn{margin-top:auto;background:#fff;color:var(--ink);padding:10px 12px;font-size:14px;text-align:center}
+    .qc-rail.do .btn{color:var(--red)}
+    .qc-rail ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:#d6dae0}
+    .qc-rail.do ul{color:#fbd5da}
+  }
 </style>
 </head>
 <body>
@@ -1042,6 +1061,26 @@ document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>do
       const d=document.createElement("div"); d.className="qc qc-d on"; d.id="qc-d"+(i+1);
       d.innerHTML=`<div class="wrap"><div class="in"><div><b>${e(x.tieu_de)}</b>${x.mo_ta?`<span>${e(x.mo_ta)}</span>`:""}</div>${x.nut?`<a class="btn" href="${ok(x.link)}"${ext(x.link)}>${e(x.nut)}</a>`:""}</div></div>`;
       sec.after(d);
+    });
+  }).catch(()=>{});
+})();
+</script>
+
+<script>
+/* ===== Quảng cáo hai bên: chỉ chạy khi màn hình rộng >=1560px (đủ chỗ hai bên nội dung). Sửa trong quang-cao.json mục "hai_ben" ===== */
+(function(){
+  if(!window.matchMedia || !matchMedia("(min-width:1560px)").matches) return;
+  const e=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const ok=u=>/^(#[\w-]+|tel:\d+|https:\/\/zalo\.me\/\d+|https:\/\/manhoanh\.com\/[\w\-\/?=.]*)$/.test(u||"")?u:"#lien-he";
+  const img=u=>/^[\w\-\/]+\.(jpg|jpeg|png|webp)$/i.test(u||"")?u:"";
+  const ext=u=>/^https:\/\/zalo/.test(u)?' target="_blank" rel="noopener"':"";
+  fetch("quang-cao.json?v=20261204b").then(r=>r.json()).then(q=>{
+    const h=q.hai_ben; if(!h||!h.bat) return;
+    ["trai","phai"].forEach(side=>{
+      const x=h[side]; if(!x||!x.tieu_de) return;
+      const d=document.createElement("aside"); d.className="qc-rail on "+side+(x.mau==="do"?" do":""); d.setAttribute("aria-label","Quảng cáo");
+      d.innerHTML=`${x.nhan?`<span class="qc-tag">${e(x.nhan)}</span>`:""}${img(x.anh)?`<img src="${img(x.anh)}" alt="" loading="lazy">`:""}<b>${e(x.tieu_de)}</b>${x.mo_ta?`<p>${e(x.mo_ta)}</p>`:""}${(x.y||[]).length?`<ul>${x.y.map(i=>`<li>✓ ${e(i)}</li>`).join("")}</ul>`:""}${x.nut?`<a class="btn" href="${ok(x.link)}"${ext(x.link)}>${e(x.nut)}</a>`:""}`;
+      document.body.appendChild(d);
     });
   }).catch(()=>{});
 })();
