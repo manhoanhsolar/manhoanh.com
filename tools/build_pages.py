@@ -450,9 +450,9 @@ for dirpath, dirnames, filenames in os.walk(OUT):
         continue
     page_path = os.path.join(dirpath, "index.html")
     page_html = open(page_path, encoding="utf-8").read()
-    if re.search(r'<meta\\s+name=["\\']robots["\\']\\s+content=["\\'][^"\\']*noindex', page_html, re.I):
+    if re.search(r"""<meta\s+name=["']robots["']\s+content=["'][^"']*noindex""", page_html, re.I):
         continue
-    canonical = re.search(r'<link\\s+rel=["\\']canonical["\\']\\s+href=["\\']([^"\\']+)["\\']', page_html, re.I)
+    canonical = re.search(r"""<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']""", page_html, re.I)
     if canonical:
         candidate = canonical.group(1).strip()
         if candidate.startswith(SITE + "/"):
@@ -460,10 +460,10 @@ for dirpath, dirnames, filenames in os.walk(OUT):
 
 # Bỏ URL trùng nhưng giữ thứ tự; chỉ đưa URL thuộc tên miền chính.
 urls = list(dict.fromkeys(u for u in urls if u.startswith(SITE + "/")))
-sitemap_xml = ('<?xml version="1.0" encoding="UTF-8"?>\\n'
-               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n' +
-               "".join(f"<url><loc>{html.escape(u, quote=True)}</loc><lastmod>{TODAY}</lastmod></url>\\n" for u in urls) +
-               "</urlset>\\n")
+sitemap_xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+               "".join(f"<url><loc>{html.escape(u, quote=True)}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) +
+               "</urlset>\n")
 
 # Một nguồn sinh duy nhất: ghi đồng thời vào repository root và thư mục deploy.
 # GitHub Actions sẽ commit file root nếu có thay đổi, còn _site là bản public.
