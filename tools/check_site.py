@@ -33,8 +33,8 @@ for u in locs:
 # Mọi trang HTML được xuất bản có canonical trên tên miền chính đều phải có trong sitemap.
 for f in pages:
     h = open(f, encoding="utf-8").read()
-    if re.search(r'<meta\\s+name=["\\']robots["\\']\\s+content=["\\'][^"\\']*noindex', h, re.I): continue
-    m = re.search(r'<link\\s+rel=["\\']canonical["\\']\\s+href=["\\']([^"\\']+)["\\']', h, re.I)
+    if re.search(r"""<meta\s+name=["']robots["']\s+content=["'][^"']*noindex""", h, re.I): continue
+    m = re.search(r"""<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']""", h, re.I)
     if m and m.group(1).startswith(SITE + "/") and m.group(1) not in locset:
         err.append(f"trang có canonical nhưng thiếu trong sitemap: {m.group(1)}")
 rb = open(os.path.join(S, "robots.txt"), encoding="utf-8").read()
