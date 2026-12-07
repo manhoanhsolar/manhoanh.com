@@ -179,7 +179,7 @@ BUSINESS = {"@context": "https://schema.org", "@type": ["LocalBusiness", "Electr
     "sameAs": ["https://www.facebook.com/cameragiamsatmanhoanh", "https://www.google.com/maps/place/?q=place_id:ChIJjRUtEgCtNDER9FW8hByg1TY"]}
 
 def card(it):
-    pr = vnd(it["price"]) if it["price"] else "Liên hệ"
+    pr = ("Giá tham khảo: " + vnd(it["price"])) if it["price"] else "Liên hệ xác nhận"
     im = f'<img src="{E(it["img"])}" alt="{E(it["name"])}" loading="lazy">' if it["img"] else ""
     return f'<a class="card" href="/sp/{it["slug"]}/">{im}<b>{E(it["name"])}</b><span>{pr}</span></a>'
 
@@ -196,8 +196,8 @@ for it in items:
     idx = lst.index(it); rel = (lst[idx + 1:] + lst[:idx])[:8]
     pr_txt = vnd(it["price"]) if it["price"] else "Liên hệ"
     first = next((s for s in it["specs"] if len(s) > 20), "")
-    desc = f"{it['name']} – {('giá ' + pr_txt) if it['price'] else 'giá tốt'} tại Mạnh Oanh Tuyên Quang. {first}"[:300]
-    title = f"{it['name']} – Giá tốt tại Tuyên Quang | Mạnh Oanh"
+    desc = f"{it['name']} – {('giá tham khảo ' + pr_txt) if it['price'] else 'liên hệ xác nhận giá'} tại Mạnh Oanh Tuyên Quang. {first}"[:300]
+    title = f"{it['name']} | Thông tin sản phẩm tại Tuyên Quang – Mạnh Oanh"
     if len(title) > 95: title = f"{it['name'][:70]}… | Mạnh Oanh Tuyên Quang"
     specs = "".join(f"<li>{E(s)}</li>" for s in it["specs"][:80]) or "<li>Gọi hoặc Zalo để được tư vấn thông số chi tiết.</li>"
     var = ""
@@ -211,7 +211,7 @@ for it in items:
     body = f"""<div class="crumb"><a href="/">Trang chủ</a> › <a href="/danh-muc/{it['cat_slug']}/">{E(it['group'])}</a> › {E(it['name'])}</div>
 <div class="pd"><div>{img}</div><div><h1>{E(it['name'])}</h1><div class="note">{E(it['sec'])} · {E(it['group'])}</div>
 <div class="note">{" · ".join(x for x in [("Thương hiệu: " + E(it["brand"])) if it["brand"] else "", ("Model: " + E(it["mpn"])) if it["mpn"] else "", ("Bảo hành: " + str(it["warranty"]) + " tháng") if it["warranty"] else "", "Mã: " + it["key"]] if x)}</div>
-<div class="price">Giá: {pr_txt}{old}</div>{note}
+<div class="price">Giá tham khảo: {pr_txt}{old}</div><div class="note">Giá và tình trạng hàng cần được Mạnh Oanh xác nhận trước khi đặt mua.</div>{note}
 <div class="acts"><a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a><a class="btn zalo" href="https://zalo.me/{PHONE}" target="_blank" rel="noopener">Nhắn Zalo</a>
 <a class="btn line" href="/?sp={it['key']}">Xem trên trang chủ</a></div>
 <p class="note">Bán và lắp đặt tận nơi tại Tuyên Quang. Cửa hàng: Số 38 Quang Trung, P. Minh Xuân. Gửi link trang này qua Zalo {PHONE} để được báo giá nhanh.</p>
@@ -239,9 +239,9 @@ cats_html = []
 for (sec, g), lst in groups.items():
     gs = lst[0]["cat_slug"]; url = f"{SITE}/danh-muc/{gs}/"
     title = f"{g} tại Tuyên Quang – {len(lst)} sản phẩm | Mạnh Oanh"
-    desc = f"{g}: {len(lst)} sản phẩm chính hãng, giá tốt, lắp đặt tận nơi tại Tuyên Quang. Gọi/Zalo 0987 576 188."
+    desc = f"Danh mục {g} của Mạnh Oanh tại Tuyên Quang gồm {len(lst)} mã trong dữ liệu website. Vui lòng liên hệ để xác nhận model, giá và tình trạng hàng hiện tại."
     body = f"""<div class="crumb"><a href="/">Trang chủ</a> › <a href="/danh-muc/">Danh mục</a> › {E(g)}</div>
-<h1>{E(g)} tại Tuyên Quang</h1><p class="note">{E(sec)} · {len(lst)} sản phẩm. Bấm vào sản phẩm để xem thông số và giá. Gọi/Zalo <a href="tel:{PHONE}">0987 576 188</a> để được tư vấn.</p>
+<h1>{E(g)} tại Tuyên Quang</h1><p class="note">{E(sec)} · {len(lst)} mã trong danh mục tham khảo trên website; đây không phải số tồn kho. Bấm vào sản phẩm để xem thông số và giá tham khảo. Gọi/Zalo <a href="tel:{PHONE}">0987 576 188</a> để được tư vấn.</p>
 <div class="grid">{''.join(card(x) for x in lst)}</div>"""
     write(f"danh-muc/{gs}/index.html", page(title, desc, url, body))
     cats_html.append((sec, g, gs, len(lst)))
@@ -336,27 +336,27 @@ if arts:
 # ---- trang giới thiệu + 6 trang địa phương (SEO Tuyên Quang) ----
 HUBS = [
  ("may-tinh-tuyen-quang", "Máy tính, linh kiện, thiết bị mạng tại Tuyên Quang",
-  "Máy tính, linh kiện (SSD, RAM, card màn hình, mainboard), thiết bị mạng, router, switch tại Tuyên Quang. Lắp ráp, nâng cấp, sửa chữa tận nơi. Gọi/Zalo 0987 576 188.",
-  ["Lắp ráp máy tính văn phòng, máy đồ họa theo nhu cầu sử dụng.", "Nâng cấp SSD, RAM; cài đặt, vệ sinh, sửa chữa máy tính, laptop.", "Lắp đặt mạng Wi-Fi, router, switch cho gia đình, cửa hàng, cơ quan.", "Cung cấp phòng máy cho cơ quan, trường học, có xuất hóa đơn VAT."],
+  "Danh mục máy tính tại Mạnh Oanh gồm PC lắp ráp, laptop, màn hình, CPU, mainboard, RAM, SSD/HDD, card đồ họa và thiết bị mạng. Liên hệ để xác nhận cấu hình, giá và tình trạng hàng hiện tại.",
+  ["Tư vấn lựa chọn PC và laptop theo mục đích văn phòng, học tập, đồ họa hoặc gaming.", "Cung cấp máy tính lắp ráp, màn hình, linh kiện và thiết bị mạng theo danh mục.", "Trao đổi nhu cầu nâng cấp SSD, RAM hoặc thay thế linh kiện tương thích.", "Hỗ trợ tư vấn cấu hình cho cá nhân, cửa hàng, cơ quan và doanh nghiệp."],
   lambda it: it["sec"] == "Máy tính, linh kiện" or it["group"] in ("Máy tính, linh kiện, mạng", "Thiết bị mạng", "Card mạng, Bluetooth", "Bộ chia, hub", "Cáp mạng, phụ kiện", "Phần mềm"),
   ["lap-rap-may-tinh-pc-tuyen-quang", "chon-card-do-hoa-rtx-5060-5070", "chon-laptop-van-phong-hoc-tap", "chon-man-hinh-may-tinh", "nang-cap-ssd-ram-may-tinh-cu", "chon-nguon-may-tinh-psu", "thiet-bi-mang-wifi-gia-dinh-cua-hang", "phan-mem-ban-quyen-windows-office"]),
  ("camera-giam-sat-tuyen-quang", "Camera giám sát tại Tuyên Quang – lắp đặt tận nơi",
-  "Lắp camera giám sát tại Tuyên Quang: camera Dahua, Imou Wi-Fi, đầu ghi, ổ cứng; khảo sát miễn phí, cài xem qua điện thoại. Gọi/Zalo 0987 576 188.",
+  "Danh mục camera Dahua, Hikvision, Imou, Ezviz, đầu ghi và thiết bị mạng tại Mạnh Oanh. Liên hệ để trao đổi nhu cầu, kiểm tra model và xác nhận phương án lắp đặt. Gọi/Zalo 0987 576 188.",
   ["Khảo sát miễn phí, tư vấn vị trí đặt camera cho nhà ở, cửa hàng, nhà xưởng.", "Lắp camera Wi-Fi hoặc hệ camera có dây kèm đầu ghi, đi dây gọn.", "Cài đặt xem trực tiếp, xem lại qua điện thoại cho cả gia đình.", "Bảo hành, sửa chữa, nâng cấp hệ thống camera có sẵn."],
   lambda it: it["sec"] == "Camera giám sát" and it["group"] not in ("Máy in Pantum", "Thiết bị mạng"),
   ["lap-camera-giam-sat-gia-dinh-tuyen-quang", "camera-wifi-hay-camera-co-day-dau-ghi", "camera-hikvision-ezviz-imou-dahua-chon-hang-nao", "camera-wifi-trong-nha-ngoai-troi", "o-cung-dau-ghi-luu-duoc-bao-nhieu-ngay"]),
  ("may-in-tuyen-quang", "Máy in, mực in, thiết bị văn phòng tại Tuyên Quang",
-  "Máy in laser, in phun, máy in nhiệt, mực in, hộp mực, máy scan, máy chiếu, máy chấm công tại Tuyên Quang. Đổ mực, sửa máy in tận nơi. Gọi/Zalo 0987 576 188.",
+  "Danh mục máy in laser, máy in đa chức năng, mực in, hộp mực, máy scan, máy chiếu và thiết bị văn phòng tại Mạnh Oanh. Liên hệ để xác nhận model, giá và tình trạng hàng. Gọi/Zalo 0987 576 188.",
   ["Bán máy in văn phòng, máy in màu, máy in hóa đơn, máy in tem nhãn.", "Đổ mực, thay hộp mực, sửa kẹt giấy, bản in mờ.", "Máy scan, máy chiếu, màn chiếu, máy chấm công cho cơ quan, trường học.", "Bảo trì định kỳ cho doanh nghiệp, có xuất hóa đơn VAT."],
   lambda it: it["group"] in ("Máy in", "Máy in Pantum", "Mực in, hộp mực", "Linh kiện máy in", "Máy scan", "Máy chiếu, màn chiếu", "Chấm công, mã vạch", "Máy văn phòng khác"),
   ["chon-may-in-van-phong", "muc-in-chinh-hang-hay-tuong-thich", "chon-may-chieu-phong-hop-lop-hoc"]),
  ("dinh-vi-o-to-tuyen-quang", "Định vị ô tô, camera hành trình tại Tuyên Quang",
-  "Định vị GPS ô tô, xe máy, camera hành trình, thiết bị giám sát hành trình cho xe kinh doanh vận tải tại Tuyên Quang. Lắp đặt kín đáo, hướng dẫn tận nơi.",
+  "Danh mục định vị GPS, camera hành trình, camera giám sát ô tô, camera lùi và phụ kiện tại Mạnh Oanh. Liên hệ để xác nhận thiết bị phù hợp phương tiện và phương án lắp đặt.",
   ["Lắp định vị GPS chống trộm, theo dõi xe qua điện thoại.", "Camera hành trình trước – sau, camera lùi, màn hình ô tô.", "Thiết bị giám sát hành trình, camera ghi hình người lái cho xe kinh doanh vận tải.", "Lắp đặt kín đáo, gọn gàng, cài app và hướng dẫn tại chỗ."],
   lambda it: it["sec"] == "Camera ô tô, định vị",
   ["dinh-vi-gps-o-to-xe-may", "camera-hanh-trinh-xe-kinh-doanh-van-tai"]),
  ("dien-nang-luong-mat-troi-tuyen-quang", "Điện năng lượng mặt trời tại Tuyên Quang",
-  "Lắp điện mặt trời áp mái tại Tuyên Quang: tấm pin, inverter hòa lưới, inverter hybrid, pin lưu trữ lithium. Khảo sát miễn phí, hỗ trợ thủ tục với điện lực.",
+  "Danh mục tấm pin mặt trời, inverter hòa lưới, inverter hybrid, pin lưu trữ lithium và phụ kiện tại Mạnh Oanh. Phương án hệ thống và chi phí cần được xác định theo nhu cầu điện và điều kiện công trình.",
   ["Khảo sát mái, tính công suất theo hóa đơn tiền điện, miễn phí.", "Hệ hòa lưới và hệ hybrid có pin lưu trữ cho gia đình, cửa hàng, nhà xưởng.", "Hỗ trợ hồ sơ thông báo với điện lực theo quy định hiện hành.", "Bảo hành, bảo trì, cài app theo dõi sản lượng trên điện thoại."],
   lambda it: it["sec"] == "Điện năng lượng mặt trời",
   ["lap-dien-mat-troi-ap-mai-tuyen-quang", "dien-mat-troi-hoa-luoi-hay-hybrid", "cach-tinh-cong-suat-dien-mat-troi-theo-hoa-don", "chon-pin-luu-tru-lithium"]),
