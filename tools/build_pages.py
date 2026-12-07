@@ -439,9 +439,37 @@ write("feeds/openai-feed-report.txt", "\n".join(rep) + "\n")
 print("Feed:", len(rows), "dòng hợp lệ;", {k: len(v) for k, v in errs.items()})
 
 # ---- sitemap + robots ----
+# Bắt đầu từ các URL được sinh từ dữ liệu sản phẩm/danh mục/bài tư vấn.
 urls = [SITE + "/", SITE + "/danh-muc/", SITE + "/tu-van/", about_url] + [f"{SITE}/{h[0]}/" for h in hub_links] + [f"{SITE}/tu-van/{a['slug']}/" for a in arts] + [f"{SITE}/danh-muc/{c[2]}/" for c in cats_html] + [it["url"] for it in items]
-write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+
+# Tự phát hiện mọi trang tĩnh có index.html và canonical trong bản build.
+# Nhờ đó bài viết/landing page mới được đưa vào sitemap mà không cần cập nhật danh sách thủ công.
+for dirpath, dirnames, filenames in os.walk(OUT):
+    dirnames[:] = [d for d in dirnames if not d.startswith(".")]
+    if "index.html" not in filenames:
+        continue
+    page_path = os.path.join(dirpath, "index.html")
+    page_html = open(page_path, encoding="utf-8").read()
+    if re.search(r'<meta\\s+name=["\\']robots["\\']\\s+content=["\\'][^"\\']*noindex', page_html, re.I):
+        continue
+    canonical = re.search(r'<link\\s+rel=["\\']canonical["\\']\\s+href=["\\']([^"\\']+)["\\']', page_html, re.I)
+    if canonical:
+        candidate = canonical.group(1).strip()
+        if candidate.startswith(SITE + "/"):
+            urls.append(candidate)
+
+# Bỏ URL trùng nhưng giữ thứ tự; chỉ đưa URL thuộc tên miền chính.
+urls = list(dict.fromkeys(u for u in urls if u.startswith(SITE + "/")))
+sitemap_xml = ('<?xml version="1.0" encoding="UTF-8"?>\\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n' +
+               "".join(f"<url><loc>{html.escape(u, quote=True)}</loc><lastmod>{TODAY}</lastmod></url>\\n" for u in urls) +
+               "</urlset>\\n")
+
+# Một nguồn sinh duy nhất: ghi đồng thời vào repository root và thư mục deploy.
+# GitHub Actions sẽ commit file root nếu có thay đổi, còn _site là bản public.
+with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+    f.write(sitemap_xml)
+write("sitemap.xml", sitemap_xml)
 INDEXNOW_KEY = "f14e740b4632dbf9741376f7c607a0ef"
 write("robots.txt", "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Bingbot", "Googlebot"])
       + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
