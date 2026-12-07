@@ -22,10 +22,21 @@ for f in pages:
                 if "availability" in o: warn.append(f"{rel}: có availability (cần dữ liệu kho thật)")
             if d.get("brand"): c["brand"] += 1
 sm = open(os.path.join(S, "sitemap.xml"), encoding="utf-8").read()
+root_sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+if sm != root_sm: err.append("sitemap.xml trong repository khác sitemap.xml trong _site")
 locs = re.findall(r"<loc>(.*?)</loc>", sm)
+if len(locs) != len(set(locs)): err.append("sitemap có URL trùng lặp")
+locset = set(locs)
 for u in locs:
     p = os.path.join(S, u.replace(SITE + "/", "").rstrip("/"), "index.html") if u != SITE + "/" else os.path.join(S, "index.html")
     if not os.path.exists(p): err.append(f"sitemap trỏ tới trang không tồn tại: {u}")
+# Mọi trang HTML được xuất bản có canonical trên tên miền chính đều phải có trong sitemap.
+for f in pages:
+    h = open(f, encoding="utf-8").read()
+    if re.search(r'<meta\\s+name=["\\']robots["\\']\\s+content=["\\'][^"\\']*noindex', h, re.I): continue
+    m = re.search(r'<link\\s+rel=["\\']canonical["\\']\\s+href=["\\']([^"\\']+)["\\']', h, re.I)
+    if m and m.group(1).startswith(SITE + "/") and m.group(1) not in locset:
+        err.append(f"trang có canonical nhưng thiếu trong sitemap: {m.group(1)}")
 rb = open(os.path.join(S, "robots.txt"), encoding="utf-8").read()
 if re.search(r"User-agent:\s*OAI-SearchBot\s*\n\s*Disallow:\s*/\s*$", rb, re.M): err.append("robots.txt chặn OAI-SearchBot")
 if "Sitemap:" not in rb: err.append("robots.txt thiếu Sitemap")
