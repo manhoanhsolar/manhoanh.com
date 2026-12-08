@@ -182,20 +182,38 @@
   "lead-6e-utp25": {
     "d": [
       "Thương hiệu: LEAD CABLE",
+      "Mã sản phẩm nhà sản xuất: C62510LE",
       "Chuẩn cáp: Cat6E UTP",
-      "Ruột dẫn: 25AWG/4PRS theo tên model",
-      "Thông tin chi tiết về vỏ cáp, chiều dài cuộn, tần số và chứng chỉ cần đối chiếu trang/catalogue nhà sản xuất trước khi công bố.",
-      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam."
+      "Ruột dẫn: 25AWG/4PRS, đồng LS Hàn Quốc nguyên chất 99,95%; SEI (Thái Lan)",
+      "Đường kính ruột dẫn: 0,45mm",
+      "Cách điện lõi: HDPE; lõi chữ thập PEHD",
+      "Vỏ cáp: PVC nguyên sinh màu xanh",
+      "Chiều dài: 305m/cuộn",
+      "Tần số hoạt động: 250MHz",
+      "Khoảng truyền tín hiệu tham khảo do Việt Hàn công bố: 150–180m",
+      "Ứng dụng: mạng máy tính, camera, viễn thông",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Tiêu chuẩn nhà sản xuất liệt kê: ISO 9001:2015, Quatest 1, TIA/EIA-568-B2, TCVN 8698:2011."
     ]
   },
   "lead-5e-ftp25": {
     "d": [
       "Thương hiệu: LEAD CABLE",
+      "Mã sản phẩm nhà sản xuất: C5F2509LE",
       "Chuẩn cáp: Cat5e FTP",
-      "Ruột dẫn: 25AWG/4PRS theo tên model",
-      "Cấu trúc FTP có lớp chống nhiễu; cần đối chiếu cấu hình và thông số lô hàng theo catalogue mới nhất.",
-      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam.",
-      "Chiều dài cuộn và tần số hoạt động: liên hệ xác nhận theo mã hàng."
+      "Ruột dẫn: 25AWG/4PRS, đồng LS Hàn Quốc nguyên chất 99,95%",
+      "Đường kính ruột dẫn: 0,45mm",
+      "Cách điện lõi: HDPE",
+      "Vỏ cáp: PVC nguyên sinh màu ghi",
+      "Chiều dài: 305m/cuộn",
+      "Lớp chống nhiễu: băng nhôm",
+      "Chống ẩm: dầu Jelly",
+      "Tiếp mát: sợi CCA; cách nhiệt màng PS",
+      "Tần số hoạt động: 100MHz",
+      "Khoảng truyền tín hiệu tham khảo do Việt Hàn công bố: 120–140m",
+      "Ứng dụng: mạng máy tính, camera, viễn thông",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Lưu ý: sợi CCA là dây tiếp mát, ruột dẫn tín hiệu là đồng nguyên chất."
     ]
   },
   "lsdvh-5e-utpda25": {
