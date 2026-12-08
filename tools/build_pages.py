@@ -212,7 +212,6 @@ for it in items:
     title = f"{it['name']} | Thông tin sản phẩm tại Tuyên Quang – Mạnh Oanh"
     if len(title) > 95: title = f"{it['name'][:70]}… | Mạnh Oanh Tuyên Quang"
     specs = "".join(f"<li>{E(s)}</li>" for s in it["specs"][:80]) or "<li>Gọi hoặc Zalo để được tư vấn thông số chi tiết.</li>"
-    source = f'<p class="note">Nguồn thông tin và ảnh sản phẩm: <a href="{E(it["source_url"])}" target="_blank" rel="noopener">Việt Hàn – trang nhà sản xuất</a>. Thông số cần đối chiếu theo mã hàng và lô giao thực tế.</p>' if it.get("source_url") else ""
     var = ""
     if it["variants"]:
         var = '<h2>Giá theo loại</h2><table class="v">' + "".join(
@@ -228,7 +227,7 @@ for it in items:
 <div class="acts"><a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a><a class="btn zalo" href="https://zalo.me/{PHONE}" target="_blank" rel="noopener">Nhắn Zalo</a>
 <a class="btn line" href="/?sp={it['key']}">Xem trên trang chủ</a></div>
 <p class="note">Bán và lắp đặt tận nơi tại Tuyên Quang. Cửa hàng: Số 38 Quang Trung, P. Minh Xuân. Gửi link trang này qua Zalo {PHONE} để được báo giá nhanh.</p>
-{var}<h2>Thông số kỹ thuật, tính năng</h2><ul class="sp">{specs}</ul>{source}</div></div>
+{var}<h2>Thông số kỹ thuật, tính năng</h2><ul class="sp">{specs}</ul></div></div>
 <h2>Sản phẩm cùng loại</h2><div class="grid">{''.join(card(x) for x in rel)}</div>"""
     prod = {"@context": "https://schema.org", "@type": "Product", "@id": it["url"] + "#sp", "name": it["name"],
             "description": " ".join(it["specs"][:6])[:1000] or it["name"], "sku": it["key"], "category": it["sec"] + " > " + it["group"], "url": it["url"]}
