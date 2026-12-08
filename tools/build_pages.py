@@ -120,7 +120,7 @@ for it in items:
 
 # Tách riêng cáp mạng khỏi nhóm phụ kiện tổng hợp để tạo danh mục SEO và URL sản phẩm rõ ràng.
 for it in items:
-    if it["key"].startswith("pk-") and re.search(r"\\bcáp mạng\\b", it["name"], re.I):
+    if it["key"].startswith("pk-") and re.search(r"\bcáp mạng\b", it["name"], re.I):
         it["group"] = "Cáp mạng"
 
 seen = set()
@@ -343,7 +343,7 @@ HUBS = [
  ("cap-mang-tuyen-quang", "Cáp mạng Tuyên Quang – Cat5e, Cat6, Cat6A và cáp camera",
   "Mạnh Oanh tư vấn cáp mạng Cat5e, Cat6, Cat6A, cáp ngoài trời và cáp dùng cho hệ thống camera. Có lựa chọn lõi đồng nguyên chất hoặc CCA, quy cách cuộn 100m và 305m theo từng mã hàng. Bán buôn, bán lẻ, giao hàng tại Tuyên Quang và các tỉnh lân cận. Liên hệ để xác nhận thương hiệu, thông số, giá và tình trạng hàng.",
   ["Tư vấn cáp mạng theo chuẩn Cat5e, Cat6, Cat6A và yêu cầu của từng công trình.", "Có lựa chọn cáp lõi đồng nguyên chất và CCA; kiểm tra đúng vật liệu lõi theo từng mã hàng.", "Tư vấn quy cách cuộn 100m, thùng 305m và phương án cấp hàng theo khối lượng thi công.", "Phục vụ khách mua lẻ, thợ thi công, cửa hàng, đại lý và đơn vị triển khai camera – mạng LAN.", "Giao hàng tại Tuyên Quang và các tỉnh lân cận; trao đổi trước về số lượng và lịch giao."],
-  lambda it: it["key"].startswith("pk-") and re.search(r"\\bcáp mạng\\b", it["name"], re.I),
+  lambda it: it["key"].startswith("pk-") and re.search(r"\bcáp mạng\b", it["name"], re.I),
   []),
  ("may-tinh-tuyen-quang", "Máy tính, linh kiện, thiết bị mạng tại Tuyên Quang",
   "Danh mục máy tính tại Mạnh Oanh gồm PC lắp ráp, laptop, màn hình, CPU, mainboard, RAM, SSD/HDD, card đồ họa và thiết bị mạng. Liên hệ để xác nhận cấu hình, giá và tình trạng hàng hiện tại.",
@@ -395,9 +395,9 @@ for slug_, h1, desc_, svc, pick, art_slugs in HUBS:
 {('<h2>Bài tư vấn liên quan</h2><ul class="sp">' + artl + '</ul>') if artl else ''}
 <h2>Địa chỉ cửa hàng</h2><p>Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh · Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang · Mở cửa 7:30–22:00 hằng ngày · Điện thoại/Zalo <a href="tel:{PHONE}">0987 576 188</a>, <a href="tel:{PHONE2}">0968 187 531</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJjRUtEgCtNDER9FW8hByg1TY" target="_blank" rel="noopener">Chỉ đường Google Maps</a></p>"""
     if slug_ == "cap-mang-tuyen-quang":
-        cat5 = [x for x in lst if re.search(r"\\bcat\\s*5e\\b", x["name"], re.I)]
-        cat6 = [x for x in lst if re.search(r"\\bcat\\s*6\\b", x["name"], re.I) and not re.search(r"\\bcat\\s*6a\\b", x["name"], re.I)]
-        cat78 = [x for x in lst if re.search(r"\\bcat\\s*(7|8)\\b", x["name"], re.I)]
+        cat5 = [x for x in lst if re.search(r"\bcat\s*5e\b", x["name"], re.I)]
+        cat6 = [x for x in lst if re.search(r"\bcat\s*6\b", x["name"], re.I) and not re.search(r"\bcat\s*6a\b", x["name"], re.I)]
+        cat78 = [x for x in lst if re.search(r"\bcat\s*(7|8)\b", x["name"], re.I)]
         body = f"""<div class="crumb"><a href="/">Trang chủ</a> › Cáp mạng Tuyên Quang</div>
 <h1>Cáp mạng Tuyên Quang – Cat5e, Cat6, Cat6A, cáp ngoài trời và cáp camera</h1>
 <p>Mạnh Oanh cung cấp và tư vấn các dòng cáp mạng phục vụ thi công mạng LAN, camera IP, văn phòng, cửa hàng và công trình. Danh mục lựa chọn gồm Cat5e, Cat6, Cat6A, cáp ngoài trời và cáp dùng cho camera; có loại lõi đồng nguyên chất hoặc CCA, quy cách 100m và 305m theo từng sản phẩm. Thương hiệu được xác nhận theo nhãn và hồ sơ của từng mã hàng; không mặc định mọi sản phẩm cùng một hãng.</p>
