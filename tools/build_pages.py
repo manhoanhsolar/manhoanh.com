@@ -340,11 +340,6 @@ if arts:
 
 # ---- trang giới thiệu + 6 trang địa phương (SEO Tuyên Quang) ----
 HUBS = [
- ("cap-mang-tuyen-quang", "Cáp mạng Tuyên Quang – Cat5e, Cat6, Cat6A và cáp camera",
-  "Mạnh Oanh tư vấn cáp mạng Cat5e, Cat6, Cat6A, cáp ngoài trời và cáp dùng cho hệ thống camera. Có lựa chọn lõi đồng nguyên chất hoặc CCA, quy cách cuộn 100m và 305m theo từng mã hàng. Bán buôn, bán lẻ, giao hàng tại Tuyên Quang và các tỉnh lân cận. Liên hệ để xác nhận thương hiệu, thông số, giá và tình trạng hàng.",
-  ["Tư vấn cáp mạng theo chuẩn Cat5e, Cat6, Cat6A và yêu cầu của từng công trình.", "Có lựa chọn cáp lõi đồng nguyên chất và CCA; kiểm tra đúng vật liệu lõi theo từng mã hàng.", "Tư vấn quy cách cuộn 100m, thùng 305m và phương án cấp hàng theo khối lượng thi công.", "Phục vụ khách mua lẻ, thợ thi công, cửa hàng, đại lý và đơn vị triển khai camera – mạng LAN.", "Giao hàng tại Tuyên Quang và các tỉnh lân cận; trao đổi trước về số lượng và lịch giao."],
-  lambda it: it["key"].startswith("pk-") and re.search(r"\bcáp mạng\b", it["name"], re.I),
-  []),
  ("may-tinh-tuyen-quang", "Máy tính, linh kiện, thiết bị mạng tại Tuyên Quang",
   "Danh mục máy tính tại Mạnh Oanh gồm PC lắp ráp, laptop, màn hình, CPU, mainboard, RAM, SSD/HDD, card đồ họa và thiết bị mạng. Liên hệ để xác nhận cấu hình, giá và tình trạng hàng hiện tại.",
   ["Tư vấn lựa chọn PC và laptop theo mục đích văn phòng, học tập, đồ họa hoặc gaming.", "Cung cấp máy tính lắp ráp, màn hình, linh kiện và thiết bị mạng theo danh mục.", "Trao đổi nhu cầu nâng cấp SSD, RAM hoặc thay thế linh kiện tương thích.", "Hỗ trợ tư vấn cấu hình cho cá nhân, cửa hàng, cơ quan và doanh nghiệp."],
