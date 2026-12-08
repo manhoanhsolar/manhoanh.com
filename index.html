@@ -1210,11 +1210,13 @@ document.addEventListener("click", function(event) {
   ];
   function route(prefix,p){
     if(prefix==="cam"){const m=String(p.i||"").match(/(\d+)/);return m?"cam-"+m[1]:"";}
+    if(prefix==="vh")return p.url||"";
     return prefix+"-"+String(p.id==null?"":p.id);
   }
   function close(){panel.classList.remove("open");input.setAttribute("aria-expanded","false");active=-1;}
   function openItem(item){
     close();
+    if(item.route&&item.route.startsWith("/")){window.location.href=item.route;return;}
     if(typeof MO!=="undefined"&&item.route) MO.open(item.route);
     else if(item.section){document.getElementById(item.section)?.scrollIntoView({behavior:"smooth"});}
   }
