@@ -118,6 +118,11 @@ for it in items:
     it["used"] = it["key"].startswith("mt-") and bool(re.search(r"like new", it["name"], re.I))
     it["brand"] = find_brand(it); it["mpn"] = find_model(it); it["warranty"] = find_warranty(it)
 
+# Tách riêng cáp mạng khỏi nhóm phụ kiện tổng hợp để tạo danh mục SEO và URL sản phẩm rõ ràng.
+for it in items:
+    if it["key"].startswith("pk-") and re.search(r"\\bcáp mạng\\b", it["name"], re.I):
+        it["group"] = "Cáp mạng"
+
 seen = set()
 for it in items:
     base = slug(it["name"]) or "san-pham"
@@ -160,7 +165,7 @@ def page(title, desc, canon, body, img="", ld=None):
 <header><div class="w hd"><a class="brand" href="/"><img src="/logo-512.jpg" alt="Logo Mạnh Oanh"><span>MẠNH OANH<small>Thiết bị công nghệ</small></span></a>
 <a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a></div></header><main class="w">{body}</main>
 <footer><div class="w"><b>Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh</b><br>Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang · Mở cửa 7:30–22:00 hằng ngày<br>
-Điện thoại / Zalo: <a href="tel:{PHONE}">0987 576 188</a> · <a href="tel:{PHONE2}">0968 187 531</a> · MST 5000827751<br><a href="/">Về trang chủ manhoanh.com</a> · <a href="/danh-muc/">Tất cả danh mục</a> · <a href="/tu-van/">Tư vấn</a> · <a href="/gioi-thieu/">Giới thiệu</a><br><a href="/may-tinh-tuyen-quang/">Máy tính Tuyên Quang</a> · <a href="/camera-giam-sat-tuyen-quang/">Camera giám sát Tuyên Quang</a> · <a href="/may-in-tuyen-quang/">Máy in Tuyên Quang</a> · <a href="/dinh-vi-o-to-tuyen-quang/">Định vị ô tô Tuyên Quang</a> · <a href="/dien-nang-luong-mat-troi-tuyen-quang/">Điện mặt trời Tuyên Quang</a> · <a href="/the-nho-o-cung-tuyen-quang/">Thẻ nhớ, ổ cứng Tuyên Quang</a></div></footer></body></html>"""
+Điện thoại / Zalo: <a href="tel:{PHONE}">0987 576 188</a> · <a href="tel:{PHONE2}">0968 187 531</a> · MST 5000827751<br><a href="/">Về trang chủ manhoanh.com</a> · <a href="/danh-muc/">Tất cả danh mục</a> · <a href="/tu-van/">Tư vấn</a> · <a href="/gioi-thieu/">Giới thiệu</a><br><a href="/may-tinh-tuyen-quang/">Máy tính Tuyên Quang</a> · <a href="/camera-giam-sat-tuyen-quang/">Camera giám sát Tuyên Quang</a> · <a href="/may-in-tuyen-quang/">Máy in Tuyên Quang</a> · <a href="/dinh-vi-o-to-tuyen-quang/">Định vị ô tô Tuyên Quang</a> · <a href="/dien-nang-luong-mat-troi-tuyen-quang/">Điện mặt trời Tuyên Quang</a> · <a href="/cap-mang-tuyen-quang/">Cáp mạng Tuyên Quang</a> · <a href="/the-nho-o-cung-tuyen-quang/">Thẻ nhớ, ổ cứng Tuyên Quang</a></div></footer></body></html>"""
 
 BIZ_ID = SITE + "/#cua-hang"
 ORG = {"@type": ["LocalBusiness", "ElectronicsStore"], "@id": BIZ_ID, "name": "Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh",
@@ -335,6 +340,11 @@ if arts:
 
 # ---- trang giới thiệu + 6 trang địa phương (SEO Tuyên Quang) ----
 HUBS = [
+ ("cap-mang-tuyen-quang", "Cáp mạng Tuyên Quang – Cat5e, Cat6, Cat6A và cáp camera",
+  "Mạnh Oanh tư vấn cáp mạng Cat5e, Cat6, Cat6A, cáp ngoài trời và cáp dùng cho hệ thống camera. Có lựa chọn lõi đồng nguyên chất hoặc CCA, quy cách cuộn 100m và 305m theo từng mã hàng. Bán buôn, bán lẻ, giao hàng tại Tuyên Quang và các tỉnh lân cận. Liên hệ để xác nhận thương hiệu, thông số, giá và tình trạng hàng.",
+  ["Tư vấn cáp mạng theo chuẩn Cat5e, Cat6, Cat6A và yêu cầu của từng công trình.", "Có lựa chọn cáp lõi đồng nguyên chất và CCA; kiểm tra đúng vật liệu lõi theo từng mã hàng.", "Tư vấn quy cách cuộn 100m, thùng 305m và phương án cấp hàng theo khối lượng thi công.", "Phục vụ khách mua lẻ, thợ thi công, cửa hàng, đại lý và đơn vị triển khai camera – mạng LAN.", "Giao hàng tại Tuyên Quang và các tỉnh lân cận; trao đổi trước về số lượng và lịch giao."],
+  lambda it: it["key"].startswith("pk-") and re.search(r"\\bcáp mạng\\b", it["name"], re.I),
+  []),
  ("may-tinh-tuyen-quang", "Máy tính, linh kiện, thiết bị mạng tại Tuyên Quang",
   "Danh mục máy tính tại Mạnh Oanh gồm PC lắp ráp, laptop, màn hình, CPU, mainboard, RAM, SSD/HDD, card đồ họa và thiết bị mạng. Liên hệ để xác nhận cấu hình, giá và tình trạng hàng hiện tại.",
   ["Tư vấn lựa chọn PC và laptop theo mục đích văn phòng, học tập, đồ họa hoặc gaming.", "Cung cấp máy tính lắp ráp, màn hình, linh kiện và thiết bị mạng theo danh mục.", "Trao đổi nhu cầu nâng cấp SSD, RAM hoặc thay thế linh kiện tương thích.", "Hỗ trợ tư vấn cấu hình cho cá nhân, cửa hàng, cơ quan và doanh nghiệp."],
@@ -384,11 +394,45 @@ for slug_, h1, desc_, svc, pick, art_slugs in HUBS:
 <h2>Sản phẩm tiêu biểu</h2><div class="grid">{"".join(card(x) for x in feat)}</div>
 {('<h2>Bài tư vấn liên quan</h2><ul class="sp">' + artl + '</ul>') if artl else ''}
 <h2>Địa chỉ cửa hàng</h2><p>Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh · Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang · Mở cửa 7:30–22:00 hằng ngày · Điện thoại/Zalo <a href="tel:{PHONE}">0987 576 188</a>, <a href="tel:{PHONE2}">0968 187 531</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJjRUtEgCtNDER9FW8hByg1TY" target="_blank" rel="noopener">Chỉ đường Google Maps</a></p>"""
+    if slug_ == "cap-mang-tuyen-quang":
+        cat5 = [x for x in lst if re.search(r"\\bcat\\s*5e\\b", x["name"], re.I)]
+        cat6 = [x for x in lst if re.search(r"\\bcat\\s*6\\b", x["name"], re.I) and not re.search(r"\\bcat\\s*6a\\b", x["name"], re.I)]
+        cat78 = [x for x in lst if re.search(r"\\bcat\\s*(7|8)\\b", x["name"], re.I)]
+        body = f"""<div class="crumb"><a href="/">Trang chủ</a> › Cáp mạng Tuyên Quang</div>
+<h1>Cáp mạng Tuyên Quang – Cat5e, Cat6, Cat6A, cáp ngoài trời và cáp camera</h1>
+<p>Mạnh Oanh cung cấp và tư vấn các dòng cáp mạng phục vụ thi công mạng LAN, camera IP, văn phòng, cửa hàng và công trình. Danh mục lựa chọn gồm Cat5e, Cat6, Cat6A, cáp ngoài trời và cáp dùng cho camera; có loại lõi đồng nguyên chất hoặc CCA, quy cách 100m và 305m theo từng sản phẩm. Thương hiệu được xác nhận theo nhãn và hồ sơ của từng mã hàng; không mặc định mọi sản phẩm cùng một hãng.</p>
+<div class="acts"><a class="btn red" href="tel:{PHONE}">Gọi báo giá sỉ</a><a class="btn zalo" href="https://zalo.me/{PHONE}" target="_blank" rel="noopener">Nhắn Zalo</a></div>
+<h2>Danh mục cáp mạng</h2><ul class="sp">
+<li><b>Cáp mạng Cat5e:</b> lựa chọn cho mạng LAN thông dụng và các hệ thống camera IP phù hợp với yêu cầu băng thông.</li>
+<li><b>Cáp mạng Cat6:</b> lựa chọn cho hệ thống mạng cần băng thông cao hơn; kiểm tra cấu trúc lõi, vật liệu và chiều dài tuyến trước khi thi công.</li>
+<li><b>Cáp mạng Cat6A:</b> tư vấn theo yêu cầu công trình; liên hệ để xác nhận mã hàng, cấu trúc chống nhiễu và tình trạng cung ứng.</li>
+<li><b>Cáp mạng ngoài trời:</b> chọn loại có cấu tạo vỏ và khả năng bảo vệ phù hợp môi trường lắp đặt; cần xác nhận loại vỏ, chống UV/chống nước theo tài liệu sản phẩm.</li>
+<li><b>Cáp mạng camera:</b> tư vấn theo loại camera, khoảng cách, phương án cấp nguồn/PoE và điều kiện đi dây thực tế.</li>
+</ul>
+<h2>Chọn lõi đồng nguyên chất hay CCA?</h2><p>Cáp lõi đồng nguyên chất (OFC/solid copper theo công bố từng model) và cáp CCA có đặc tính dẫn điện, điện trở và mức giá khác nhau. Với tuyến cáp dài, hệ thống PoE hoặc công trình cần độ ổn định cao, nên ưu tiên kiểm tra và lựa chọn cáp đồng nguyên chất có thông số rõ ràng. Cáp CCA chỉ nên dùng khi phù hợp thiết bị, chiều dài tuyến và yêu cầu của công trình. Mạnh Oanh sẽ đối chiếu vật liệu lõi theo thông số từng mã, không suy đoán từ màu vỏ hay hình thức cuộn.</p>
+<h2>Quy cách cuộn 100m và 305m</h2><p>Quy cách 100m phù hợp nhu cầu nhỏ hoặc công trình cần chia tuyến; cuộn/thùng 305m thường phù hợp đội thi công và đại lý. Danh mục sản phẩm trực tuyến hiện có một số mã JASOZ Cat5e và Cat6 quy cách 305m; quy cách 100m và các thương hiệu khác cần xác nhận theo lô hàng thực tế trước khi đặt.</p>
+<h2>Cáp mạng Cat5e đang có trong danh mục tham khảo</h2><div class="grid">{"".join(card(x) for x in cat5)}</div>
+<h2>Cáp mạng Cat6 đang có trong danh mục tham khảo</h2><div class="grid">{"".join(card(x) for x in cat6)}</div>
+{('<h2>Cáp mạng Cat7, Cat8 và dây bấm sẵn</h2><div class="grid">' + ''.join(card(x) for x in cat78) + '</div>') if cat78 else ''}
+<h2>Bán buôn, bán lẻ và giao hàng</h2><p>Mạnh Oanh phục vụ khách mua lẻ, thợ thi công camera – mạng, cửa hàng và đại lý. Khách mua số lượng hoặc lấy hàng thường xuyên có thể liên hệ để trao đổi chính sách giá buôn, chiết khấu theo số lượng và lịch giao. Giao hàng tại Tuyên Quang và các tỉnh lân cận; phí và thời gian giao được xác nhận theo địa chỉ, khối lượng và đơn vị vận chuyển.</p>
+<h2>Câu hỏi thường gặp về cáp mạng</h2>
+<h3>Nên chọn Cat5e hay Cat6 để lắp camera?</h3><p>Cần căn cứ chuẩn cổng mạng của camera, switch/NVR, yêu cầu PoE, chiều dài tuyến và khả năng mở rộng. Cat5e có thể đáp ứng nhiều hệ thống thông dụng; Cat6 phù hợp khi công trình yêu cầu băng thông và dự phòng cao hơn.</p>
+<h3>Cáp đồng nguyên chất và CCA khác nhau thế nào?</h3><p>Đồng nguyên chất có điện trở thấp hơn CCA cùng tiết diện danh nghĩa. Cần đọc thông số vật liệu lõi và tiết diện thực tế trên từng mã sản phẩm; không nên chỉ dựa vào tên gọi chung.</p>
+<h3>Mạnh Oanh có cáp cuộn 100m và 305m không?</h3><p>Mạnh Oanh tư vấn quy cách theo nhu cầu. Một số mã trong danh mục trực tuyến là thùng 305m; vui lòng liên hệ để xác nhận loại 100m, thương hiệu và tồn hàng hiện tại.</p>
+<h3>Có bán buôn cho thợ và đại lý không?</h3><p>Có. Mạnh Oanh tiếp nhận nhu cầu bán buôn và bán lẻ; chính sách giá được trao đổi theo mã hàng, số lượng và tần suất lấy hàng.</p>
+<h2>Liên hệ Mạnh Oanh</h2><p>Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh · Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang. Gọi/Zalo <a href="tel:{PHONE}">0987 576 188</a> hoặc <a href="tel:{PHONE2}">0968 187 531</a>. Giao hàng tại Tuyên Quang và các tỉnh lân cận.</p>"""
     ld = [BUSINESS, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": SITE + "/"},
               {"@type": "ListItem", "position": 2, "name": h1, "item": url}]},
           {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "itemListElement": [
               {"@type": "ListItem", "position": i + 1, "url": x["url"], "name": x["name"]} for i, x in enumerate(feat)]}]
+    if slug_ == "cap-mang-tuyen-quang":
+        ld += [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": "Nên chọn Cat5e hay Cat6 để lắp camera?", "acceptedAnswer": {"@type": "Answer", "text": "Cần căn cứ chuẩn cổng mạng của camera, switch/NVR, yêu cầu PoE, chiều dài tuyến và khả năng mở rộng. Cat5e đáp ứng nhiều hệ thống thông dụng; Cat6 phù hợp khi công trình yêu cầu băng thông và dự phòng cao hơn."}},
+            {"@type": "Question", "name": "Cáp đồng nguyên chất và CCA khác nhau thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Đồng nguyên chất có điện trở thấp hơn CCA cùng tiết diện danh nghĩa. Cần kiểm tra vật liệu lõi và tiết diện thực tế trên từng mã sản phẩm."}},
+            {"@type": "Question", "name": "Mạnh Oanh có cáp cuộn 100m và 305m không?", "acceptedAnswer": {"@type": "Answer", "text": "Mạnh Oanh tư vấn quy cách theo nhu cầu. Một số mã trong danh mục trực tuyến là thùng 305m; vui lòng liên hệ để xác nhận loại 100m, thương hiệu và tồn hàng hiện tại."}},
+            {"@type": "Question", "name": "Mạnh Oanh có bán buôn cho thợ và đại lý không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Mạnh Oanh tiếp nhận nhu cầu bán buôn và bán lẻ; chính sách giá trao đổi theo mã hàng, số lượng và tần suất lấy hàng."}}
+        ]}]
     write(f"{slug_}/index.html", page(h1 + " | Mạnh Oanh", desc_, url, body, "", ld).replace('content="product"', 'content="website"'))
     hub_links.append((slug_, h1, len(lst)))
 # trang giới thiệu
