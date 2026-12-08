@@ -427,7 +427,8 @@ for slug_, h1, desc_, svc, pick, art_slugs in HUBS:
           {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "itemListElement": [
               {"@type": "ListItem", "position": i + 1, "url": x["url"], "name": x["name"]} for i, x in enumerate(feat)]}]
     if slug_ == "cap-mang-tuyen-quang":
-        ld += [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        ld += [{"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc_, "url": url, "inLanguage": "vi-VN", "isPartOf": {"@type": "WebSite", "name": "Mạnh Oanh", "url": SITE + "/"}},
+               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": "Nên chọn Cat5e hay Cat6 để lắp camera?", "acceptedAnswer": {"@type": "Answer", "text": "Cần căn cứ chuẩn cổng mạng của camera, switch/NVR, yêu cầu PoE, chiều dài tuyến và khả năng mở rộng. Cat5e đáp ứng nhiều hệ thống thông dụng; Cat6 phù hợp khi công trình yêu cầu băng thông và dự phòng cao hơn."}},
             {"@type": "Question", "name": "Cáp đồng nguyên chất và CCA khác nhau thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Đồng nguyên chất có điện trở thấp hơn CCA cùng tiết diện danh nghĩa. Cần kiểm tra vật liệu lõi và tiết diện thực tế trên từng mã sản phẩm."}},
             {"@type": "Question", "name": "Mạnh Oanh có cáp cuộn 100m và 305m không?", "acceptedAnswer": {"@type": "Answer", "text": "Mạnh Oanh tư vấn quy cách theo nhu cầu. Một số mã trong danh mục trực tuyến là thùng 305m; vui lòng liên hệ để xác nhận loại 100m, thương hiệu và tồn hàng hiện tại."}},
