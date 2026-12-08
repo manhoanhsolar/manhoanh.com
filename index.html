@@ -1191,7 +1191,7 @@ document.addEventListener("click", function(event) {
   const panel=document.getElementById("mo-global-search-results");
   const status=document.getElementById("mo-search-status");
   if(!input||!form||!panel)return;
-  const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();
+  const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();
   const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const fmt=n=>Number(n)>0?Number(n).toLocaleString("vi-VN")+"₫":"";
   let INDEX=[],active=-1,ready=false;
@@ -1204,7 +1204,7 @@ document.addEventListener("click", function(event) {
     ["solar-products.json?v=20261208","sl"]
   ];
   function route(prefix,p){
-    if(prefix==="cam"){const m=String(p.i||"").match(/(\\d+)/);return m?"cam-"+m[1]:"";}
+    if(prefix==="cam"){const m=String(p.i||"").match(/(\d+)/);return m?"cam-"+m[1]:"";}
     return prefix+"-"+String(p.id==null?"":p.id);
   }
   function close(){panel.classList.remove("open");input.setAttribute("aria-expanded","false");active=-1;}
