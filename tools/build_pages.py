@@ -24,9 +24,9 @@ E = lambda s: html.escape(str(s), quote=True)
 
 # ---- gom sản phẩm từ các danh mục ----
 items = []
-def add(key, name, group, sec, img, specs, price=0, old=0, note="", variants=None, model=""):
+def add(key, name, group, sec, img, specs, price=0, old=0, note="", variants=None, model="", source_url=""):
     items.append(dict(key=key, name=name.strip(), group=group, sec=sec, img=img, specs=[s for s in specs if s], model=(model or "").strip(),
-                      price=price or 0, old=old or 0, note=note, variants=variants or []))
+                      price=price or 0, old=old or 0, note=note, variants=variants or [], source_url=(source_url or "").strip()))
 
 d = load("dss-products.json"); ds = load("dss-specs.json") or {}
 if d:
@@ -64,13 +64,20 @@ if pcd:
         add(f"mt-{p['id']}", p["n"], p["g"], "Máy tính, linh kiện", (p["i"] if p["i"].startswith("http") else f"{SITE}/pc/{p['i']}") if p.get("i") else "",
             s.get("h", []) + s.get("d", []), p.get("p", 0), p.get("c", 0), model=p.get("s", ""))
 
+vh = load("viethan-products.json"); vhs = load("viethan-specs.json") or {}
+if vh:
+    for p in vh:
+        sp = vhs.get(str(p["id"]), {})
+        add("vh-" + str(p["id"]), p["n"], p["g"], "Cáp mạng", p.get("i", ""),
+            sp.get("d", []), p.get("p", 0), 0, "Giá và tồn kho liên hệ Mạnh Oanh", model=p.get("s", ""), source_url=p.get("u", ""))
+
 
 # ---- làm giàu dữ liệu: thương hiệu, mã model, bảo hành (chỉ lấy từ dữ liệu có sẵn, không tự tạo) ----
 BRANDS = ["Dahua", "Imou", "TP-Link", "Tenda", "Mercusys", "Ruijie", "Pantum", "Epson", "Canon", "HP", "Brother", "Ricoh", "Fuji Xerox",
           "Fujifilm", "Kyocera", "Xerox", "Samsung", "Sharp", "Panasonic", "Toshiba", "Konica Minolta", "Lexmark", "Sony", "ViewSonic", "BenQ",
           "Optoma", "Hitachi", "InFocus", "Plustek", "Avision", "Kodak", "ZKTeco", "Ronald Jack", "Wise Eye", "Zebra", "Honeywell", "Datalogic",
           "Xprinter", "Godex", "TSC", "Asus", "Gigabyte", "MSI", "Intel", "AMD", "Kingston", "Western Digital", "WD", "Seagate", "Transcend",
-          "Apple", "Macbook", "Dell", "Lenovo", "Acer", "LG", "AOC", "Logitech", "Isound", "Microsoft", "Kaspersky", "Bkav", "Ugreen", "JASOZ",
+          "Apple", "Macbook", "Dell", "Lenovo", "Acer", "LG", "AOC", "Logitech", "Isound", "Microsoft", "Kaspersky", "Bkav", "Ugreen", "LS-DVH", "CAVIHAN", "LEAD CABLE", "JASOZ",
           "NAVICOM", "Solis", "Auxsol", "AIKO", "JA Solar", "Jinko", "Longi", "Trina", "Canadian Solar", "Deye", "Growatt", "Huawei", "SMA",
           "Luxpower", "Easyway", "Dyness", "Pylontech", "Sungrow", "GoodWe", "Ezviz", "Hikvision", "1stPlayer", "Yealink", "Grandstream"]
 BRANDS = ["E-DRA", "EDRA", "Aula", "Dareu", "Fuhlen", "Kenoo", "Aigo", "Xigmatek", "VSP", "Hiksemi", "Lexar", "Adata", "XPG", "Corsair", "Cooler Master", "NZXT", "Deepcool", "ID-Cooling", "Jonsbo", "Lian Li", "Thermaltake", "Silicon Power", "Kingmax", "TeamGroup", "T-Force", "GreatWall", "AGI", "SSTC", "Duan", "AIWA", "AiVision", "Xiaomi", "North Bayou", "Hyperwork", "Ergotek", "Centaur", "Rapoo", "Razer", "SteelSeries", "HyperX", "Mikrotik", "Thermal Grizzly", "Segotep", "Sama", "Golden Field", "Vitra", "Forgame", "Montech", "Phanteks", "Arctic", "Noctua", "Thermalright", "Asrock", "Biostar", "Edifier", "Microlab", "Fantech", "Akko", "Leopold", "Crucial", "Totolink", "Orico", "Unitek", "NVIDIA", "Galax", "Philips", "Mobell", "ARKTEK", "Gainward", "Zotac", "Palit", "Colorful", "JGINYUE", "Simorchip", "OCPC", "Inno3D", "PNY", "Manli", "Leadtek", "Ninja", "T-Wolf", "Xppro", "LPT", "VOC", "Eco Screen", "Elmo", "Windora", "FujiE", "Ecoprint", "ZKSoftware", "Cipherlab", "Sunkean", "DSB"] + BRANDS + ["TPlink"]
@@ -205,6 +212,7 @@ for it in items:
     title = f"{it['name']} | Thông tin sản phẩm tại Tuyên Quang – Mạnh Oanh"
     if len(title) > 95: title = f"{it['name'][:70]}… | Mạnh Oanh Tuyên Quang"
     specs = "".join(f"<li>{E(s)}</li>" for s in it["specs"][:80]) or "<li>Gọi hoặc Zalo để được tư vấn thông số chi tiết.</li>"
+    source = f'<p class="note">Nguồn thông tin và ảnh sản phẩm: <a href="{E(it["source_url"])}" target="_blank" rel="noopener">Việt Hàn – trang nhà sản xuất</a>. Thông số cần đối chiếu theo mã hàng và lô giao thực tế.</p>' if it.get("source_url") else ""
     var = ""
     if it["variants"]:
         var = '<h2>Giá theo loại</h2><table class="v">' + "".join(
@@ -220,7 +228,7 @@ for it in items:
 <div class="acts"><a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a><a class="btn zalo" href="https://zalo.me/{PHONE}" target="_blank" rel="noopener">Nhắn Zalo</a>
 <a class="btn line" href="/?sp={it['key']}">Xem trên trang chủ</a></div>
 <p class="note">Bán và lắp đặt tận nơi tại Tuyên Quang. Cửa hàng: Số 38 Quang Trung, P. Minh Xuân. Gửi link trang này qua Zalo {PHONE} để được báo giá nhanh.</p>
-{var}<h2>Thông số kỹ thuật, tính năng</h2><ul class="sp">{specs}</ul></div></div>
+{var}<h2>Thông số kỹ thuật, tính năng</h2><ul class="sp">{specs}</ul>{source}</div></div>
 <h2>Sản phẩm cùng loại</h2><div class="grid">{''.join(card(x) for x in rel)}</div>"""
     prod = {"@context": "https://schema.org", "@type": "Product", "@id": it["url"] + "#sp", "name": it["name"],
             "description": " ".join(it["specs"][:6])[:1000] or it["name"], "sku": it["key"], "category": it["sec"] + " > " + it["group"], "url": it["url"]}
@@ -368,7 +376,7 @@ HUBS = [
  ("cap-mang-tuyen-quang", "Cáp mạng Tuyên Quang – Cat5e, Cat6, Cat6A và cáp camera",
   "Mạnh Oanh tư vấn cáp mạng Cat5e, Cat6, Cat6A, cáp ngoài trời và cáp dùng cho hệ thống camera. Có lựa chọn lõi đồng nguyên chất hoặc CCA, quy cách cuộn 100m và 305m theo từng mã hàng. Bán buôn, bán lẻ, giao hàng tại Tuyên Quang và các tỉnh lân cận. Liên hệ để xác nhận thương hiệu, thông số, giá và tình trạng hàng.",
   ["Tư vấn cáp mạng theo chuẩn Cat5e, Cat6, Cat6A và yêu cầu của từng công trình.", "Có lựa chọn cáp lõi đồng nguyên chất và CCA; kiểm tra đúng vật liệu lõi theo từng mã hàng.", "Tư vấn quy cách cuộn 100m, thùng 305m và phương án cấp hàng theo khối lượng thi công.", "Phục vụ khách mua lẻ, thợ thi công, cửa hàng, đại lý và đơn vị triển khai camera – mạng LAN.", "Giao hàng tại Tuyên Quang và các tỉnh lân cận; trao đổi trước về số lượng và lịch giao."],
-  lambda it: it["key"].startswith("pk-") and re.search(r"\bcáp mạng\b", it["name"], re.I),
+  lambda it: (it["key"].startswith("pk-") and re.search(r"\bcáp mạng\b", it["name"], re.I)) or it["key"].startswith("vh-"),
   ["chon-cap-mang-cat5e-cat6-cat6a"]),
  ("the-nho-o-cung-tuyen-quang", "Thẻ nhớ, ổ cứng, thiết bị lưu trữ tại Tuyên Quang",
   "Ổ cứng SSD, HDD, ổ cứng chuyên dụng cho camera, phụ kiện lưu trữ tại Tuyên Quang. Thẻ nhớ MicroSD, SD: gọi/Zalo 0987 576 188 để hỏi mẫu và giá.",
@@ -395,12 +403,14 @@ for slug_, h1, desc_, svc, pick, art_slugs in HUBS:
 {('<h2>Bài tư vấn liên quan</h2><ul class="sp">' + artl + '</ul>') if artl else ''}
 <h2>Địa chỉ cửa hàng</h2><p>Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh · Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang · Mở cửa 7:30–22:00 hằng ngày · Điện thoại/Zalo <a href="tel:{PHONE}">0987 576 188</a>, <a href="tel:{PHONE2}">0968 187 531</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJjRUtEgCtNDER9FW8hByg1TY" target="_blank" rel="noopener">Chỉ đường Google Maps</a></p>"""
     if slug_ == "cap-mang-tuyen-quang":
-        cat5 = [x for x in lst if re.search(r"\bcat\s*5e\b", x["name"], re.I)]
-        cat6 = [x for x in lst if re.search(r"\bcat\s*6\b", x["name"], re.I) and not re.search(r"\bcat\s*6a\b", x["name"], re.I)]
-        cat78 = [x for x in lst if re.search(r"\bcat\s*(7|8)\b", x["name"], re.I)]
+        cat5 = [x for x in lst if re.search(r"\bcat[.\s]*5e\b", x["name"], re.I)]
+        cat6a = [x for x in lst if re.search(r"\bcat[.\s]*6a\b", x["name"], re.I)]
+        cat6 = [x for x in lst if re.search(r"\bcat[.\s]*6(?:e)?\b", x["name"], re.I) and not re.search(r"\bcat[.\s]*6a\b", x["name"], re.I)]
+        cat78 = [x for x in lst if re.search(r"\bcat[.\s]*(7|8)\b", x["name"], re.I)]
+        outdoor = [x for x in lst if "ngoài trời" in x["name"].lower()]
         body = f"""<div class="crumb"><a href="/">Trang chủ</a> › Cáp mạng Tuyên Quang</div>
 <h1>Cáp mạng Tuyên Quang – Cat5e, Cat6, Cat6A, cáp ngoài trời và cáp camera</h1>
-<p>Mạnh Oanh cung cấp và tư vấn các dòng cáp mạng phục vụ thi công mạng LAN, camera IP, văn phòng, cửa hàng và công trình. Danh mục lựa chọn gồm Cat5e, Cat6, Cat6A, cáp ngoài trời và cáp dùng cho camera; có loại lõi đồng nguyên chất hoặc CCA, quy cách 100m và 305m theo từng sản phẩm. Thương hiệu được xác nhận theo nhãn và hồ sơ của từng mã hàng; không mặc định mọi sản phẩm cùng một hãng.</p>
+<p>Mạnh Oanh là đại lý phân phối cáp mạng Việt Hàn tại Tuyên Quang, cung cấp các thương hiệu LS-DVH, CAVIHAN và LEAD CABLE. Danh mục có Cat5e, Cat6, Cat6E, Cat6A, cáp FTP chống nhiễu, cáp Cat5e chuyên camera và cáp Cat6 ngoài trời có cường lực. Theo thông tin từng model do Việt Hàn công bố, ruột dẫn là đồng nguyên chất; một số mã FTP có sợi CCA làm dây tiếp mát, không phải ruột dẫn chính. Quy cách phổ biến trong các model đã kiểm tra là 305m/cuộn; vui lòng hỏi Mạnh Oanh về mã 100m và tồn kho thực tế.</p>
 <div class="acts"><a class="btn red" href="tel:{PHONE}">Gọi báo giá sỉ</a><a class="btn zalo" href="https://zalo.me/{PHONE}" target="_blank" rel="noopener">Nhắn Zalo</a></div>
 <h2>Danh mục cáp mạng</h2><ul class="sp">
 <li><b>Cáp mạng Cat5e:</b> lựa chọn cho mạng LAN thông dụng và các hệ thống camera IP phù hợp với yêu cầu băng thông.</li>
@@ -409,11 +419,13 @@ for slug_, h1, desc_, svc, pick, art_slugs in HUBS:
 <li><b>Cáp mạng ngoài trời:</b> chọn loại có cấu tạo vỏ và khả năng bảo vệ phù hợp môi trường lắp đặt; cần xác nhận loại vỏ, chống UV/chống nước theo tài liệu sản phẩm.</li>
 <li><b>Cáp mạng camera:</b> tư vấn theo loại camera, khoảng cách, phương án cấp nguồn/PoE và điều kiện đi dây thực tế.</li>
 </ul>
-<h2>Chọn lõi đồng nguyên chất hay CCA?</h2><p>Cáp lõi đồng nguyên chất (OFC/solid copper theo công bố từng model) và cáp CCA có đặc tính dẫn điện, điện trở và mức giá khác nhau. Với tuyến cáp dài, hệ thống PoE hoặc công trình cần độ ổn định cao, nên ưu tiên kiểm tra và lựa chọn cáp đồng nguyên chất có thông số rõ ràng. Cáp CCA chỉ nên dùng khi phù hợp thiết bị, chiều dài tuyến và yêu cầu của công trình. Mạnh Oanh sẽ đối chiếu vật liệu lõi theo thông số từng mã, không suy đoán từ màu vỏ hay hình thức cuộn.</p>
-<h2>Quy cách cuộn 100m và 305m</h2><p>Quy cách 100m phù hợp nhu cầu nhỏ hoặc công trình cần chia tuyến; cuộn/thùng 305m thường phù hợp đội thi công và đại lý. Danh mục sản phẩm trực tuyến hiện có một số mã JASOZ Cat5e và Cat6 quy cách 305m; quy cách 100m và các thương hiệu khác cần xác nhận theo lô hàng thực tế trước khi đặt.</p>
-<h2>Cáp mạng Cat5e đang có trong danh mục tham khảo</h2><div class="grid">{"".join(card(x) for x in cat5)}</div>
-<h2>Cáp mạng Cat6 đang có trong danh mục tham khảo</h2><div class="grid">{"".join(card(x) for x in cat6)}</div>
-{('<h2>Cáp mạng Cat7, Cat8 và dây bấm sẵn</h2><div class="grid">' + ''.join(card(x) for x in cat78) + '</div>') if cat78 else ''}
+<h2>Ruột dẫn đồng nguyên chất và cấu tạo chống nhiễu FTP</h2><p>Các model Việt Hàn trong danh mục nhà sản xuất công bố sử dụng ruột dẫn đồng nguyên chất LS Hàn Quốc và/hoặc SEI Thái Lan theo từng mã. Với một số mẫu FTP, nhà sản xuất liệt kê thêm sợi CCA làm dây tiếp mát, lớp băng nhôm chống nhiễu, màng PS và dầu Jelly chống ẩm. Cần phân biệt sợi tiếp mát CCA với 8 lõi dẫn tín hiệu bằng đồng. Mạnh Oanh tư vấn theo đúng mã sản phẩm, không gộp hai cấu tạo này thành cáp ruột CCA.</p>
+<h2>Quy cách cuộn 100m và 305m</h2><p>Các model Việt Hàn đã đối chiếu trên trang nhà sản xuất chủ yếu đóng gói 305m/cuộn. Nếu công trình cần cuộn 100m, Mạnh Oanh sẽ xác nhận riêng theo mã và quy cách nhà sản xuất đang giao, không tự quy đổi hoặc ghi nhầm chiều dài.</p>
+<h2>Cáp mạng Cat5e – Việt Hàn và các dòng tham khảo</h2><div class="grid">{"".join(card(x) for x in cat5)}</div>
+<h2>Cáp mạng Cat6 và Cat6E</h2><div class="grid">{"".join(card(x) for x in cat6)}</div>
+<h2>Cáp mạng Cat6A FTP</h2><div class="grid">{"".join(card(x) for x in cat6a)}</div>
+{('<h2>Cáp mạng ngoài trời có cường lực</h2><div class="grid">' + ''.join(card(x) for x in outdoor) + '</div>') if outdoor else ''}
+{('<h2>Cáp mạng Cat7, Cat8 và phụ kiện JASOZ</h2><div class="grid">' + ''.join(card(x) for x in cat78) + '</div>') if cat78 else ''}
 <h2>Bán buôn, bán lẻ và giao hàng</h2><p>Mạnh Oanh phục vụ khách mua lẻ, thợ thi công camera – mạng, cửa hàng và đại lý. Khách mua số lượng hoặc lấy hàng thường xuyên có thể liên hệ để trao đổi chính sách giá buôn, chiết khấu theo số lượng và lịch giao. Giao hàng tại Tuyên Quang và các tỉnh lân cận; phí và thời gian giao được xác nhận theo địa chỉ, khối lượng và đơn vị vận chuyển.</p>
 <h2>Câu hỏi thường gặp về cáp mạng</h2>
 <h3>Nên chọn Cat5e hay Cat6 để lắp camera?</h3><p>Cần căn cứ chuẩn cổng mạng của camera, switch/NVR, yêu cầu PoE, chiều dài tuyến và khả năng mở rộng. Cat5e có thể đáp ứng nhiều hệ thống thông dụng; Cat6 phù hợp khi công trình yêu cầu băng thông và dự phòng cao hơn.</p>
