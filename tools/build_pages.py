@@ -374,7 +374,7 @@ HUBS = [
   lambda it: it["sec"] == "Điện năng lượng mặt trời",
   ["lap-dien-mat-troi-ap-mai-tuyen-quang", "dien-mat-troi-hoa-luoi-hay-hybrid", "cach-tinh-cong-suat-dien-mat-troi-theo-hoa-don", "chon-pin-luu-tru-lithium"]),
  ("cap-mang-tuyen-quang", "Cáp mạng Tuyên Quang – Cat5e, Cat6, Cat6A và cáp camera",
-  "Mạnh Oanh tư vấn cáp mạng Cat5e, Cat6, Cat6A, cáp ngoài trời và cáp dùng cho hệ thống camera. Có lựa chọn lõi đồng nguyên chất hoặc CCA, quy cách cuộn 100m và 305m theo từng mã hàng. Bán buôn, bán lẻ, giao hàng tại Tuyên Quang và các tỉnh lân cận. Liên hệ để xác nhận thương hiệu, thông số, giá và tình trạng hàng.",
+  "Mạnh Oanh là đại lý cáp mạng Việt Hàn tại Tuyên Quang, phân phối LS-DVH, CAVIHAN và LEAD CABLE: Cat5e, Cat6, Cat6E, Cat6A, cáp camera và cáp ngoài trời. Model Việt Hàn công bố ruột dẫn đồng nguyên chất; một số cáp FTP có sợi tiếp mát CCA. Bán buôn, bán lẻ, giao hàng Tuyên Quang và tỉnh lân cận.",
   ["Tư vấn cáp mạng theo chuẩn Cat5e, Cat6, Cat6A và yêu cầu của từng công trình.", "Có lựa chọn cáp lõi đồng nguyên chất và CCA; kiểm tra đúng vật liệu lõi theo từng mã hàng.", "Tư vấn quy cách cuộn 100m, thùng 305m và phương án cấp hàng theo khối lượng thi công.", "Phục vụ khách mua lẻ, thợ thi công, cửa hàng, đại lý và đơn vị triển khai camera – mạng LAN.", "Giao hàng tại Tuyên Quang và các tỉnh lân cận; trao đổi trước về số lượng và lịch giao."],
   lambda it: (it["key"].startswith("pk-") and re.search(r"\bcáp mạng\b", it["name"], re.I)) or it["key"].startswith("vh-"),
   ["chon-cap-mang-cat5e-cat6-cat6a"]),
