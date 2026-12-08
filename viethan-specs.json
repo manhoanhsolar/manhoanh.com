@@ -1,0 +1,253 @@
+{
+  "cavihan-5e-utp25": {
+    "d": [
+      "Thương hiệu: CAVIHAN",
+      "Chuẩn cáp: Cat5e UTP",
+      "Ruột dẫn: 25AWG/4PRS, đồng nguyên chất LS Hàn Quốc; SEI (Thái Lan) theo công bố nhà sản xuất",
+      "Đường kính ruột dẫn: 0,45mm",
+      "Cách điện lõi: HDPE",
+      "Vỏ cáp: PVC nguyên sinh màu trắng",
+      "Chiều dài: 305m/cuộn",
+      "Tần số hoạt động: 100MHz",
+      "Khoảng truyền tín hiệu tham khảo do Việt Hàn công bố: 130–160m",
+      "Ứng dụng: mạng LAN, máy tính, CCTV/camera",
+      "Nhà sản xuất: Công ty Cổ phần Sản xuất Công nghệ cao Việt Hàn",
+      "Xuất xứ: Việt Nam",
+      "Thông tin kỹ thuật theo trang nhà sản xuất; xác nhận lại thông số theo đúng lô hàng trước khi đặt."
+    ]
+  },
+  "cavihan-5e-ftp24": {
+    "d": [
+      "Thương hiệu: CAVIHAN (trang sản phẩm ghi CAIHAN ở tiêu đề, phần thông số ghi CAVIHAN)",
+      "Chuẩn cáp: Cat5e FTP",
+      "Ruột dẫn: 24AWG/4PRS, đồng nguyên chất LS (Hàn Quốc); SEI (Thái Lan) theo công bố nhà sản xuất",
+      "Vỏ cáp: CM/CMR màu trắng",
+      "Chiều dài: 305m/cuộn",
+      "Lớp chống nhiễu: băng nhôm",
+      "Chống ẩm: dầu Jelly",
+      "Tiếp mát: sợi CCA",
+      "Cách nhiệt: màng PS",
+      "Ứng dụng: viễn thông, CCTV, máy tính",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Xác nhận đúng tên thương mại in trên thùng trước khi chốt đơn."
+    ]
+  },
+  "cavihan-6e-utp24": {
+    "d": [
+      "Thương hiệu: CAVIHAN",
+      "Chuẩn cáp: Cat6E UTP",
+      "Ruột dẫn: 24AWG/4PRS, đồng nguyên chất LS (Hàn Quốc); SEI (Thái Lan)",
+      "Cách điện lõi: HDPE",
+      "Vỏ cáp: CM/CMR chống cháy màu trắng",
+      "Chiều dài: 305m/cuộn",
+      "Khoảng truyền tín hiệu tham khảo do Việt Hàn công bố: 150–190m",
+      "Ứng dụng: viễn thông, CCTV, máy tính",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Tiêu chuẩn được nhà sản xuất liệt kê: ISO 9001:2015, Quatest 1, TIA/EIA-568-B2, TCVN 8698:2011, UL-444, TIA 568."
+    ]
+  },
+  "cavihan-6-utp23": {
+    "d": [
+      "Thương hiệu: CAVIHAN",
+      "Chuẩn cáp: Cat6 UTP",
+      "Ruột dẫn: 23AWG/4PRS, đồng nguyên chất LS (Hàn Quốc); SEI (Thái Lan)",
+      "Đường kính ruột dẫn: 0,57mm",
+      "Cách điện lõi: HDPE; lõi chữ thập HDPE",
+      "Vỏ cáp: CM/CMR màu xanh",
+      "Chiều dài: 305m/cuộn",
+      "Tần số hoạt động: 250MHz",
+      "Khoảng truyền tín hiệu: trang sản phẩm công bố 160–200m; phần mô tả có chỗ ghi 150–190m, cần đối chiếu catalogue mới nhất",
+      "Loại cáp: UTP",
+      "Ứng dụng: viễn thông, CCTV, máy tính",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam"
+    ]
+  },
+  "cavihan-6a-ftp23": {
+    "d": [
+      "Thương hiệu: CAVIHAN",
+      "Chuẩn cáp: Cat6A FTP",
+      "Ruột dẫn: 23AWG/4PRS, đồng nguyên chất LS (Hàn Quốc); SEI (Thái Lan)",
+      "Vỏ cáp: CM/CMR chống cháy màu cam",
+      "Chiều dài: 305m/cuộn",
+      "Lớp chống nhiễu: băng nhôm",
+      "Chống ẩm: dầu Jelly",
+      "Tiếp mát: sợi CCA",
+      "Cách nhiệt: màng PS; lõi chữ thập PEHD",
+      "Loại cáp: FTP",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Tiêu chuẩn được nhà sản xuất liệt kê: ISO 9001:2015, Quatest 1, TIA/EIA-568-B2, TCVN 8698:2011, UL-444, TIA-568."
+    ]
+  },
+  "lsdvh-5e-utp24": {
+    "d": [
+      "Thương hiệu: LS-DVH",
+      "Mã sản phẩm nhà sản xuất: C52503-LS",
+      "Chuẩn cáp: Cat5e UTP",
+      "Ruột dẫn: 24AWG/4PRS, đồng LS Hàn Quốc nguyên chất 99,95%",
+      "Đường kính ruột dẫn: 0,5mm",
+      "Cách điện lõi: HDPE",
+      "Vỏ cáp: PVC nguyên sinh màu trắng",
+      "Chiều dài: 305m/cuộn",
+      "Tần số hoạt động: 100MHz",
+      "Khoảng truyền tín hiệu tham khảo do Việt Hàn công bố: 130–170m",
+      "Ứng dụng: mạng máy tính, CCTV/camera, viễn thông",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Tiêu chuẩn nhà sản xuất liệt kê: ISO 9001:2015, Quatest 1, TIA/EIA-568-B.2/C.2, TCVN 8698:2011."
+    ]
+  },
+  "lead-5e-utp26": {
+    "d": [
+      "Thương hiệu: LEAD CABLE",
+      "Mã sản phẩm nhà sản xuất: C52608LE",
+      "Chuẩn cáp: Cat5e UTP, dòng chuyên dụng cho hệ thống camera/CCTV",
+      "Ruột dẫn: 26AWG/4PRS, đồng LS Hàn Quốc nguyên chất 99,95%",
+      "Đường kính ruột dẫn: 0,41mm",
+      "Cách điện lõi: HDPE",
+      "Vỏ cáp: PVC nguyên sinh màu trắng",
+      "Tần số hoạt động: 100MHz",
+      "Khoảng truyền tín hiệu tham khảo do Việt Hàn công bố: 120–140m",
+      "Ứng dụng: hệ thống camera/CCTV, mạng máy tính",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Trang sản phẩm chưa nêu rõ chiều dài cuộn trong phần thông số đã đọc; vui lòng xác nhận."
+    ]
+  },
+  "lsdvh-6a-ftp23": {
+    "d": [
+      "Thương hiệu: LS-DVH",
+      "Mã sản phẩm nhà sản xuất: C62307-LS",
+      "Chuẩn cáp: Cat6A FTP",
+      "Ruột dẫn: 23AWG/4PRS, đồng LS Hàn Quốc nguyên chất 99,95%",
+      "Đường kính ruột dẫn: 0,57mm",
+      "Cách điện lõi: HDPE; lõi chữ thập PEHD",
+      "Vỏ cáp: PVC nguyên sinh màu cam",
+      "Chiều dài: 305m/cuộn",
+      "Lớp chống nhiễu: băng nhôm",
+      "Chống ẩm: dầu Jelly",
+      "Tiếp mát: sợi CCA; cách nhiệt màng PS",
+      "Ứng dụng: mạng máy tính, CCTV, công trình và tuyến âm tường",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Tiêu chuẩn nhà sản xuất liệt kê: ISO 9001:2015, Quatest 1, TIA/EIA-568-B2, TCVN 8698:2011."
+    ]
+  },
+  "lsdvh-5e-ftp24": {
+    "d": [
+      "Thương hiệu: LS-DVH",
+      "Mã sản phẩm nhà sản xuất: C5F2405-LS",
+      "Chuẩn cáp: Cat5e FTP",
+      "Ruột dẫn: 24AWG/4PRS, đồng LS Hàn Quốc nguyên chất 99,95%",
+      "Cách điện lõi: HDPE",
+      "Vỏ cáp: PVC nguyên sinh màu ghi",
+      "Chiều dài: 305m/cuộn",
+      "Lớp chống nhiễu: băng nhôm",
+      "Chống ẩm: dầu Jelly",
+      "Tiếp mát: sợi CCA; cách nhiệt màng PS",
+      "Loại cáp: FTP",
+      "Ứng dụng: viễn thông, CCTV, máy tính",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Tiêu chuẩn nhà sản xuất liệt kê: ISO 9001:2015, Quatest 1, TIA/EIA-568-B2, TCVN 8698:2011."
+    ]
+  },
+  "lsdvh-6-utp23": {
+    "d": [
+      "Thương hiệu: LS-DVH",
+      "Mã sản phẩm nhà sản xuất: C62306-LS",
+      "Chuẩn cáp: Cat6 UTP",
+      "Ruột dẫn: 23AWG/4PRS, đồng LS Hàn Quốc nguyên chất 99,95%; SEI (Thái Lan)",
+      "Cách điện lõi: HDPE; lõi chữ thập HDPE",
+      "Vỏ cáp: PVC nguyên sinh màu xanh",
+      "Chiều dài: 305m/cuộn",
+      "Khoảng truyền tín hiệu: 160–200m theo thông tin nhà sản xuất",
+      "Ứng dụng: viễn thông, CCTV, máy tính",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Tiêu chuẩn: TIA/EIA-568-B.2 và TIA/EIA-568-C.2 theo trang sản phẩm."
+    ]
+  },
+  "lsdvh-6e-utp24": {
+    "d": [
+      "Thương hiệu: LS-DVH",
+      "Mã sản phẩm nhà sản xuất: C62406-LS",
+      "Chuẩn cáp: Cat6E UTP",
+      "Ruột dẫn: 24AWG/4PRS, đồng LS Hàn Quốc nguyên chất 99,95%",
+      "Đường kính ruột dẫn: 0,5mm",
+      "Cách điện lõi: HDPE; lõi chữ thập PEHD",
+      "Vỏ cáp: PVC nguyên sinh màu trắng",
+      "Chiều dài: 305m/cuộn",
+      "Tần số hoạt động: 250MHz",
+      "Khoảng truyền tín hiệu tham khảo do Việt Hàn công bố: 150–190m",
+      "Ứng dụng: viễn thông, CCTV, máy tính",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Tiêu chuẩn nhà sản xuất liệt kê: ISO 9001:2015, Quatest 1, TIA/EIA-568-B2, TCVN 8698:2011."
+    ]
+  },
+  "lead-6e-utp25": {
+    "d": [
+      "Thương hiệu: LEAD CABLE",
+      "Mã sản phẩm nhà sản xuất: C62510LE",
+      "Chuẩn cáp: Cat6E UTP",
+      "Ruột dẫn: 25AWG/4PRS, đồng LS Hàn Quốc nguyên chất 99,95%; SEI (Thái Lan)",
+      "Đường kính ruột dẫn: 0,45mm",
+      "Cách điện lõi: HDPE; lõi chữ thập PEHD",
+      "Vỏ cáp: PVC nguyên sinh màu xanh",
+      "Chiều dài: 305m/cuộn",
+      "Tần số hoạt động: 250MHz",
+      "Khoảng truyền tín hiệu tham khảo do Việt Hàn công bố: 150–180m",
+      "Ứng dụng: mạng máy tính, camera, viễn thông",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Tiêu chuẩn nhà sản xuất liệt kê: ISO 9001:2015, Quatest 1, TIA/EIA-568-B2, TCVN 8698:2011."
+    ]
+  },
+  "lead-5e-ftp25": {
+    "d": [
+      "Thương hiệu: LEAD CABLE",
+      "Mã sản phẩm nhà sản xuất: C5F2509LE",
+      "Chuẩn cáp: Cat5e FTP",
+      "Ruột dẫn: 25AWG/4PRS, đồng LS Hàn Quốc nguyên chất 99,95%",
+      "Đường kính ruột dẫn: 0,45mm",
+      "Cách điện lõi: HDPE",
+      "Vỏ cáp: PVC nguyên sinh màu ghi",
+      "Chiều dài: 305m/cuộn",
+      "Lớp chống nhiễu: băng nhôm",
+      "Chống ẩm: dầu Jelly",
+      "Tiếp mát: sợi CCA; cách nhiệt màng PS",
+      "Tần số hoạt động: 100MHz",
+      "Khoảng truyền tín hiệu tham khảo do Việt Hàn công bố: 120–140m",
+      "Ứng dụng: mạng máy tính, camera, viễn thông",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Lưu ý: sợi CCA là dây tiếp mát, ruột dẫn tín hiệu là đồng nguyên chất."
+    ]
+  },
+  "lsdvh-5e-utpda25": {
+    "d": [
+      "Thương hiệu: LS-DVH",
+      "Mã sản phẩm nhà sản xuất: C52502-LS",
+      "Chuẩn cáp: Cat5e UTP DA",
+      "Ruột dẫn: 25AWG/4PRS, đồng LS Hàn Quốc nguyên chất 99,95%",
+      "Đường kính ruột dẫn: 0,45mm",
+      "Cách điện lõi: HDPE",
+      "Vỏ cáp: PVC nguyên sinh màu trắng",
+      "Chiều dài: 305m/cuộn",
+      "Tần số hoạt động: 100MHz",
+      "Khoảng truyền tín hiệu tham khảo do Việt Hàn công bố: 130–160m",
+      "Ứng dụng: kết nối mạng máy tính, camera và truyền tín hiệu",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Tiêu chuẩn nhà sản xuất liệt kê: ISO 9001:2015, Quatest 1, TIA/EIA-568-B2, TCVN 8698:2011."
+    ]
+  },
+  "lsdvh-outdoor-6-utp24": {
+    "d": [
+      "Thương hiệu: LS-DVH",
+      "Chuẩn cáp: Cat6 UTP ngoài trời, có cường lực",
+      "Ruột dẫn: 24AWG/4PRS, đồng LS Hàn Quốc nguyên chất 99,95%",
+      "Đường kính ruột dẫn: 0,5mm",
+      "Cách điện lõi: HDPE",
+      "Vỏ cáp: HDPE màu đen, phù hợp lắp đặt ngoài trời theo công bố nhà sản xuất",
+      "Chiều dài: 305m/cuộn",
+      "Sợi cường lực: thép 7 × 0,33mm",
+      "Tần số hoạt động: 250MHz",
+      "Khoảng truyền tín hiệu tham khảo do Việt Hàn công bố: 150–190m",
+      "Ứng dụng: mạng LAN, camera, tuyến ngoài trời",
+      "Nhà sản xuất: Việt Hàn; xuất xứ Việt Nam",
+      "Tiêu chuẩn nhà sản xuất liệt kê: ISO 9001:2015, Quatest 1, TIA/EIA-568-B2, TCVN 8698:2011."
+    ]
+  }
+}
