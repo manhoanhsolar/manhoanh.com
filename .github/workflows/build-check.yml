@@ -1,0 +1,29 @@
+name: Kiểm thử build (không deploy)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "*.json"
+      - "**/*.json"
+      - "*.html"
+      - "**/*.html"
+      - "*.md"
+      - "**/*.md"
+      - "tools/**"
+      - ".github/workflows/build-check.yml"
+permissions:
+  contents: read
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Cài Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dựng website
+        run: python3 tools/build_pages.py
+      - name: Kiểm tra trang, sitemap và dữ liệu có cấu trúc
+        run: python3 tools/check_site.py
