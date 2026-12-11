@@ -14,6 +14,8 @@ def load(f):
     p = os.path.join(ROOT, f)
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
+SEO_OVERRIDES = load("product-seo-overrides.json") or {}
+
 def slug(t):
     t = unicodedata.normalize("NFD", t.lower()).replace("đ", "d")
     t = "".join(c for c in t if unicodedata.category(c) != "Mn")
@@ -212,6 +214,12 @@ for it in items:
     title = f"{it['name']} | Thông tin sản phẩm tại Tuyên Quang – Mạnh Oanh"
     if len(title) > 95: title = f"{it['name'][:70]}… | Mạnh Oanh Tuyên Quang"
     specs = "".join(f"<li>{E(s)}</li>" for s in it["specs"][:80]) or "<li>Gọi hoặc Zalo để được tư vấn thông số chi tiết.</li>"
+    seo = SEO_OVERRIDES.get(it["key"], {})
+    seo_html = ""
+    if seo:
+        notes_html = "".join(f"<li>{E(x)}</li>" for x in seo.get("notes", []))
+        faq_html = "".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in seo.get("faq", []))
+        seo_html = ('<section class="seo-detail"><h2>Thông tin tư vấn riêng cho ' + E(it["name"]) + '</h2><p>' + E(seo.get("intro", "")) + '</p><h3>Điểm cần kiểm tra trước khi mua</h3><ul class="sp">' + notes_html + '</ul><h2>Câu hỏi thường gặp</h2>' + faq_html + '<p class="note">Thông tin và giá cần được Mạnh Oanh xác nhận theo model, phiên bản và tình trạng hàng tại thời điểm đặt mua.</p></section>')
     var = ""
     if it["variants"]:
         var = '<h2>Giá theo loại</h2><table class="v">' + "".join(
@@ -225,9 +233,10 @@ for it in items:
 <div class="note">{" · ".join(x for x in [("Thương hiệu: " + E(it["brand"])) if it["brand"] else "", ("Model: " + E(it["mpn"])) if it["mpn"] else "", ("Bảo hành: " + str(it["warranty"]) + " tháng") if it["warranty"] else "", "Mã: " + it["key"]] if x)}</div>
 <div class="price">Giá tham khảo: {pr_txt}{old}</div><div class="note">Giá và tình trạng hàng cần được Mạnh Oanh xác nhận trước khi đặt mua.</div>{note}
 <div class="acts"><a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a><a class="btn zalo" href="https://zalo.me/{PHONE}" target="_blank" rel="noopener">Nhắn Zalo</a>
-<a class="btn line" href="/?sp={it['key']}">Xem trên trang chủ</a></div>
+<a class="btn line" href="{it['cat_url']}">Xem trên trang chủ</a></div>
 <p class="note">Bán và lắp đặt tận nơi tại Tuyên Quang. Cửa hàng: Số 38 Quang Trung, P. Minh Xuân. Gửi link trang này qua Zalo {PHONE} để được báo giá nhanh.</p>
 {var}<h2>Thông số kỹ thuật, tính năng</h2><ul class="sp">{specs}</ul></div></div>
+{seo_html}
 <h2>Sản phẩm cùng loại</h2><div class="grid">{''.join(card(x) for x in rel)}</div>"""
     prod = {"@context": "https://schema.org", "@type": "Product", "@id": it["url"] + "#sp", "name": it["name"],
             "description": " ".join(it["specs"][:6])[:1000] or it["name"], "sku": it["key"], "category": it["sec"] + " > " + it["group"], "url": it["url"]}
