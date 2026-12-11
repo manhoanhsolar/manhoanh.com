@@ -1,0 +1,140 @@
+{
+  "mt-3341": {
+    "intro": "Gigabyte Z790M AORUS ELITE AX DDR5 là bo mạch chủ Micro-ATX dùng socket LGA1700, phù hợp khi xây dựng hoặc nâng cấp máy tính với CPU Intel Core thế hệ 12, 13 và 14. Sản phẩm có Wi-Fi 6E và Bluetooth tích hợp, thuận tiện cho cấu hình gọn cần kết nối không dây.",
+    "notes": [
+      "Kiểm tra CPU sử dụng socket LGA1700 trước khi mua.",
+      "Bo mạch dùng RAM DDR5, có 4 khe và hỗ trợ tối đa 128GB theo thông số đang công bố.",
+      "Có 3 khe M.2 và 6 cổng SATA 6Gb/s để bố trí SSD và ổ lưu trữ.",
+      "Kích thước Micro-ATX; cần kiểm tra khả năng tương thích với vỏ case và bộ tản nhiệt."
+    ],
+    "faq": [
+      [
+        "Gigabyte Z790M AORUS ELITE AX DDR5 hỗ trợ CPU nào?",
+        "Thông số sản phẩm ghi socket LGA1700, hỗ trợ Intel Core thế hệ 12, 13 và 14."
+      ],
+      [
+        "Bo mạch dùng RAM DDR4 hay DDR5?",
+        "Đây là phiên bản DDR5, có 4 khe RAM và mức dung lượng tối đa được công bố là 128GB."
+      ],
+      [
+        "Bo mạch có Wi-Fi không?",
+        "Có Wi-Fi 6E và Bluetooth tích hợp theo thông tin kỹ thuật của sản phẩm."
+      ]
+    ]
+  },
+  "mt-5863": {
+    "intro": "Gigabyte Z890M AORUS ELITE WIFI7 DDR5 là bo mạch chủ chipset Intel Z890, socket LGA1851, thiết kế Micro-ATX cho nền tảng Intel Core Ultra. Sản phẩm hướng tới cấu hình hiệu năng cao với bộ nhớ DDR5, Wi-Fi 7 và hệ thống cấp nguồn VRM 12+1+2 pha.",
+    "notes": [
+      "Socket LGA1851 dành cho bộ xử lý Intel Core Ultra tương thích; không dùng chung socket LGA1700.",
+      "Có 4 khe DDR5, hỗ trợ dung lượng tối đa 256GB theo thông số nhà sản xuất.",
+      "Trang bị Wi-Fi 7 và Bluetooth 5.4; chuẩn kết nối không dây thực tế phụ thuộc phiên bản bo mạch và thiết bị sử dụng.",
+      "Có 3 khe M.2 và 4 cổng SATA 6Gb/s; kích thước Micro-ATX 24,4 × 24,4 cm."
+    ],
+    "faq": [
+      [
+        "Z890M AORUS ELITE WIFI7 dùng CPU socket nào?",
+        "Sản phẩm sử dụng socket LGA1851 và được công bố hỗ trợ bộ xử lý Intel Core Ultra tương thích."
+      ],
+      [
+        "Bo mạch hỗ trợ tối đa bao nhiêu RAM?",
+        "Thông số hiện có ghi 4 khe DDR5, dung lượng tối đa 256GB."
+      ],
+      [
+        "Sản phẩm có Wi-Fi và Bluetooth không?",
+        "Có Wi-Fi 7 và Bluetooth 5.4 theo thông số sản phẩm."
+      ]
+    ]
+  },
+  "mt-7754": {
+    "intro": "Colorful BATTLE-AX B760M-T PRO V20 là bo mạch chủ Micro-ATX sử dụng chipset Intel B760 và socket LGA1700. Đây là lựa chọn cho cấu hình Intel thế hệ 12, 13 hoặc 14 tương thích, sử dụng RAM DDR4 thay vì DDR5.",
+    "notes": [
+      "Kiểm tra CPU thuộc nền tảng LGA1700 trước khi đặt mua.",
+      "Có 2 khe DDR4, hỗ trợ tối đa 64GB theo thông số công bố.",
+      "Lưu trữ gồm 2 khe M.2 PCIe 4.0 x4 và 4 cổng SATA 6Gb/s.",
+      "Có mạng LAN 2.5G; kích thước bo mạch Micro-ATX 240 × 207 mm."
+    ],
+    "faq": [
+      [
+        "Colorful B760M-T PRO V20 dùng RAM DDR4 hay DDR5?",
+        "Sản phẩm dùng RAM DDR4, có 2 khe và hỗ trợ tối đa 64GB theo thông số hiện có."
+      ],
+      [
+        "Bo mạch hỗ trợ CPU Intel thế hệ nào?",
+        "Thông số ghi socket LGA1700, hỗ trợ CPU Intel Core thế hệ 12, 13 và 14 tương thích."
+      ],
+      [
+        "Có thể lắp SSD M.2 không?",
+        "Có 2 khe M.2 PCIe 4.0 x4 và 4 cổng SATA 6Gb/s."
+      ]
+    ]
+  },
+  "xe-36087502": {
+    "intro": "Navicom J247Pro4K là camera hành trình ô tô kết nối 4G và GPS, hỗ trợ ghi hình phía trước độ phân giải 4K cùng camera sau Full HD 1080p. Thiết bị phù hợp với người cần vừa ghi hình vừa theo dõi phương tiện từ xa qua điện thoại hoặc máy tính.",
+    "notes": [
+      "Camera trước dùng cảm biến Sony Starvis IMX415, độ phân giải 4K 3840 × 2160; camera sau ghi hình 1080p.",
+      "Tích hợp 4G và GPS để xem video trực tuyến, xem lại video từ xa và theo dõi vị trí phương tiện.",
+      "Có chế độ ghi hình trông xe Time-Lapse khi xe tắt máy; có cơ chế bảo vệ ắc quy với ngưỡng ngắt nguồn có thể điều chỉnh theo thông số công bố.",
+      "Hỗ trợ thẻ MicroSD tối đa 512GB; thông tin sản phẩm ghi tặng kèm thẻ 64GB và SIM 4G. Giá chưa bao gồm công lắp đặt."
+    ],
+    "faq": [
+      [
+        "Navicom J247Pro4K ghi hình độ phân giải bao nhiêu?",
+        "Camera trước ghi hình 4K Ultra HD; camera sau ghi hình Full HD 1080p."
+      ],
+      [
+        "Có xem camera từ xa được không?",
+        "Thiết bị tích hợp 4G và GPS, hỗ trợ xem video trực tuyến, xem lại video và theo dõi vị trí từ xa."
+      ],
+      [
+        "Giá sản phẩm đã gồm công lắp đặt chưa?",
+        "Thông tin sản phẩm hiện ghi giá chưa bao gồm công lắp đặt. Bạn nên liên hệ Mạnh Oanh để xác nhận chi phí và tình trạng hàng."
+      ]
+    ]
+  },
+  "xe-96582941": {
+    "intro": "Navicom GT7W là bộ camera hành trình dành cho xe tải và các phương tiện phù hợp, tích hợp màn hình cảm ứng 7 inch. Hệ thống ghi hình hai kênh với camera trước 2K và camera sau Full HD, đồng thời hỗ trợ CarPlay, Android Auto, Wi-Fi và GPS.",
+    "notes": [
+      "Màn hình cảm ứng 7 inch hỗ trợ hiển thị camera trước và sau.",
+      "Camera trước có độ phân giải 2K; camera sau Full HD 1080p.",
+      "Hỗ trợ Apple CarPlay và Android Auto; kết nối Wi-Fi với điện thoại qua ứng dụng Viidure theo thông tin sản phẩm.",
+      "GPS hỗ trợ hiển thị tốc độ và vị trí; nguồn điện DC 12V–24V."
+    ],
+    "faq": [
+      [
+        "Navicom GT7W có màn hình kích thước bao nhiêu?",
+        "Sản phẩm có màn hình cảm ứng 7 inch."
+      ],
+      [
+        "Camera trước và sau có độ phân giải nào?",
+        "Camera trước 2K và camera sau Full HD 1080p."
+      ],
+      [
+        "GT7W có hỗ trợ CarPlay và Android Auto không?",
+        "Có. Thông tin sản phẩm ghi hỗ trợ Apple CarPlay và Android Auto."
+      ]
+    ]
+  },
+  "xe-35961171": {
+    "intro": "Navicom J400N là camera hành trình giám sát xe từ xa, ghi hình đồng thời phía trước và trong cabin ở độ phân giải Full HD 1080p. Thiết bị tích hợp 4G, GPS và chức năng phát Wi-Fi, phù hợp nhu cầu quản lý phương tiện và theo dõi hình ảnh từ xa.",
+    "notes": [
+      "Hai camera trước và trong cabin cùng ghi hình Full HD 1080p; camera trong cabin có hồng ngoại theo thông số sản phẩm.",
+      "Tích hợp 4G và GPS, hỗ trợ xem trực tiếp, xem lại và tải video từ xa qua kết nối mạng.",
+      "Có chức năng theo dõi vị trí, lộ trình và cảnh báo phương tiện; hỗ trợ phát Wi-Fi khi lắp SIM dữ liệu phù hợp.",
+      "Hỗ trợ thẻ nhớ MicroSD tối đa 512GB và chế độ bảo vệ ắc quy khi xe tắt máy."
+    ],
+    "faq": [
+      [
+        "Navicom J400N ghi hình mấy kênh?",
+        "Thiết bị ghi hình đồng thời 2 kênh: phía trước xe và bên trong cabin."
+      ],
+      [
+        "Có thể theo dõi xe từ xa không?",
+        "Có. Thiết bị tích hợp 4G và GPS, hỗ trợ xem video và theo dõi vị trí từ xa theo thông tin sản phẩm."
+      ],
+      [
+        "J400N hỗ trợ thẻ nhớ tối đa bao nhiêu?",
+        "Thông số sản phẩm ghi hỗ trợ thẻ nhớ MicroSD tối đa 512GB."
+      ]
+    ]
+  }
+}
