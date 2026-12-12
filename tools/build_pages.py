@@ -380,7 +380,7 @@ HUBS = [
   "Danh mục tấm pin mặt trời, inverter hòa lưới, inverter hybrid, pin lưu trữ lithium và phụ kiện tại Mạnh Oanh. Phương án hệ thống và chi phí cần được xác định theo nhu cầu điện và điều kiện công trình.",
   ["Khảo sát mái, tính công suất theo hóa đơn tiền điện, miễn phí.", "Hệ hòa lưới và hệ hybrid có pin lưu trữ cho gia đình, cửa hàng, nhà xưởng.", "Hỗ trợ hồ sơ thông báo với điện lực theo quy định hiện hành.", "Bảo hành, bảo trì, cài app theo dõi sản lượng trên điện thoại."],
   lambda it: it["sec"] == "Điện năng lượng mặt trời",
-  ["lap-dien-mat-troi-ap-mai-tuyen-quang", "dien-mat-troi-hoa-luoi-hay-hybrid", "cach-tinh-cong-suat-dien-mat-troi-theo-hoa-don", "chon-pin-luu-tru-lithium"]),
+  ["ho-tro-lap-dien-mat-troi-mai-nha-tuyen-quang-2027-2030", "lap-dien-mat-troi-ap-mai-tuyen-quang", "dien-mat-troi-hoa-luoi-hay-hybrid", "cach-tinh-cong-suat-dien-mat-troi-theo-hoa-don", "chon-pin-luu-tru-lithium"]),
  ("cap-mang-tuyen-quang", "Cáp mạng Tuyên Quang – Cat5e, Cat6, Cat6A và cáp camera",
   "Mạnh Oanh là đại lý cáp mạng Việt Hàn tại Tuyên Quang, phân phối LS-DVH, CAVIHAN và LEAD CABLE: Cat5e, Cat6, Cat6E, Cat6A, cáp camera và cáp ngoài trời. Model Việt Hàn công bố ruột dẫn đồng nguyên chất; một số cáp FTP có sợi tiếp mát CCA. Bán buôn, bán lẻ, giao hàng Tuyên Quang và tỉnh lân cận.",
   ["Tư vấn cáp mạng theo chuẩn Cat5e, Cat6, Cat6A và yêu cầu của từng công trình.", "Có lựa chọn cáp lõi đồng nguyên chất và CCA; kiểm tra đúng vật liệu lõi theo từng mã hàng.", "Tư vấn quy cách cuộn 100m, thùng 305m và phương án cấp hàng theo khối lượng thi công.", "Phục vụ khách mua lẻ, thợ thi công, cửa hàng, đại lý và đơn vị triển khai camera – mạng LAN.", "Giao hàng tại Tuyên Quang và các tỉnh lân cận; trao đổi trước về số lượng và lịch giao."],
