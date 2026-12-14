@@ -365,7 +365,7 @@ HUBS = [
   "Danh mục camera Dahua, Hikvision, Imou, Ezviz, đầu ghi và thiết bị mạng tại Mạnh Oanh. Liên hệ để trao đổi nhu cầu, kiểm tra model và xác nhận phương án lắp đặt. Gọi/Zalo 0987 576 188.",
   ["Khảo sát miễn phí, tư vấn vị trí đặt camera cho nhà ở, cửa hàng, nhà xưởng.", "Lắp camera Wi-Fi hoặc hệ camera có dây kèm đầu ghi, đi dây gọn.", "Cài đặt xem trực tiếp, xem lại qua điện thoại cho cả gia đình.", "Bảo hành, sửa chữa, nâng cấp hệ thống camera có sẵn."],
   lambda it: it["sec"] == "Camera giám sát" and it["group"] not in ("Máy in Pantum", "Thiết bị mạng"),
-  ["lap-camera-giam-sat-gia-dinh-tuyen-quang", "camera-wifi-hay-camera-co-day-dau-ghi", "camera-hikvision-ezviz-imou-dahua-chon-hang-nao", "camera-wifi-trong-nha-ngoai-troi", "o-cung-dau-ghi-luu-duoc-bao-nhieu-ngay"]),
+  ["lap-camera-giam-sat-gia-dinh-tuyen-quang", "sua-camera-hong-nguon-dau-ghi-km7-tuyen-quang-ha-giang", "camera-wifi-hay-camera-co-day-dau-ghi", "camera-hikvision-ezviz-imou-dahua-chon-hang-nao", "camera-wifi-trong-nha-ngoai-troi", "o-cung-dau-ghi-luu-duoc-bao-nhieu-ngay"]),
  ("may-in-tuyen-quang", "Máy in, mực in, thiết bị văn phòng tại Tuyên Quang",
   "Danh mục máy in laser, máy in đa chức năng, mực in, hộp mực, máy scan, máy chiếu và thiết bị văn phòng tại Mạnh Oanh. Liên hệ để xác nhận model, giá và tình trạng hàng. Gọi/Zalo 0987 576 188.",
   ["Bán máy in văn phòng, máy in màu, máy in hóa đơn, máy in tem nhãn.", "Đổ mực, thay hộp mực, sửa kẹt giấy, bản in mờ.", "Máy scan, máy chiếu, màn chiếu, máy chấm công cho cơ quan, trường học.", "Bảo trì định kỳ cho doanh nghiệp, có xuất hóa đơn VAT."],
