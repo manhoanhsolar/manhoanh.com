@@ -21,6 +21,21 @@ for f in pages:
                 if not (isinstance(o.get("price"), (int, float)) and o["price"] > 0): err.append(f"{rel}: giá không hợp lệ")
                 if "availability" in o: warn.append(f"{rel}: có availability (cần dữ liệu kho thật)")
             if d.get("brand"): c["brand"] += 1
+# Tiêu đề trùng giữa các trang, trang danh mục phải có BreadcrumbList
+titles = collections.Counter()
+for f in pages:
+    h = open(f, encoding="utf-8").read(); m = re.search(r"<title>(.*?)</title>", h, re.S)
+    if m: titles[m.group(1).strip()] += 1
+    rel = os.path.relpath(f, S).replace(os.sep, "/")
+    if rel.startswith("danh-muc/") and '"BreadcrumbList"' not in h: err.append(f"{rel}: trang danh mục thiếu BreadcrumbList")
+dup = {t: n for t, n in titles.items() if n > 1}
+if dup: err.append(f"{len(dup)} tiêu đề bị trùng giữa nhiều trang, ví dụ: {next(iter(dup))[:80]}")
+# Báo cáo nội bộ không được xuất bản công khai.
+for _f in ("feeds/openai-feed-report.txt",):
+    if os.path.exists(os.path.join(S, _f)): err.append(f"tệp báo cáo nội bộ bị xuất bản: /{_f}")
+for _d, _, _fs in os.walk(S):
+    for _f in _fs:
+        if _f.endswith(".md") and "seo-bao-cao" in _d: err.append(f"báo cáo SEO nội bộ bị xuất bản: {_f}")
 sm = open(os.path.join(S, "sitemap.xml"), encoding="utf-8").read()
 root_sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
 if sm != root_sm: err.append("sitemap.xml trong repository khác sitemap.xml trong _site")
