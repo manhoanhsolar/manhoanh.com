@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths-ignore:
       - "sitemap.xml"
+      - "tools/lastmod.json"
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,16 +24,19 @@ jobs:
       - run: python3 tools/build_pages.py
       - name: Kiểm thử bản dựng
         run: python3 tools/check_site.py
-      - name: Đồng bộ sitemap được sinh về repository
+      - name: Đồng bộ sitemap và ngày cập nhật (lastmod) về repository
         run: |
-          if git diff --quiet -- sitemap.xml; then
-            echo "sitemap.xml đã đồng bộ"
+          git add -N tools/lastmod.json 2>/dev/null || true
+          if git diff --quiet -- sitemap.xml tools/lastmod.json; then
+            echo "sitemap.xml và tools/lastmod.json đã đồng bộ"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add sitemap.xml
-            git commit -m "chore: sync generated sitemap"
-            git push
+            if [ -f tools/lastmod.json ]; then git add tools/lastmod.json; fi
+            git commit -m "chore: sync generated sitemap and lastmod"
+            # Không làm hỏng lần deploy nếu có commit khác chen vào; lần build sau sẽ đồng bộ lại.
+            (git pull --rebase --autostash && git push) || echo "Chưa đẩy được, sẽ đồng bộ ở lần build sau"
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
