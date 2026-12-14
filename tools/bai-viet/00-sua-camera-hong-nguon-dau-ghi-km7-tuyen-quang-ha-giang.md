@@ -13,7 +13,9 @@ Ngày 14/12/2026, kỹ thuật **Mạnh Oanh** đến sửa hệ thống camera 
 - Xác định nguồn đầu ghi hỏng, thay bộ nguồn mới đúng điện áp, đủ công suất.
 - Khởi động lại, kiểm tra hình ảnh các camera hiển thị bình thường.
 
-Vì tôn trọng quyền riêng tư của khách hàng, Mạnh Oanh không đăng hình ảnh camera tại nhà khách.
+![Hình ảnh camera hiển thị trên màn hình sau khi Mạnh Oanh thay nguồn đầu ghi tại Km 7 Tuyên Quang – Hà Giang](/anh-tu-van/sua-camera-km7-man-hinh-sau-sua.webp)
+
+![Bộ nguồn (adapter) cấp điện cho đầu ghi camera tại nhà khách](/anh-tu-van/sua-camera-km7-nguon-dau-ghi.webp)
 
 ## Dấu hiệu đầu ghi camera bị hỏng hoặc yếu nguồn
 
