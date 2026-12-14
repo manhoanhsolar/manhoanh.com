@@ -37,4 +37,4 @@ Nạp mực mới vào hộp mực cũ.
 
 ## Mạnh Oanh hỗ trợ
 
-Mạnh Oanh có sẵn nhiều loại hộp mực, mực in và linh kiện máy in; nhận đổ mực, thay trống, sửa máy in tại Tuyên Quang. Gửi tên model máy in qua Zalo **0987 576 188** để được báo đúng loại mực phù hợp. Xem thêm [kinh nghiệm chọn máy in](/tu-van/chon-may-in-van-phong/).
+Mạnh Oanh cung cấp nhiều loại hộp mực, mực in và linh kiện máy in tại Tuyên Quang. Gửi tên model máy in qua Zalo **0987 576 188** để được báo đúng loại mực phù hợp. Xem thêm [kinh nghiệm chọn máy in](/tu-van/chon-may-in-van-phong/).

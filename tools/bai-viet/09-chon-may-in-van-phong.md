@@ -33,6 +33,6 @@ Ví dụ hộp mực in được 3.000 trang thì chi phí mực mỗi trang ch�
 - **Cơ quan, trường học in nhiều**: laser tốc độ cao, hộp mực dung lượng lớn.
 - **Gia đình có học sinh**: in phun màu bình mực liên tục.
 
-## Dịch vụ máy in tại Mạnh Oanh
+## Mua máy in tại Mạnh Oanh
 
-Mạnh Oanh bán máy in chính hãng nhiều thương hiệu, hộp mực, linh kiện; nhận đổ mực, sửa kẹt giấy, bản in mờ và bảo trì định kỳ cho cơ quan, doanh nghiệp tại Tuyên Quang. Gọi hoặc Zalo **0987 576 188**. Xem thêm [mực in chính hãng hay mực tương thích](/tu-van/muc-in-chinh-hang-hay-tuong-thich/).
+Mạnh Oanh cung cấp máy in chính hãng nhiều thương hiệu, hộp mực, mực in và linh kiện máy in cho cá nhân, cơ quan, doanh nghiệp tại Tuyên Quang; tư vấn chọn model theo nhu cầu in. Gọi hoặc Zalo **0987 576 188**. Xem thêm [mực in chính hãng hay mực tương thích](/tu-van/muc-in-chinh-hang-hay-tuong-thich/).
