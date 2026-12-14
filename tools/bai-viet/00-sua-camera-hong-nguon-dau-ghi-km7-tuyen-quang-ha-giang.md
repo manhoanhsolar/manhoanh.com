@@ -1,4 +1,4 @@
-title: Sửa camera hỏng nguồn đầu ghi Hikvision tại Km 7 Tuyên Quang – Hà Giang
+title: Sửa camera hỏng nguồn đầu ghi tại Tuyên Quang (Km 7)
 desc: Mạnh Oanh sửa hệ thống camera Hikvision cho khách tại Km 7 Tuyên Quang – Hà Giang: nguyên nhân do hỏng nguồn đầu ghi, cách nhận biết và khắc phục.
 cats: dau-ghi-hinh, camera-hikvision, tron-bo-camera-hikvision, o-cung-ssd-hdd
 ---
