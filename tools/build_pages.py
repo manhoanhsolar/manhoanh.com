@@ -284,6 +284,9 @@ def md(src):
         l = lines[i].rstrip()
         if not l: i += 1; continue
         if l.startswith("## "): out.append(f"<h2>{inline(l[3:])}</h2>"); i += 1; continue
+        mi = re.fullmatch(r"!\[(.+?)\]\((/[^)\s]+)\)", l)
+        if mi:
+            out.append(f'<figure style="margin:16px 0"><img src="{E(mi.group(2))}" alt="{E(mi.group(1))}" loading="lazy" style="max-width:100%;height:auto;border-radius:10px"><figcaption class="note">{E(mi.group(1))}</figcaption></figure>'); i += 1; continue
         if l.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
@@ -300,7 +303,7 @@ def md(src):
                 items_.append(re.sub(r"^(- |\d+\. )", "", lines[i].rstrip())); i += 1
             out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items_) + f"</{tag}>"); continue
         para = []
-        while i < len(lines) and lines[i].strip() and not re.match(r"(## |\||- |\d+\. )", lines[i]):
+        while i < len(lines) and lines[i].strip() and not re.match(r"(## |\||- |\d+\. |!\[)", lines[i]):
             para.append(lines[i].strip()); i += 1
         out.append(f"<p>{inline(' '.join(para))}</p>")
     return "\n".join(out)
@@ -313,7 +316,8 @@ if os.path.isdir(AD):
         head, body_md = open(os.path.join(AD, f), encoding="utf-8").read().split("\n---\n", 1)
         meta = dict(x.split(": ", 1) for x in head.strip().split("\n"))
         arts.append(dict(slug=re.sub(r"^\d+-", "", f[:-3]), title=meta["title"], desc=meta["desc"],
-                         cats=[c.strip() for c in meta.get("cats", "").split(",") if c.strip()], body=md(body_md)))
+                         cats=[c.strip() for c in meta.get("cats", "").split(",") if c.strip()], body=md(body_md),
+                         img=(re.search(r"^!\[.+?\]\((/[^)\s]+)\)", body_md, re.M) or [None, None])[1]))
 ART_CSS = "<style>.art{background:#fff;border:1px solid #eee;border-radius:16px;padding:24px 28px;max-width:820px}.art p,.art li{font-size:16.5px}.art h2{margin-top:28px}table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}table.t th,table.t td{border:1px solid #e5e5e5;padding:8px;text-align:left}table.t th{background:#f6f6f6}.cta{background:#fff5f6;border:1px solid #f3c4cb;border-radius:12px;padding:16px;margin:22px 0}</style>"
 bycat = {}
 for it in items: bycat.setdefault(it["cat_slug"], []).append(it)
@@ -335,12 +339,12 @@ for a in arts:
 <h2>Bài tư vấn khác</h2><ul>{others}</ul>"""
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"],
            "datePublished": TODAY, "dateModified": TODAY, "author": ORG, "publisher": ORG, "mainEntityOfPage": url,
-           "image": SITE + "/mat-tien-manh-oanh.jpg", "inLanguage": "vi"},
+           "image": SITE + (a["img"] or "/mat-tien-manh-oanh.jpg"), "inLanguage": "vi"},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": SITE + "/"},
               {"@type": "ListItem", "position": 2, "name": "Tư vấn", "item": SITE + "/tu-van/"},
               {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}]
-    write(f"tu-van/{a['slug']}/index.html", page(a["title"] + " | Mạnh Oanh", a["desc"], url, body, "", ld).replace('content="product"', 'content="article"'))
+    write(f"tu-van/{a['slug']}/index.html", page(a["title"] + " | Mạnh Oanh", a["desc"], url, body, (SITE + a["img"]) if a["img"] else "", ld).replace('content="product"', 'content="article"'))
 if arts:
     lst = "".join(f'<li><a href="/tu-van/{a["slug"]}/"><b>{E(a["title"])}</b></a><br><span class="note">{E(a["desc"])}</span></li>' for a in arts)
     write("tu-van/index.html", page("Tin tức, tư vấn chọn thiết bị | Mạnh Oanh Tuyên Quang",
