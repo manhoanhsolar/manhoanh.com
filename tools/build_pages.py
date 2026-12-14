@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_site")
 SITE = "https://manhoanh.com"
 PHONE, PHONE2 = "0987576188", "0968187531"
-TODAY = datetime.date.today().isoformat()
+TODAY = os.environ.get("MO_TODAY") or datetime.date.today().isoformat()  # MO_TODAY chỉ dùng khi kiểm thử
 BIZ = "https://bizweb.dktcdn.net/thumb/large/100/169/109/products/"
 
 def load(f):
@@ -197,6 +197,11 @@ def card(it):
     im = f'<img src="{E(it["img"])}" alt="{E(it["name"])}" loading="lazy">' if it["img"] else ""
     return f'<a class="card" href="/sp/{it["slug"]}/">{im}<b>{E(it["name"])}</b><span>{pr}</span></a>'
 
+import hashlib
+# Dấu vân tay nội dung chính của từng trang: chỉ khi nội dung chính đổi thì lastmod mới đổi.
+FP = {}
+def fp(*parts): return hashlib.sha1("\x1f".join(parts).encode("utf-8")).hexdigest()[:12]
+
 def write(rel, txt):
     p = os.path.join(OUT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(txt)
@@ -253,6 +258,7 @@ for it in items:
         {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": it["group"], "item": it["cat_url"]},
         {"@type": "ListItem", "position": 3, "name": it["name"], "item": it["url"]}]}
+    FP[it["url"]] = fp(title, desc, it["img"], body.split("<h2>Sản phẩm cùng loại</h2>")[0], json.dumps(prod, ensure_ascii=False, sort_keys=True))
     write(f"sp/{it['slug']}/index.html", page(title, desc, it["url"], body, it["img"], [prod, crumb, BUSINESS]))
 
 # ---- trang danh mục ----
@@ -310,12 +316,27 @@ def md(src):
 
 arts = []
 AD = os.path.join(ROOT, "tools", "bai-viet")
+# Ngày đăng/sửa thật của từng bài (không dùng ngày build). Bài mới chưa có trong ngay.json thì lấy ngày build.
+_np = os.path.join(AD, "ngay.json")
+LM_PATH = os.path.join(ROOT, "tools", "lastmod.json")
+try: LM_OLD = json.load(open(LM_PATH, encoding="utf-8"))
+except Exception: LM_OLD = {}
+NGAY = json.load(open(_np, encoding="utf-8")) if os.path.exists(_np) else {}
+ART_LASTMOD = {}
+ART_DANG = {}
 if os.path.isdir(AD):
     for f in sorted(os.listdir(AD)):
         if not f.endswith(".md"): continue
         head, body_md = open(os.path.join(AD, f), encoding="utf-8").read().split("\n---\n", 1)
         meta = dict(x.split(": ", 1) for x in head.strip().split("\n"))
-        arts.append(dict(slug=re.sub(r"^\d+-", "", f[:-3]), title=meta["title"], desc=meta["desc"],
+        _sl = re.sub(r"^\d+-", "", f[:-3]); _ng = NGAY.get(_sl)
+        if not _ng:  # bài chưa ghi ngày: giữ ngày lần đầu xuất hiện; chỉ đổi ngày sửa khi nội dung bài đổi
+            _o = LM_OLD.get(f"/tu-van/{_sl}/", [])
+            _f = fp(head, body_md)
+            _d = _o[2] if len(_o) > 2 else TODAY
+            _ng = {"dang": _d, "sua": (_o[1] if _o and _o[0] == _f else TODAY), "fp": _f}
+        arts.append(dict(dang=_ng["dang"], sua=_ng.get("sua", _ng["dang"]), fp=_ng.get("fp"),
+                         slug=_sl, title=meta["title"], desc=meta["desc"],
                          cats=[c.strip() for c in meta.get("cats", "").split(",") if c.strip()], body=md(body_md),
                          img=(re.search(r"^!\[.+?\]\((/[^)\s]+)\)", body_md, re.M) or [None, None])[1]))
 ART_CSS = "<style>.art{background:#fff;border:1px solid #eee;border-radius:16px;padding:24px 28px;max-width:820px}.art p,.art li{font-size:16.5px}.art h2{margin-top:28px}table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}table.t th,table.t td{border:1px solid #e5e5e5;padding:8px;text-align:left}table.t th{background:#f6f6f6}.cta{background:#fff5f6;border:1px solid #f3c4cb;border-radius:12px;padding:16px;margin:22px 0}</style>"
@@ -331,14 +352,16 @@ for a in arts:
     others = "".join(f'<li><a href="/tu-van/{o["slug"]}/">{E(o["title"])}</a></li>' for o in arts if o is not a)
     catl = " · ".join(f'<a href="/danh-muc/{c}/">{E(bycat[c][0]["group"])}</a>' for c in a["cats"] if c in bycat)
     body = f"""{ART_CSS}<div class="crumb"><a href="/">Trang chủ</a> › <a href="/tu-van/">Tư vấn</a> › {E(a['title'])}</div>
-<article class="art"><h1>{E(a['title'])}</h1><div class="note">Mạnh Oanh Tuyên Quang · Cập nhật {datetime.date.today().strftime('%d/%m/%Y')}</div>
+<article class="art"><h1>{E(a['title'])}</h1><div class="note">Mạnh Oanh Tuyên Quang · Đăng ngày {datetime.date.fromisoformat(a['dang']).strftime('%d/%m/%Y')}{(' · Cập nhật ' + datetime.date.fromisoformat(a['sua']).strftime('%d/%m/%Y')) if a['sua'] != a['dang'] else ''}</div>
 {a['body']}
 <div class="cta"><b>Cần tư vấn hoặc báo giá?</b><br>Gọi <a href="tel:{PHONE}">0987 576 188</a> hoặc <a href="https://zalo.me/{PHONE}" target="_blank" rel="noopener">nhắn Zalo</a>. Cửa hàng Số 38 Quang Trung, P. Minh Xuân, Tuyên Quang, mở cửa 7:30–22:00.</div>
 <p class="note">Xem danh mục: {catl}</p></article>
 <h2>Sản phẩm liên quan</h2><div class="grid">{''.join(card(x) for x in rel)}</div>
 <h2>Bài tư vấn khác</h2><ul>{others}</ul>"""
+    ART_LASTMOD[url] = a["sua"]
+    if a["fp"]: FP[url] = a["fp"]; ART_DANG[url] = a["dang"]
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"],
-           "datePublished": TODAY, "dateModified": TODAY, "author": ORG, "publisher": ORG, "mainEntityOfPage": url,
+           "datePublished": a["dang"], "dateModified": a["sua"], "author": ORG, "publisher": ORG, "mainEntityOfPage": url,
            "image": SITE + (a["img"] or "/mat-tien-manh-oanh.jpg"), "inLanguage": "vi"},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": SITE + "/"},
@@ -529,9 +552,33 @@ for dirpath, dirnames, filenames in os.walk(OUT):
 
 # Bỏ URL trùng nhưng giữ thứ tự; chỉ đưa URL thuộc tên miền chính.
 urls = list(dict.fromkeys(u for u in urls if u.startswith(SITE + "/")))
+
+# ---- lastmod ổn định ----
+# tools/lastmod.json lưu {đường dẫn: [dấu vân tay, ngày]}. Trang nào nội dung chính không đổi thì giữ ngày cũ,
+# nên đăng bài mới / sửa giao diện chung không làm đổi ngày của bài viết và sản phẩm cũ.
+# Bài tư vấn lấy ngày từ tools/bai-viet/ngay.json. GitHub Actions commit lại file này sau mỗi lần build.
+def _main_fp(u):
+    p = os.path.join(OUT, u[len(SITE) + 1:], "index.html") if u.endswith("/") else os.path.join(OUT, u[len(SITE) + 1:])
+    try: s = open(p, encoding="utf-8").read()
+    except Exception: return ""
+    m = re.search(r"<main[^>]*>(.*)</main>", s, re.S)
+    if m: s = m.group(1)
+    else: s = re.sub(r"<(header|footer)\b.*?</\1>", "", s, flags=re.S)
+    t_ = re.search(r"<title>(.*?)</title>", s if m is None else open(p, encoding="utf-8").read(), re.S)
+    return fp(t_.group(1) if t_ else "", s)
+LM_NEW = {}
+for u in urls:
+    k = u[len(SITE):]
+    f_ = FP.get(u) or _main_fp(u)
+    if u in ART_LASTMOD: d_ = ART_LASTMOD[u]
+    elif k in LM_OLD and LM_OLD[k][0] == f_: d_ = LM_OLD[k][1]
+    else: d_ = TODAY
+    LM_NEW[k] = [f_, d_] + ([ART_DANG[u]] if u in ART_DANG else [])
+with open(LM_PATH, "w", encoding="utf-8") as f:
+    f.write("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v)}" for k, v in sorted(LM_NEW.items())) + "\n}\n")
 sitemap_xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-               "".join(f"<url><loc>{html.escape(u, quote=True)}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) +
+               "".join(f"<url><loc>{html.escape(u, quote=True)}</loc><lastmod>{LM_NEW[u[len(SITE):]][1]}</lastmod></url>\n" for u in urls) +
                "</urlset>\n")
 
 # Một nguồn sinh duy nhất: ghi đồng thời vào repository root và thư mục deploy.
