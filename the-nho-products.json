@@ -6,8 +6,11 @@
   "s": "HS-TF-C1 32GB",
   "d": [
    "Thương hiệu: HIKSEMI",
-   "Loại thẻ: microSD",
+   "Dòng: NEO",
+   "Loại thẻ: microSDHC UHS-I",
    "Dung lượng: 32GB",
+   "Chuẩn tốc độ ghi video: V10",
+   "Tốc độ: lên đến 92MB/s (theo bao bì)",
    "Mã sản phẩm: HS-TF-C1"
   ],
   "g": "Thẻ nhớ microSD"
@@ -19,8 +22,11 @@
   "s": "",
   "d": [
    "Thương hiệu: HIKSEMI",
-   "Loại thẻ: microSD",
-   "Dung lượng: 64GB"
+   "Dòng: NEO HOME",
+   "Loại thẻ: microSDXC UHS-I",
+   "Dung lượng: 64GB",
+   "Chuẩn tốc độ ghi video: V30",
+   "Tốc độ: lên đến 92MB/s (theo bao bì)"
   ],
   "g": "Thẻ nhớ microSD"
  },
@@ -31,8 +37,11 @@
   "s": "HS-TF-C1 128GB",
   "d": [
    "Thương hiệu: HIKSEMI",
-   "Loại thẻ: microSD",
+   "Dòng: NEO",
+   "Loại thẻ: microSDXC UHS-I",
    "Dung lượng: 128GB",
+   "Chuẩn tốc độ ghi video: V30",
+   "Tốc độ: lên đến 92MB/s (theo bao bì)",
    "Mã sản phẩm: HS-TF-C1"
   ],
   "g": "Thẻ nhớ microSD"
@@ -44,10 +53,11 @@
   "s": "SDSQUNR-064G-GN3MN",
   "d": [
    "Thương hiệu: SanDisk",
-   "Dòng: Ultra microSD",
+   "Dòng: Ultra",
+   "Loại thẻ: microSDXC UHS-I",
    "Dung lượng: 64GB",
-   "Tốc độ: 100MB/s",
-   "Chuẩn: Class 10",
+   "Tốc độ: lên đến 100MB/s",
+   "Chuẩn: Class 10, quay Full HD",
    "Mã sản phẩm: SDSQUNR-064G-GN3MN"
   ],
   "g": "Thẻ nhớ microSD"
@@ -59,11 +69,42 @@
   "s": "SDSQUAC-256G-GN6MN",
   "d": [
    "Thương hiệu: SanDisk",
-   "Dòng: Ultra microSDXC",
+   "Dòng: Ultra",
+   "Loại thẻ: microSDXC UHS-I",
    "Dung lượng: 256GB",
-   "Tốc độ đọc: 150MB/s",
-   "Chuẩn: A1, Class 10, U1, UHS-I",
+   "Tốc độ: lên đến 150MB/s",
+   "Chuẩn: A1, Class 10, U1, quay Full HD",
    "Mã sản phẩm: SDSQUAC-256G-GN6MN"
+  ],
+  "g": "Thẻ nhớ microSD"
+ },
+ {
+  "id": "teamgroup-64gb",
+  "n": "Thẻ nhớ microSD TeamGroup 64GB kèm adapter SD",
+  "i": "teamgroup-64gb.webp",
+  "s": "",
+  "d": [
+   "Thương hiệu: TeamGroup",
+   "Loại thẻ: microSDXC UHS-I",
+   "Dung lượng: 64GB",
+   "Tốc độ: lên đến 100MB/s",
+   "Chuẩn: U1, Class 10, quay Full HD 1080p",
+   "Kèm adapter chuyển sang thẻ SD",
+   "Xuất xứ: Đài Loan (theo tem nhập khẩu)"
+  ],
+  "g": "Thẻ nhớ microSD"
+ },
+ {
+  "id": "cusu-m10-64gb",
+  "n": "Thẻ nhớ microSD CUSU M10 64GB",
+  "i": "cusu-m10-64gb.webp",
+  "s": "M10 64GB",
+  "d": [
+   "Thương hiệu: CUSU",
+   "Dòng: M10",
+   "Loại thẻ: microSDXC UHS-I",
+   "Dung lượng: 64GB",
+   "Chuẩn: U1, V10, Class 10, quay Full HD 1080"
   ],
   "g": "Thẻ nhớ microSD"
  }
