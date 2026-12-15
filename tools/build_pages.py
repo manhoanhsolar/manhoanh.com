@@ -73,6 +73,12 @@ if vh:
         add("vh-" + str(p["id"]), p["n"], p["g"], "Cáp mạng", p.get("i", ""),
             sp.get("d", []), p.get("p", 0), 0, "Giá và tồn kho liên hệ Mạnh Oanh", model=p.get("s", ""), source_url=p.get("u", ""))
 
+tn = load("the-nho-products.json")
+if tn:
+    for p in tn:
+        add("tn-" + p["id"], p["n"], p["g"], "Phụ kiện điện tử", f"{SITE}/the-nho/{p['i']}", p.get("d", []), 0, 0,
+            "Giá và tình trạng hàng liên hệ Mạnh Oanh", model=p.get("s", ""))
+
 
 # ---- làm giàu dữ liệu: thương hiệu, mã model, bảo hành (chỉ lấy từ dữ liệu có sẵn, không tự tạo) ----
 BRANDS = ["Dahua", "Imou", "TP-Link", "Tenda", "Mercusys", "Ruijie", "Pantum", "Epson", "Canon", "HP", "Brother", "Ricoh", "Fuji Xerox",
@@ -82,7 +88,7 @@ BRANDS = ["Dahua", "Imou", "TP-Link", "Tenda", "Mercusys", "Ruijie", "Pantum", "
           "Apple", "Macbook", "Dell", "Lenovo", "Acer", "LG", "AOC", "Logitech", "Isound", "Microsoft", "Kaspersky", "Bkav", "Ugreen", "LS-DVH", "CAVIHAN", "LEAD CABLE", "JASOZ",
           "NAVICOM", "Solis", "Auxsol", "AIKO", "JA Solar", "Jinko", "Longi", "Trina", "Canadian Solar", "Deye", "Growatt", "Huawei", "SMA",
           "Luxpower", "Easyway", "Dyness", "Pylontech", "Sungrow", "GoodWe", "Ezviz", "Hikvision", "1stPlayer", "Yealink", "Grandstream"]
-BRANDS = ["E-DRA", "EDRA", "Aula", "Dareu", "Fuhlen", "Kenoo", "Aigo", "Xigmatek", "VSP", "Hiksemi", "Lexar", "Adata", "XPG", "Corsair", "Cooler Master", "NZXT", "Deepcool", "ID-Cooling", "Jonsbo", "Lian Li", "Thermaltake", "Silicon Power", "Kingmax", "TeamGroup", "T-Force", "GreatWall", "AGI", "SSTC", "Duan", "AIWA", "AiVision", "Xiaomi", "North Bayou", "Hyperwork", "Ergotek", "Centaur", "Rapoo", "Razer", "SteelSeries", "HyperX", "Mikrotik", "Thermal Grizzly", "Segotep", "Sama", "Golden Field", "Vitra", "Forgame", "Montech", "Phanteks", "Arctic", "Noctua", "Thermalright", "Asrock", "Biostar", "Edifier", "Microlab", "Fantech", "Akko", "Leopold", "Crucial", "Totolink", "Orico", "Unitek", "NVIDIA", "Galax", "Philips", "Mobell", "ARKTEK", "Gainward", "Zotac", "Palit", "Colorful", "JGINYUE", "Simorchip", "OCPC", "Inno3D", "PNY", "Manli", "Leadtek", "Ninja", "T-Wolf", "Xppro", "LPT", "VOC", "Eco Screen", "Elmo", "Windora", "FujiE", "Ecoprint", "ZKSoftware", "Cipherlab", "Sunkean", "DSB"] + BRANDS + ["TPlink"]
+BRANDS = ["SanDisk", "E-DRA", "EDRA", "Aula", "Dareu", "Fuhlen", "Kenoo", "Aigo", "Xigmatek", "VSP", "Hiksemi", "Lexar", "Adata", "XPG", "Corsair", "Cooler Master", "NZXT", "Deepcool", "ID-Cooling", "Jonsbo", "Lian Li", "Thermaltake", "Silicon Power", "Kingmax", "TeamGroup", "T-Force", "GreatWall", "AGI", "SSTC", "Duan", "AIWA", "AiVision", "Xiaomi", "North Bayou", "Hyperwork", "Ergotek", "Centaur", "Rapoo", "Razer", "SteelSeries", "HyperX", "Mikrotik", "Thermal Grizzly", "Segotep", "Sama", "Golden Field", "Vitra", "Forgame", "Montech", "Phanteks", "Arctic", "Noctua", "Thermalright", "Asrock", "Biostar", "Edifier", "Microlab", "Fantech", "Akko", "Leopold", "Crucial", "Totolink", "Orico", "Unitek", "NVIDIA", "Galax", "Philips", "Mobell", "ARKTEK", "Gainward", "Zotac", "Palit", "Colorful", "JGINYUE", "Simorchip", "OCPC", "Inno3D", "PNY", "Manli", "Leadtek", "Ninja", "T-Wolf", "Xppro", "LPT", "VOC", "Eco Screen", "Elmo", "Windora", "FujiE", "Ecoprint", "ZKSoftware", "Cipherlab", "Sunkean", "DSB"] + BRANDS + ["TPlink"]
 BRAND_ALIAS = {"EDRA": "E-DRA", "XPG": "Adata", "T-Force": "TeamGroup", "WD": "Western Digital", "Macbook": "Apple", "Fuji Xerox": "Fujifilm", "TPlink": "TP-Link", "ZKSoftware": "ZKTeco"}
 COMPAT_GROUPS = ("Mực in, hộp mực", "Linh kiện máy in")  # hàng tương thích: không gán thương hiệu máy in nếu không ghi "chính hãng"
 OWN_BRANDS_COMPAT = {"Xppro", "LPT"}
@@ -174,7 +180,7 @@ def page(title, desc, canon, body, img="", ld=None):
 <header><div class="w hd"><a class="brand" href="/"><img src="/logo-512.jpg" alt="Logo Mạnh Oanh"><span>MẠNH OANH<small>Thiết bị công nghệ</small></span></a>
 <a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a></div></header><main class="w">{body}</main>
 <footer><div class="w"><b>Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh</b><br>Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang · Mở cửa 7:30–22:00 hằng ngày<br>
-Điện thoại / Zalo: <a href="tel:{PHONE}">0987 576 188</a> · <a href="tel:{PHONE2}">0968 187 531</a> · MST 5000827751<br><a href="/">Về trang chủ manhoanh.com</a> · <a href="/danh-muc/">Tất cả danh mục</a> · <a href="/tu-van/">Tư vấn</a> · <a href="/gioi-thieu/">Giới thiệu</a><br><a href="/may-tinh-tuyen-quang/">Máy tính Tuyên Quang</a> · <a href="/camera-giam-sat-tuyen-quang/">Camera giám sát Tuyên Quang</a> · <a href="/may-in-tuyen-quang/">Máy in Tuyên Quang</a> · <a href="/dinh-vi-o-to-tuyen-quang/">Định vị ô tô Tuyên Quang</a> · <a href="/dien-nang-luong-mat-troi-tuyen-quang/">Điện mặt trời Tuyên Quang</a> · <a href="/cap-mang-tuyen-quang/">Cáp mạng Tuyên Quang</a> · <a href="/the-nho-o-cung-tuyen-quang/">Thẻ nhớ, ổ cứng Tuyên Quang</a></div></footer></body></html>"""
+Điện thoại / Zalo: <a href="tel:{PHONE}">0987 576 188</a> · <a href="tel:{PHONE2}">0968 187 531</a> · MST 5000827751<br><a href="/">Về trang chủ manhoanh.com</a> · <a href="/danh-muc/">Tất cả danh mục</a> · <a href="/tu-van/">Tư vấn</a> · <a href="/gioi-thieu/">Giới thiệu</a><br><a href="/may-tinh-tuyen-quang/">Máy tính Tuyên Quang</a> · <a href="/camera-giam-sat-tuyen-quang/">Camera giám sát Tuyên Quang</a> · <a href="/may-in-tuyen-quang/">Máy in Tuyên Quang</a> · <a href="/dinh-vi-o-to-tuyen-quang/">Định vị ô tô Tuyên Quang</a> · <a href="/dien-nang-luong-mat-troi-tuyen-quang/">Điện mặt trời Tuyên Quang</a> · <a href="/cap-mang-tuyen-quang/">Cáp mạng Tuyên Quang</a> · <a href="/the-nho-tuyen-quang/">Thẻ nhớ Tuyên Quang</a> · <a href="/the-nho-o-cung-tuyen-quang/">Ổ cứng, lưu trữ Tuyên Quang</a></div></footer></body></html>"""
 
 BIZ_ID = SITE + "/#cua-hang"
 ORG = {"@type": ["LocalBusiness", "ElectronicsStore"], "@id": BIZ_ID, "name": "Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh",
@@ -450,11 +456,16 @@ HUBS = [
   ["Tư vấn cáp mạng theo chuẩn Cat5e, Cat6, Cat6A và yêu cầu của từng công trình.", "Có lựa chọn cáp lõi đồng nguyên chất và CCA; kiểm tra đúng vật liệu lõi theo từng mã hàng.", "Tư vấn quy cách cuộn 100m, thùng 305m và phương án cấp hàng theo khối lượng thi công.", "Phục vụ khách mua lẻ, thợ thi công, cửa hàng, đại lý và đơn vị triển khai camera – mạng LAN.", "Giao hàng tại Tuyên Quang và các tỉnh lân cận; trao đổi trước về số lượng và lịch giao."],
   lambda it: (it["key"].startswith("pk-") and re.search(r"\bcáp mạng\b", it["name"], re.I)) or it["key"].startswith("vh-"),
   ["chon-cap-mang-cat5e-cat6-cat6a"]),
- ("the-nho-o-cung-tuyen-quang", "Thẻ nhớ, ổ cứng, thiết bị lưu trữ tại Tuyên Quang",
-  "Ổ cứng SSD, HDD, ổ cứng chuyên dụng cho camera, phụ kiện lưu trữ tại Tuyên Quang. Thẻ nhớ MicroSD, SD: gọi/Zalo 0987 576 188 để hỏi mẫu và giá.",
-  ["Ổ cứng SSD, HDD cho máy tính và đầu ghi camera.", "Tư vấn dung lượng lưu trữ cho hệ camera giám sát.", "Thẻ nhớ MicroSD, SD cho camera, điện thoại: gọi hoặc Zalo để hỏi mẫu và giá.", "Cài đặt, sao chép dữ liệu khi nâng cấp ổ cứng."],
+ ("the-nho-tuyen-quang", "Thẻ nhớ Tuyên Quang – mua thẻ nhớ microSD HIKSEMI, SanDisk",
+  "Mua thẻ nhớ ở Tuyên Quang: thẻ microSD HIKSEMI 32GB, 64GB, 128GB và SanDisk Ultra 64GB, 256GB cho camera Wi-Fi, camera hành trình, điện thoại tại Mạnh Oanh, Số 38 Quang Trung. Gọi/Zalo 0987 576 188 hỏi giá.",
+  ["Thẻ nhớ microSD HIKSEMI 32GB, 64GB, 128GB và SanDisk Ultra 64GB, 256GB.", "Tư vấn chọn dung lượng thẻ nhớ cho camera Wi-Fi, camera hành trình, điện thoại.", "Mua trực tiếp tại cửa hàng Số 38 đường Quang Trung, phường Minh Xuân, mở cửa 7h30–22h.", "Gọi/Zalo 0987 576 188 để hỏi giá và tình trạng hàng, giao hàng tại Tuyên Quang."],
+  lambda it: it["key"].startswith("tn-"),
+  ["chon-the-nho-camera-dien-thoai", "o-cung-dau-ghi-luu-duoc-bao-nhieu-ngay", "camera-wifi-trong-nha-ngoai-troi", "camera-hanh-trinh-xe-kinh-doanh-van-tai"]),
+ ("the-nho-o-cung-tuyen-quang", "Ổ cứng, thẻ nhớ, thiết bị lưu trữ tại Tuyên Quang",
+  "Ổ cứng SSD, HDD, ổ cứng chuyên dụng cho camera, thẻ nhớ microSD và phụ kiện lưu trữ tại Tuyên Quang. Gọi/Zalo 0987 576 188 để hỏi mẫu và giá.",
+  ["Ổ cứng SSD, HDD cho máy tính và đầu ghi camera.", "Tư vấn dung lượng lưu trữ cho hệ camera giám sát.", "Thẻ nhớ microSD HIKSEMI, SanDisk cho camera, điện thoại: xem trang Thẻ nhớ Tuyên Quang.", "Cài đặt, sao chép dữ liệu khi nâng cấp ổ cứng."],
   lambda it: bool(re.search(r"\b(SSD|HDD|ổ cứng|thẻ nhớ|micro ?sd|USB 3|flash)\b", it["name"], re.I)) or it["group"] == "Phụ kiện thẻ nhớ, ổ cứng" or it["group"] == "Phụ kiện, thẻ nhớ, ổ cứng",
-  ["o-cung-dau-ghi-luu-duoc-bao-nhieu-ngay"]),
+  ["chon-the-nho-camera-dien-thoai", "o-cung-dau-ghi-luu-duoc-bao-nhieu-ngay"]),
 ]
 art_by = {a["slug"]: a for a in arts}
 hub_links = []
