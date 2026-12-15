@@ -80,6 +80,14 @@ if tn:
             "Giá và tình trạng hàng liên hệ Mạnh Oanh", model=p.get("s", ""))
 
 
+oc = load("o-cung-products.json")
+if oc:
+    for p in oc:
+        add("oc-" + p["id"], p["n"], p["g"], p["sec"], f"{SITE}/o-cung/{p['i']}", p.get("d", []), 0, 0,
+            "Giá và tình trạng hàng liên hệ Mạnh Oanh", model=p.get("s", ""))
+for it in items:  # ảnh chụp thực tế tại cửa hàng thay ảnh nhà cung cấp
+    if SEO_OVERRIDES.get(it["key"], {}).get("img"): it["img"] = SEO_OVERRIDES[it["key"]]["img"]
+
 # ---- làm giàu dữ liệu: thương hiệu, mã model, bảo hành (chỉ lấy từ dữ liệu có sẵn, không tự tạo) ----
 BRANDS = ["Dahua", "Imou", "TP-Link", "Tenda", "Mercusys", "Ruijie", "Pantum", "Epson", "Canon", "HP", "Brother", "Ricoh", "Fuji Xerox",
           "Fujifilm", "Kyocera", "Xerox", "Samsung", "Sharp", "Panasonic", "Toshiba", "Konica Minolta", "Lexmark", "Sony", "ViewSonic", "BenQ",
@@ -459,7 +467,7 @@ HUBS = [
  ("the-nho-tuyen-quang", "Thẻ nhớ Tuyên Quang – mua thẻ nhớ microSD HIKSEMI, SanDisk",
   "Mua thẻ nhớ ở Tuyên Quang: thẻ microSD HIKSEMI 32GB, 64GB, 128GB, SanDisk Ultra 64GB, 256GB, TeamGroup 64GB, CUSU 64GB cho camera Wi-Fi, camera hành trình, điện thoại tại Mạnh Oanh, Số 38 Quang Trung. Gọi/Zalo 0987 576 188 hỏi giá.",
   ["Thẻ nhớ microSD HIKSEMI NEO 32GB, 64GB, 128GB, SanDisk Ultra 64GB, 256GB, TeamGroup 64GB, CUSU M10 64GB.", "Tư vấn chọn dung lượng thẻ nhớ cho camera Wi-Fi, camera hành trình, điện thoại.", "Mua trực tiếp tại cửa hàng Số 38 đường Quang Trung, phường Minh Xuân, mở cửa 7h30–22h.", "Gọi/Zalo 0987 576 188 để hỏi giá và tình trạng hàng, giao hàng tại Tuyên Quang."],
-  lambda it: it["key"].startswith("tn-"),
+  lambda it: it["key"].startswith("tn-") and it["group"] == "Thẻ nhớ microSD",
   ["chon-the-nho-camera-dien-thoai", "o-cung-dau-ghi-luu-duoc-bao-nhieu-ngay", "camera-wifi-trong-nha-ngoai-troi", "camera-hanh-trinh-xe-kinh-doanh-van-tai"]),
  ("the-nho-o-cung-tuyen-quang", "Ổ cứng, thẻ nhớ, thiết bị lưu trữ tại Tuyên Quang",
   "Ổ cứng SSD, HDD, ổ cứng chuyên dụng cho camera, thẻ nhớ microSD và phụ kiện lưu trữ tại Tuyên Quang. Gọi/Zalo 0987 576 188 để hỏi mẫu và giá.",
@@ -472,7 +480,7 @@ hub_links = []
 for slug_, h1, desc_, svc, pick, art_slugs in HUBS:
     url = f"{SITE}/{slug_}/"
     lst = [it for it in items if pick(it)]
-    feat = sorted(lst, key=lambda x: (not x["price"], not x["img"]))[:16]
+    feat = sorted(lst, key=lambda x: (not x["key"].startswith(("oc-", "tn-")), not x["price"], not x["img"]))[:16]  # hàng có ảnh chụp thật tại cửa hàng lên trước
     cats = {}
     for it in lst: cats.setdefault((it["cat_slug"], it["group"]), 0); cats[(it["cat_slug"], it["group"])] += 1
     catl = "".join(f'<li><a href="/danh-muc/{c}/">{E(g)}</a> ({n} sản phẩm)</li>' for (c, g), n in sorted(cats.items(), key=lambda x: -x[1]))
