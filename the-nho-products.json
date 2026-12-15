@@ -1,0 +1,70 @@
+[
+ {
+  "id": "hiksemi-32gb",
+  "n": "Thẻ nhớ microSD HIKSEMI 32GB HS-TF-C1",
+  "i": "hiksemi-32gb.webp",
+  "s": "HS-TF-C1 32GB",
+  "d": [
+   "Thương hiệu: HIKSEMI",
+   "Loại thẻ: microSD",
+   "Dung lượng: 32GB",
+   "Mã sản phẩm: HS-TF-C1"
+  ],
+  "g": "Thẻ nhớ microSD"
+ },
+ {
+  "id": "hiksemi-64gb",
+  "n": "Thẻ nhớ microSD HIKSEMI 64GB",
+  "i": "hiksemi-64gb.webp",
+  "s": "",
+  "d": [
+   "Thương hiệu: HIKSEMI",
+   "Loại thẻ: microSD",
+   "Dung lượng: 64GB"
+  ],
+  "g": "Thẻ nhớ microSD"
+ },
+ {
+  "id": "hiksemi-128gb",
+  "n": "Thẻ nhớ microSD HIKSEMI 128GB HS-TF-C1",
+  "i": "hiksemi-128gb.webp",
+  "s": "HS-TF-C1 128GB",
+  "d": [
+   "Thương hiệu: HIKSEMI",
+   "Loại thẻ: microSD",
+   "Dung lượng: 128GB",
+   "Mã sản phẩm: HS-TF-C1"
+  ],
+  "g": "Thẻ nhớ microSD"
+ },
+ {
+  "id": "sandisk-ultra-64gb",
+  "n": "Thẻ nhớ microSD SanDisk Ultra 64GB SDSQUNR-064G-GN3MN",
+  "i": "sandisk-ultra-64gb.webp",
+  "s": "SDSQUNR-064G-GN3MN",
+  "d": [
+   "Thương hiệu: SanDisk",
+   "Dòng: Ultra microSD",
+   "Dung lượng: 64GB",
+   "Tốc độ: 100MB/s",
+   "Chuẩn: Class 10",
+   "Mã sản phẩm: SDSQUNR-064G-GN3MN"
+  ],
+  "g": "Thẻ nhớ microSD"
+ },
+ {
+  "id": "sandisk-ultra-256gb",
+  "n": "Thẻ nhớ microSD SanDisk Ultra 256GB SDSQUAC-256G-GN6MN",
+  "i": "sandisk-ultra-256gb.webp",
+  "s": "SDSQUAC-256G-GN6MN",
+  "d": [
+   "Thương hiệu: SanDisk",
+   "Dòng: Ultra microSDXC",
+   "Dung lượng: 256GB",
+   "Tốc độ đọc: 150MB/s",
+   "Chuẩn: A1, Class 10, U1, UHS-I",
+   "Mã sản phẩm: SDSQUAC-256G-GN6MN"
+  ],
+  "g": "Thẻ nhớ microSD"
+ }
+]
