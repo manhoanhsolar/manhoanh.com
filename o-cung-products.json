@@ -1,0 +1,62 @@
+[
+ {
+  "id": "wd-purple-2tb-wd23purz",
+  "n": "Ổ cứng HDD WD Purple 2TB WD23PURZ chuyên camera",
+  "g": "Phụ kiện, thẻ nhớ, ổ cứng",
+  "sec": "Camera giám sát",
+  "i": "wd-purple-2tb-wd23purz.webp",
+  "s": "WD23PURZ",
+  "d": [
+   "Thương hiệu: Western Digital (WD Purple – ổ cứng chuyên dùng cho camera giám sát)",
+   "Dung lượng: 2TB",
+   "Chuẩn giao tiếp: SATA 6Gb/s, ổ 3.5 inch",
+   "Thiết kế cho hệ thống chạy 24/7, công nghệ AllFrame 4K",
+   "Nhãn ổ ghi: hỗ trợ đến 64 camera HD",
+   "Mã: WD23PURZ",
+   "Xuất xứ: Thái Lan (theo nhãn ổ)"
+  ]
+ },
+ {
+  "id": "cusu-c300-256gb",
+  "n": "Ổ cứng SSD CUSU C300 256GB SATA III 2.5 inch",
+  "g": "Ổ cứng SSD, HDD",
+  "sec": "Máy tính, linh kiện",
+  "i": "cusu-c300-256gb.webp",
+  "s": "C300 256GB",
+  "d": [
+   "Thương hiệu: CUSU",
+   "Dòng: C300",
+   "Dung lượng: 256GB",
+   "Chuẩn giao tiếp: SATA III 6Gbps, 2.5 inch dày 7mm",
+   "Dùng cho máy tính để bàn và laptop",
+   "Nhập khẩu và phân phối: DSS Việt Nam (theo tem hộp)"
+  ]
+ },
+ {
+  "id": "colorful-ssd-512gb",
+  "n": "Ổ cứng SSD Colorful 512GB SATA III 2.5 inch",
+  "g": "Ổ cứng SSD, HDD",
+  "sec": "Máy tính, linh kiện",
+  "i": "colorful-ssd-512gb.webp",
+  "s": "",
+  "d": [
+   "Thương hiệu: Colorful",
+   "Dung lượng: 512GB",
+   "Chuẩn giao tiếp: SATA 6Gb/s (tương thích SATA 3Gb/s), 2.5 inch"
+  ]
+ },
+ {
+  "id": "hiksemi-wave-128gb",
+  "n": "Ổ cứng SSD HIKSEMI WAVE 128GB SATA III 2.5 inch",
+  "g": "Ổ cứng SSD, HDD",
+  "sec": "Máy tính, linh kiện",
+  "i": "hiksemi-wave-128gb.webp",
+  "s": "WAVE 128GB",
+  "d": [
+   "Thương hiệu: HIKSEMI",
+   "Dòng: WAVE",
+   "Dung lượng: 128GB",
+   "Chuẩn giao tiếp: SATA 3.0 6Gb/s, 2.5 inch"
+  ]
+ }
+]
