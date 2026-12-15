@@ -41,6 +41,7 @@ Camera hành trình ghi đè liên tục và nằm trong xe nóng, nên thẻ nh
 - **Class 10, U1:** tốc độ ghi tối thiểu khoảng 10MB/s, đủ cho camera Full HD.
 - **U3, V30:** tốc độ ghi tối thiểu khoảng 30MB/s, phù hợp quay video 4K.
 - **A1, A2:** tối ưu cho chạy ứng dụng trên điện thoại.
+- **V10, V30:** chuẩn tốc độ ghi video tối thiểu 10MB/s và 30MB/s. Thẻ V30 như HIKSEMI NEO HOME 64GB, NEO 128GB thoải mái cho camera 2K, 4K.
 - **microSDHC / microSDXC:** SDHC là thẻ đến 32GB, SDXC là thẻ từ 64GB trở lên.
 
 ## Lưu ý khi dùng thẻ nhớ cho camera
@@ -54,10 +55,12 @@ Camera hành trình ghi đè liên tục và nằm trong xe nóng, nên thẻ nh
 
 Mạnh Oanh đang có thẻ nhớ microSD:
 
-- [Thẻ nhớ microSD HIKSEMI 32GB HS-TF-C1](/sp/the-nho-microsd-hiksemi-32gb-hs-tf-c1-tn-hiksemi-32gb/)
-- [Thẻ nhớ microSD HIKSEMI 64GB](/sp/the-nho-microsd-hiksemi-64gb-tn-hiksemi-64gb/)
-- [Thẻ nhớ microSD HIKSEMI 128GB HS-TF-C1](/sp/the-nho-microsd-hiksemi-128gb-hs-tf-c1-tn-hiksemi-128gb/)
+- [Thẻ nhớ microSD HIKSEMI NEO 32GB (V10)](/sp/the-nho-microsd-hiksemi-32gb-hs-tf-c1-tn-hiksemi-32gb/)
+- [Thẻ nhớ microSD HIKSEMI NEO HOME 64GB (V30)](/sp/the-nho-microsd-hiksemi-64gb-tn-hiksemi-64gb/)
+- [Thẻ nhớ microSD HIKSEMI NEO 128GB (V30)](/sp/the-nho-microsd-hiksemi-128gb-hs-tf-c1-tn-hiksemi-128gb/)
 - [Thẻ nhớ microSD SanDisk Ultra 64GB](/sp/the-nho-microsd-sandisk-ultra-64gb-sdsqunr-064g-gn3mn-tn-sandisk-ultra-64gb/)
-- [Thẻ nhớ microSD SanDisk Ultra 256GB](/sp/the-nho-microsd-sandisk-ultra-256gb-sdsquac-256g-gn6mn-tn-sandisk-ultra-256gb/)
+- [Thẻ nhớ microSD SanDisk Ultra 256GB (A1)](/sp/the-nho-microsd-sandisk-ultra-256gb-sdsquac-256g-gn6mn-tn-sandisk-ultra-256gb/)
+- [Thẻ nhớ microSD TeamGroup 64GB kèm adapter SD](/sp/the-nho-microsd-teamgroup-64gb-kem-adapter-sd-tn-teamgroup-64gb/)
+- [Thẻ nhớ microSD CUSU M10 64GB (V10)](/sp/the-nho-microsd-cusu-m10-64gb-tn-cusu-m10-64gb/)
 
 Xem tất cả tại trang [Thẻ nhớ Tuyên Quang](/the-nho-tuyen-quang/). Mua trực tiếp tại **Mạnh Oanh – Số 38 đường Quang Trung, phường Minh Xuân, Tuyên Quang** (mở cửa 7h30–22h), hoặc gọi/Zalo **0987 576 188** để hỏi giá và tình trạng hàng.
