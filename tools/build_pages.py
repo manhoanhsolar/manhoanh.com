@@ -434,8 +434,8 @@ if arts:
 
 # ---- trang giới thiệu + 6 trang địa phương (SEO Tuyên Quang) ----
 HUBS = [
- ("may-tinh-tuyen-quang", "Máy tính Tuyên Quang – PC, laptop, linh kiện",
-  "Máy tính Tuyên Quang tại cửa hàng Mạnh Oanh, 38 Quang Trung: PC lắp ráp, laptop, màn hình, linh kiện, thiết bị mạng. Gọi/Zalo 0987 576 188 tư vấn cấu hình.",
+ ("may-tinh-tuyen-quang", "Máy tính, linh kiện, thiết bị mạng tại Tuyên Quang",
+  "Danh mục máy tính tại Mạnh Oanh gồm PC lắp ráp, laptop, màn hình, CPU, mainboard, RAM, SSD/HDD, card đồ họa và thiết bị mạng. Liên hệ để xác nhận cấu hình, giá và tình trạng hàng hiện tại.",
   ["Tư vấn lựa chọn PC và laptop theo mục đích văn phòng, học tập, đồ họa hoặc gaming.", "Cung cấp máy tính lắp ráp, màn hình, linh kiện và thiết bị mạng theo danh mục.", "Trao đổi nhu cầu nâng cấp SSD, RAM hoặc thay thế linh kiện tương thích.", "Hỗ trợ tư vấn cấu hình cho cá nhân, cửa hàng, cơ quan và doanh nghiệp."],
   lambda it: it["sec"] == "Máy tính, linh kiện" or it["group"] in ("Máy tính, linh kiện, mạng", "Thiết bị mạng", "Card mạng, Bluetooth", "Bộ chia, hub", "Cáp mạng, phụ kiện", "Phần mềm"),
   ["lap-rap-may-tinh-pc-tuyen-quang", "chon-card-do-hoa-rtx-5060-5070", "chon-laptop-van-phong-hoc-tap", "chon-man-hinh-may-tinh", "nang-cap-ssd-ram-may-tinh-cu", "chon-nguon-may-tinh-psu", "thiet-bi-mang-wifi-gia-dinh-cua-hang", "phan-mem-ban-quyen-windows-office", "cai-driver-may-tinh-windows", "tai-cai-zalo-pc-may-tinh", "ultraviewer-dieu-khien-may-tinh-tu-xa"]),
@@ -475,14 +475,6 @@ HUBS = [
   lambda it: bool(re.search(r"\b(SSD|HDD|ổ cứng|thẻ nhớ|micro ?sd|USB 3|flash)\b", it["name"], re.I)) or it["group"] == "Phụ kiện thẻ nhớ, ổ cứng" or it["group"] == "Phụ kiện, thẻ nhớ, ổ cứng",
   ["chon-the-nho-camera-dien-thoai", "o-cung-dau-ghi-luu-duoc-bao-nhieu-ngay"]),
 ]
-MT_FAQ = [
-    ("Mua máy tính ở đâu tại Tuyên Quang?", "Có thể mua tại cửa hàng Mạnh Oanh, Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang, mở cửa 7:30–22:00 hằng ngày. Gọi hoặc Zalo 0987 576 188 để được tư vấn trước khi đến."),
-    ("Mạnh Oanh có lắp ráp PC theo yêu cầu không?", "Có. Mạnh Oanh tư vấn và lắp ráp máy tính để bàn theo nhu cầu văn phòng, học tập, kế toán, đồ họa hoặc gaming, giá báo theo linh kiện tại thời điểm mua."),
-    ("Giá trên website có phải giá bán cuối cùng không?", "Giá trên website là giá tham khảo. Giá bán, cấu hình và tình trạng hàng được Mạnh Oanh xác nhận khi khách liên hệ hoặc đến cửa hàng."),
-    ("Mạnh Oanh có xuất hóa đơn VAT không?", "Có. Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh (MST 5000827751) xuất hóa đơn VAT cho cá nhân, cơ quan và doanh nghiệp."),
-    ("Có nâng cấp SSD, RAM cho máy tính cũ không?", "Có. Mạnh Oanh tư vấn và cung cấp SSD, RAM tương thích để nâng cấp máy tính, laptop đang dùng; nên mang máy đến cửa hàng để kiểm tra khả năng nâng cấp."),
-    ("Mạnh Oanh có giao hàng không?", "Mạnh Oanh giao hàng tại Tuyên Quang và các tỉnh lân cận; phí và thời gian giao được xác nhận theo địa chỉ và đơn hàng."),
-]
 art_by = {a["slug"]: a for a in arts}
 hub_links = []
 for slug_, h1, desc_, svc, pick, art_slugs in HUBS:
@@ -496,71 +488,11 @@ for slug_, h1, desc_, svc, pick, art_slugs in HUBS:
     body = f"""<div class="crumb"><a href="/">Trang chủ</a> › {E(h1)}</div>
 <h1>{E(h1)}</h1><p>{E(desc_)}</p>
 <div class="acts"><a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a><a class="btn zalo" href="https://zalo.me/{PHONE}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="btn line" href="/gioi-thieu/">Về Mạnh Oanh</a></div>
-<h2>Dịch vụ của Mạnh Oanh</h2><ul class="sp">{"".join(f"<li>{E(x)}</li>" for x in svc)}</ul>{'<p>Xem toàn bộ sản phẩm và ưu đãi tại <a href="/">cửa hàng máy tính Tuyên Quang Mạnh Oanh</a>.</p>' if slug_ == "may-tinh-tuyen-quang" else ''}
+<h2>Dịch vụ của Mạnh Oanh</h2><ul class="sp">{"".join(f"<li>{E(x)}</li>" for x in svc)}</ul>
 <h2>Danh mục sản phẩm</h2><ul class="sp">{catl}</ul>
 <h2>Sản phẩm tiêu biểu</h2><div class="grid">{"".join(card(x) for x in feat)}</div>
 {('<h2>Bài tư vấn liên quan</h2><ul class="sp">' + artl + '</ul>') if artl else ''}
 <h2>Địa chỉ cửa hàng</h2><p>Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh · Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang · Mở cửa 7:30–22:00 hằng ngày · Điện thoại/Zalo <a href="tel:{PHONE}">0987 576 188</a>, <a href="tel:{PHONE2}">0968 187 531</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJjRUtEgCtNDER9FW8hByg1TY" target="_blank" rel="noopener">Chỉ đường Google Maps</a></p>"""
-    if slug_ == "may-tinh-tuyen-quang":
-        mt_faq = MT_FAQ
-        cmap = {}
-        for (c, g), n in cats.items(): cmap.setdefault(c, (g, n))
-        def mt_links(slugs):
-            return "".join(f'<li><a href="/danh-muc/{c}/">{E(cmap[c][0])}</a> ({cmap[c][1]} sản phẩm)</li>' for c in slugs if c in cmap)
-        groups_mt = [("Máy tính để bàn, PC lắp ráp", ["may-tinh-lap-rap-pc"]),
-                     ("Laptop, máy tính mini", ["laptop-may-tinh-mini"]),
-                     ("Màn hình máy tính", ["man-hinh-may-tinh", "ban-ghe-gia-treo-man-hinh"]),
-                     ("CPU, RAM, Mainboard", ["cpu", "ram", "mainboard"]),
-                     ("Ổ cứng SSD, HDD", ["o-cung-ssd-hdd"]),
-                     ("Card đồ họa", ["card-rtx-50-series", "card-rtx-30-20-series", "card-gtx-gt", "card-amd-radeon", "card-do-hoa-chuyen-dung"]),
-                     ("Nguồn, vỏ case, tản nhiệt", ["nguon-may-tinh", "vo-case", "tan-nhiet"]),
-                     ("Bàn phím, chuột, tai nghe", ["ban-phim-chuot-tai-nghe"]),
-                     ("Thiết bị mạng và phụ kiện", ["thiet-bi-mang", "thiet-bi-mang-may-tinh-linh-kien", "card-mang-bluetooth", "cap-mang-phu-kien", "cap-usb-phu-kien"]),
-                     ("Phần mềm bản quyền", ["phan-mem-ban-quyen", "phan-mem"])]
-        used = {c for _, cs in groups_mt for c in cs}
-        rest = [c for c in sorted(cmap, key=lambda c: -cmap[c][1]) if c not in used]
-        if rest: groups_mt.append(("Danh mục khác", rest))
-        grp_html = "".join(f"<h3>{E(g)}</h3><ul class=\"sp\">{mt_links(cs)}</ul>" for g, cs in groups_mt if mt_links(cs))
-        n_pc = cmap.get("may-tinh-lap-rap-pc", ("", 0))[1]; n_lap = cmap.get("laptop-may-tinh-mini", ("", 0))[1]
-        def al(s, txt): return f'<a href="/tu-van/{s}/">{E(txt)}</a>' if s in art_by else E(txt)
-        body = f"""<div class="crumb"><a href="/">Trang chủ</a> › Máy tính Tuyên Quang</div>
-<h1>Máy tính Tuyên Quang – Cửa hàng máy tính Mạnh Oanh</h1>
-<p>Mạnh Oanh là cửa hàng máy tính tại Tuyên Quang của Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh, cung cấp PC lắp ráp, laptop, màn hình, linh kiện, SSD, thiết bị mạng và phần mềm bản quyền. Danh mục trên website hiện có {len(lst)} sản phẩm máy tính, linh kiện và thiết bị mạng; giá, cấu hình và tình trạng hàng được Mạnh Oanh xác nhận trước khi mua.</p>
-<div class="acts"><a class="btn red" href="tel:{PHONE}">Gọi 0987 576 188</a><a class="btn zalo" href="https://zalo.me/{PHONE}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="btn line" href="/gioi-thieu/">Về Mạnh Oanh</a></div>
-<h2>Cửa hàng máy tính Mạnh Oanh tại Tuyên Quang</h2>
-<figure style="margin:16px 0"><img src="/mat-tien-manh-oanh.jpg" alt="Mặt tiền cửa hàng máy tính Mạnh Oanh – Số 38 Quang Trung, Minh Xuân, Tuyên Quang" width="1400" height="1050" loading="lazy" style="width:100%;max-width:720px;height:auto;border-radius:12px"><figcaption>Cửa hàng Mạnh Oanh – Số 38 đường Quang Trung, phường Minh Xuân, Tuyên Quang.</figcaption></figure>
-<p>Cửa hàng đặt tại Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang, mở cửa 7:30–22:00 tất cả các ngày trong tuần. Công ty có mã số thuế 5000827751, xuất hóa đơn VAT cho cá nhân, cơ quan và doanh nghiệp. Khách có thể đến xem hàng trực tiếp hoặc gọi, nhắn Zalo để được tư vấn trước.</p>
-<h2>Dịch vụ của Mạnh Oanh</h2><ul class="sp">{"".join(f"<li>{E(x)}</li>" for x in svc)}</ul><p>Xem toàn bộ sản phẩm và ưu đãi tại <a href="/">cửa hàng máy tính Tuyên Quang Mạnh Oanh</a>.</p>
-<h2>Các dòng máy tính và linh kiện đang kinh doanh</h2>
-<p>Sản phẩm được chia theo nhóm để dễ tìm. Số lượng trong ngoặc là số sản phẩm đang có trên website.</p>
-{grp_html}
-<h3>Sản phẩm tiêu biểu</h3><div class="grid">{"".join(card(x) for x in feat)}</div>
-<h2>Máy tính PC lắp ráp theo yêu cầu</h2>
-<p>Mạnh Oanh tư vấn và lắp ráp máy tính để bàn theo nhu cầu sử dụng và ngân sách của từng khách. Danh mục <a href="/danh-muc/may-tinh-lap-rap-pc/">máy tính lắp ráp (PC)</a> hiện có {n_pc} cấu hình tham khảo.</p>
-<ul class="sp"><li><b>Văn phòng, kế toán:</b> ưu tiên CPU ổn định, RAM đủ dùng và ổ SSD để mở Excel, phần mềm kế toán, trình duyệt nhanh.</li>
-<li><b>Học tập:</b> cấu hình gọn, tiết kiệm điện, đủ cho học trực tuyến, soạn thảo và tra cứu.</li>
-<li><b>Đồ họa:</b> cần CPU nhiều nhân, RAM lớn, card đồ họa và màn hình phù hợp phần mềm đang dùng.</li>
-<li><b>Gaming:</b> chọn card đồ họa theo game và độ phân giải màn hình, kèm nguồn và tản nhiệt tương xứng.</li></ul>
-<p>Tham khảo thêm: {al("lap-rap-may-tinh-pc-tuyen-quang", "lắp ráp máy tính PC tại Tuyên Quang")}, {al("chon-card-do-hoa-rtx-5060-5070", "chọn card đồ họa RTX 5060, 5070")}, {al("chon-nguon-may-tinh-psu", "chọn nguồn máy tính")}. Giá từng cấu hình được báo theo linh kiện tại thời điểm mua.</p>
-<h2>Laptop tại Tuyên Quang</h2>
-<p>Danh mục <a href="/danh-muc/laptop-may-tinh-mini/">laptop, máy tính mini</a> hiện có {n_lap} sản phẩm cho nhu cầu văn phòng, học tập và các nhu cầu khác. Trước khi chọn laptop, nên xác định phần mềm sẽ dùng, thời gian dùng pin cần thiết và kích thước màn hình. Xem {al("chon-laptop-van-phong-hoc-tap", "kinh nghiệm chọn laptop văn phòng, học tập")}.</p>
-<h2>Linh kiện máy tính</h2>
-<p>Mạnh Oanh cung cấp CPU, mainboard, RAM, ổ cứng SSD/HDD, card đồ họa, nguồn, vỏ case, tản nhiệt, màn hình và phụ kiện để lắp mới hoặc nâng cấp máy. Một số ổ cứng, thẻ nhớ có ảnh chụp thực tế tại cửa hàng trong mục sản phẩm tiêu biểu. Xem {al("chon-man-hinh-may-tinh", "cách chọn màn hình máy tính")} và trang <a href="/the-nho-o-cung-tuyen-quang/">ổ cứng, thiết bị lưu trữ Tuyên Quang</a>.</p>
-<h2>Dịch vụ nâng cấp và hỗ trợ máy tính</h2>
-<ul class="sp"><li>Tư vấn nâng cấp SSD, RAM cho máy tính, laptop đang dùng: {al("nang-cap-ssd-ram-may-tinh-cu", "nâng cấp SSD và RAM cho máy tính cũ")}.</li>
-<li>Thay thế linh kiện tương thích khi lắp mới hoặc nâng cấp cấu hình.</li>
-<li>Hướng dẫn cài driver và phần mềm: {al("cai-driver-may-tinh-windows", "cách cài driver máy tính Windows")}, {al("phan-mem-ban-quyen-windows-office", "phần mềm bản quyền Windows, Office")}.</li>
-<li>Thiết bị mạng cho gia đình, cửa hàng: {al("thiet-bi-mang-wifi-gia-dinh-cua-hang", "chọn thiết bị mạng Wi-Fi")}.</li></ul>
-<h2>Vì sao nên mua máy tính tại Mạnh Oanh?</h2>
-<ul class="sp"><li>Cửa hàng có địa chỉ cố định tại Số 38 Quang Trung, mở cửa 7:30–22:00 hằng ngày, khách có thể đến xem hàng trực tiếp.</li>
-<li>Doanh nghiệp có mã số thuế 5000827751, xuất hóa đơn VAT cho cơ quan, doanh nghiệp.</li>
-<li>Danh mục {len(lst)} sản phẩm máy tính, linh kiện, thiết bị mạng có thông số trên từng trang sản phẩm.</li>
-<li>Tư vấn theo đúng nhu cầu sử dụng, giá và tình trạng hàng được xác nhận trước khi mua.</li>
-<li>Hỗ trợ qua điện thoại, Zalo: <a href="tel:{PHONE}">0987 576 188</a> và <a href="tel:{PHONE2}">0968 187 531</a>.</li></ul>
-{('<h2>Bài tư vấn liên quan</h2><ul class="sp">' + artl + '</ul>') if artl else ''}
-<h2>Địa chỉ mua máy tính tại Tuyên Quang</h2><p>Công ty TNHH Thiết Bị Công Nghệ Mạnh Oanh · Số 38 đường Quang Trung, phường Minh Xuân, tỉnh Tuyên Quang · Mở cửa 7:30–22:00 hằng ngày · Điện thoại/Zalo <a href="tel:{PHONE}">0987 576 188</a>, <a href="tel:{PHONE2}">0968 187 531</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJjRUtEgCtNDER9FW8hByg1TY" target="_blank" rel="noopener">Chỉ đường Google Maps</a></p>
-<h2>Câu hỏi thường gặp về máy tính tại Tuyên Quang</h2>
-{"".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in mt_faq)}"""
     if slug_ == "cap-mang-tuyen-quang":
         cat5 = [x for x in lst if re.search(r"\bcat[.\s]*5e\b", x["name"], re.I)]
         cat6a = [x for x in lst if re.search(r"\bcat[.\s]*6a\b", x["name"], re.I)]
@@ -597,11 +529,6 @@ for slug_, h1, desc_, svc, pick, art_slugs in HUBS:
               {"@type": "ListItem", "position": 2, "name": h1, "item": url}]},
           {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "itemListElement": [
               {"@type": "ListItem", "position": i + 1, "url": x["url"], "name": x["name"]} for i, x in enumerate(feat)]}]
-    if slug_ == "may-tinh-tuyen-quang":
-        ld += [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Máy tính Tuyên Quang – Cửa hàng máy tính Mạnh Oanh", "description": desc_, "url": url, "inLanguage": "vi-VN",
-                "isPartOf": {"@type": "WebSite", "name": "Mạnh Oanh", "url": SITE + "/"}, "about": {"@id": BIZ_ID}, "primaryImageOfPage": SITE + "/mat-tien-manh-oanh.jpg"},
-               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-                   {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in MT_FAQ]}]
     if slug_ == "cap-mang-tuyen-quang":
         ld += [{"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "description": desc_, "url": url, "inLanguage": "vi-VN", "isPartOf": {"@type": "WebSite", "name": "Mạnh Oanh", "url": SITE + "/"}},
                {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
