@@ -153,6 +153,16 @@ for it in items:
     while s in seen: s += "-1"
     seen.add(s); it["slug"] = s; it["url"] = f"{SITE}/sp/{s}/"
 groups = {}
+# ---- chỉ cho Google lập chỉ mục trang sản phẩm có giá trị ----
+# Giữ index: hàng có ảnh chụp tại cửa hàng (tn-, oc-), cáp Việt Hàn (vh-), trang có nội dung tư vấn riêng
+# (product-seo-overrides.json) và trang đã có lượt hiển thị Google trong 90 ngày (tools/seo-index-keep.txt).
+# Các trang còn lại vẫn mở cho khách xem bình thường nhưng gắn noindex,follow và không đưa vào sitemap.
+try: INDEX_KEEP = {l.strip() for l in open(os.path.join(ROOT, "tools", "seo-index-keep.txt"), encoding="utf-8") if l.strip()}
+except Exception: INDEX_KEEP = None
+def indexable(it):
+    if INDEX_KEEP is None: return True
+    k = it["key"]
+    return k.startswith(("tn-", "oc-", "vh-")) or k in SEO_OVERRIDES or k in INDEX_KEEP
 for it in items: groups.setdefault((it["sec"], it["group"]), []).append(it)
 used = set()
 for (sec, g), lst in groups.items():
@@ -178,10 +188,10 @@ h2{font-size:19px;margin:26px 0 10px}.grid{display:grid;grid-template-columns:re
 .pd,.card{border-color:#e4e7ec}.card{transition:border-color .15s}.card:hover{border-color:#f0b3bd}.card b{font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.btn{border-radius:10px}h1{letter-spacing:-.015em}.crumb a{text-decoration:none}
 @media(max-width:760px){.pd{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:20px}.hd .btn{display:none}}"""
 
-def page(title, desc, canon, body, img="", ld=None):
+def page(title, desc, canon, body, img="", ld=None, robots=""):
     ldj = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     return f"""<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
+<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">{f'<meta name="robots" content="{robots}">' if robots else ""}
 <meta property="og:type" content="product"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{E(img or SITE + '/mat-tien-manh-oanh.jpg')}"><meta property="og:locale" content="vi_VN">
 <link rel="icon" href="/logo-512.jpg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet"><style>{CSS}</style>{ldj}</head><body>
@@ -289,7 +299,7 @@ for it in items:
         {"@type": "ListItem", "position": 2, "name": it["group"], "item": it["cat_url"]},
         {"@type": "ListItem", "position": 3, "name": it["name"], "item": it["url"]}]}
     FP[it["url"]] = fp(title, desc, it["img"], body.split("<h2>Sản phẩm cùng loại</h2>")[0], json.dumps(prod, ensure_ascii=False, sort_keys=True))
-    write(f"sp/{it['slug']}/index.html", page(title, desc, it["url"], body, it["img"], [prod, crumb, BUSINESS]))
+    write(f"sp/{it['slug']}/index.html", page(title, desc, it["url"], body, it["img"], [prod, crumb, BUSINESS], robots="" if indexable(it) else "noindex,follow"))
 
 # ---- trang danh mục ----
 cats_html = []
@@ -591,7 +601,7 @@ print("Feed:", len(rows), "dòng hợp lệ;", {k: len(v) for k, v in errs.items
 
 # ---- sitemap + robots ----
 # Bắt đầu từ các URL được sinh từ dữ liệu sản phẩm/danh mục/bài tư vấn.
-urls = [SITE + "/", SITE + "/danh-muc/", SITE + "/tu-van/", about_url] + [f"{SITE}/{h[0]}/" for h in hub_links] + [f"{SITE}/tu-van/{a['slug']}/" for a in arts] + [f"{SITE}/danh-muc/{c[2]}/" for c in cats_html] + [it["url"] for it in items]
+urls = [SITE + "/", SITE + "/danh-muc/", SITE + "/tu-van/", about_url] + [f"{SITE}/{h[0]}/" for h in hub_links] + [f"{SITE}/tu-van/{a['slug']}/" for a in arts] + [f"{SITE}/danh-muc/{c[2]}/" for c in cats_html] + [it["url"] for it in items if indexable(it)]
 
 # Tự phát hiện mọi trang tĩnh có index.html và canonical trong bản build.
 # Nhờ đó bài viết/landing page mới được đưa vào sitemap mà không cần cập nhật danh sách thủ công.
@@ -633,6 +643,8 @@ for u in urls:
     elif k in LM_OLD and LM_OLD[k][0] == f_: d_ = LM_OLD[k][1]
     else: d_ = TODAY
     LM_NEW[k] = [f_, d_] + ([ART_DANG[u]] if u in ART_DANG else [])
+for k_, v_ in LM_OLD.items():  # giữ ngày cũ của trang tạm không đưa vào sitemap (noindex), để sau này mở lại không bị đổi ngày
+    LM_NEW.setdefault(k_, v_)
 with open(LM_PATH, "w", encoding="utf-8") as f:
     f.write("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v)}" for k, v in sorted(LM_NEW.items())) + "\n}\n")
 sitemap_xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
