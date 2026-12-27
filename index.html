@@ -44,7 +44,7 @@
   "sameAs": ["https://www.facebook.com/cameragiamsatmanhoanh", "https://www.google.com/maps/place/?q=place_id:ChIJjRUtEgCtNDER9FW8hByg1TY"]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=optional" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=optional" rel="stylesheet"></noscript>
 <style>
   :root{
     --red:#c8102e; --red-dark:#9e0b23; --ink:#1d1d1f; --muted:#5f6368;
@@ -337,6 +337,7 @@
   @media (min-width:1024px){
     .qc.on{display:block}
     .qc-bar{background:var(--red);color:#fff;font-size:14px;font-weight:500}
+    @media(min-width:1024px){.qc-bar{display:block;min-height:40px}.qc-bar:not(.on){background:transparent}}
     .qc-bar .wrap{display:flex;justify-content:center;align-items:center;gap:18px;padding-top:9px;padding-bottom:9px}
     .qc-bar a{font-weight:700;text-decoration:underline}
     .qc-b{padding:28px 0 8px}
@@ -828,7 +829,7 @@ function renderGrid(active){
   const e=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   document.getElementById("grid").innerHTML = list.map(p=>{
     const cat = CATS.find(c=>c.id===p.cat);
-    const media = p.img ? `<img src="${p.img}" alt="${e(p.name)} – Mạnh Oanh Tuyên Quang" loading="lazy">` : svg(ICON(p.cat));
+    const media = p.img ? `<img src="${p.img}" alt="${e(p.name)} – Mạnh Oanh Tuyên Quang" width="400" height="300" loading="lazy">` : svg(ICON(p.cat));
     return `<article class="card">
       <div class="thumb amy-pick" data-k="${p.k}" tabindex="0" role="button" aria-label="Xem ${e(p.name)}">${media}<span class="tag">${cat.name}</span></div>
       <div class="card-body">
