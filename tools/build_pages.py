@@ -299,7 +299,8 @@ for it in items:
         {"@type": "ListItem", "position": 2, "name": it["group"], "item": it["cat_url"]},
         {"@type": "ListItem", "position": 3, "name": it["name"], "item": it["url"]}]}
     FP[it["url"]] = fp(title, desc, it["img"], body.split("<h2>Sản phẩm cùng loại</h2>")[0], json.dumps(prod, ensure_ascii=False, sort_keys=True))
-    write(f"sp/{it['slug']}/index.html", page(title, desc, it["url"], body, it["img"], [prod, crumb, BUSINESS], robots="" if indexable(it) else "noindex,follow"))
+    write(f"sp/{it['slug']}/index.html", page(title, desc, it["url"], body, it["img"], ([prod] if it["img"] else []) + [crumb, BUSINESS],  # Google yêu cầu Product có ảnh; chưa có ảnh thì bỏ Product
+           robots="" if indexable(it) else "noindex,follow"))
 
 # ---- trang danh mục ----
 cats_html = []
