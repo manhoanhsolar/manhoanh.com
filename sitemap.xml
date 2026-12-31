@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://manhoanh.com/</loc><lastmod>2026-12-31</lastmod></url>
-<url><loc>https://manhoanh.com/danh-muc/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://manhoanh.com/danh-muc/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://manhoanh.com/tu-van/</loc><lastmod>2026-12-31</lastmod></url>
-<url><loc>https://manhoanh.com/gioi-thieu/</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://manhoanh.com/gioi-thieu/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://manhoanh.com/may-tinh-tuyen-quang/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://manhoanh.com/camera-giam-sat-tuyen-quang/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://manhoanh.com/may-in-tuyen-quang/</loc><lastmod>2026-12-14</lastmod></url>
@@ -68,7 +68,7 @@
 <url><loc>https://manhoanh.com/danh-muc/may-tinh-linh-kien-mang/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://manhoanh.com/danh-muc/phan-mem/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://manhoanh.com/danh-muc/cap-mang-phu-kien/</loc><lastmod>2026-12-14</lastmod></url>
-<url><loc>https://manhoanh.com/danh-muc/cap-mang/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://manhoanh.com/danh-muc/cap-mang/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://manhoanh.com/danh-muc/card-mang-bluetooth/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://manhoanh.com/danh-muc/cap-hdmi/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://manhoanh.com/danh-muc/phu-kien/</loc><lastmod>2026-12-14</lastmod></url>
@@ -1353,5 +1353,6 @@
 <url><loc>https://manhoanh.com/sp/o-cung-ssd-cusu-c300-256gb-sata-iii-2-5-inch-oc-cusu-c300-256gb/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://manhoanh.com/sp/o-cung-ssd-colorful-512gb-sata-iii-2-5-inch-oc-colorful-ssd-512gb/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://manhoanh.com/sp/o-cung-ssd-hiksemi-wave-128gb-sata-iii-2-5-inch-oc-hiksemi-wave-128gb/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://manhoanh.com/sp/cap-mang-hikvision-cat6-utp-24awg-305m-ds-1ln6uzg0-mau-xam-oc-hikvision-cat6-utp-ds-1ln6uzg0/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://manhoanh.com/lap-camera-tai-tuyen-quang/</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>
