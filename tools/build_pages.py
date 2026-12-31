@@ -473,7 +473,7 @@ HUBS = [
  ("cap-mang-tuyen-quang", "Cáp mạng Tuyên Quang – Cat5e, Cat6, Cat6A và cáp camera",
   "Mạnh Oanh là đại lý cáp mạng Việt Hàn tại Tuyên Quang, phân phối LS-DVH, CAVIHAN và LEAD CABLE: Cat5e, Cat6, Cat6E, Cat6A, cáp camera và cáp ngoài trời. Model Việt Hàn công bố ruột dẫn đồng nguyên chất; một số cáp FTP có sợi tiếp mát CCA. Bán buôn, bán lẻ, giao hàng Tuyên Quang và tỉnh lân cận.",
   ["Tư vấn cáp mạng theo chuẩn Cat5e, Cat6, Cat6A và yêu cầu của từng công trình.", "Có lựa chọn cáp lõi đồng nguyên chất và CCA; kiểm tra đúng vật liệu lõi theo từng mã hàng.", "Tư vấn quy cách cuộn 100m, thùng 305m và phương án cấp hàng theo khối lượng thi công.", "Phục vụ khách mua lẻ, thợ thi công, cửa hàng, đại lý và đơn vị triển khai camera – mạng LAN.", "Giao hàng tại Tuyên Quang và các tỉnh lân cận; trao đổi trước về số lượng và lịch giao."],
-  lambda it: (it["key"].startswith("pk-") and re.search(r"\bcáp mạng\b", it["name"], re.I)) or it["key"].startswith("vh-"),
+  lambda it: (it["key"].startswith(("pk-", "oc-")) and re.search(r"\bcáp mạng\b", it["name"], re.I)) or it["key"].startswith("vh-"),
   ["chon-cap-mang-cat5e-cat6-cat6a"]),
  ("the-nho-tuyen-quang", "Thẻ nhớ Tuyên Quang – mua thẻ nhớ microSD HIKSEMI, SanDisk",
   "Mua thẻ nhớ ở Tuyên Quang: thẻ microSD HIKSEMI 32GB, 64GB, 128GB, SanDisk Ultra 64GB, 256GB, TeamGroup 64GB, CUSU 64GB cho camera Wi-Fi, camera hành trình, điện thoại tại Mạnh Oanh, Số 38 Quang Trung. Gọi/Zalo 0987 576 188 hỏi giá.",
