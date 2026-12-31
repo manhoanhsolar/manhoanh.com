@@ -60,22 +60,23 @@
   ]
  },
  {
-  "id": "hikvision-cat6-utp-ds-1ln6uzg0",
-  "n": "Cáp mạng Hikvision Cat6 UTP 24AWG 305m DS-1LN6UZG0 màu xám",
+  "id": "hikvision-cat6-utp-ds-1ln6uzc0",
+  "n": "Cáp mạng Hikvision Cat6 UTP 24AWG 305m DS-1LN6UZC0 màu xám",
   "g": "Cáp mạng",
   "sec": "Phụ kiện điện tử",
   "i": "hikvision-cat6-utp-ds-1ln6uzg0.webp",
-  "s": "DS-1LN6UZG0",
+  "s": "DS-1LN6UZC0",
   "d": [
    "Thương hiệu: Hikvision",
-   "Model: DS-1LN6UZG0 – CAT6 (GREY), vỏ màu xám",
+   "Model: DS-1LN6UZC0 – CAT6 (GREY), vỏ màu xám",
    "Chuẩn cáp: U/UTP Cat6, 4 đôi (4P), 24AWG",
    "Ruột dẫn: đồng không oxy (Oxygen-free Copper) theo bao bì",
    "Vỏ cáp: PVC",
    "Chiều dài: 305m/thùng",
    "Tiêu chuẩn ghi trên nhãn: ANSI/TIA-568.2-E; EN 50575:2014+A1:2016, phản ứng cháy Fca; CE",
    "Bao bì ghi: hỗ trợ PoE, cấp nguồn 8 lõi, dải nhiệt độ rộng",
-   "Xuất xứ: Trung Quốc (Made in China, theo nhãn thùng)"
+   "Xuất xứ: Trung Quốc (Made in China, theo nhãn thùng)",
+   "Mã vật tư (Material Code): 307400660"
   ]
  }
 ]
