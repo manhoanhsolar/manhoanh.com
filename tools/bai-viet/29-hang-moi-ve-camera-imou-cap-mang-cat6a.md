@@ -1,8 +1,8 @@
-title: Hàng mới về cuối năm: camera Imou và cáp mạng LS-DVH Cat6A tại Tuyên Quang
-desc: Mạnh Oanh Tuyên Quang nhập thêm camera Wi-Fi Imou và cáp mạng LS-DVH Cat6A FTP 23AWG cuối năm 2026. Xem ảnh hàng thực tế, các mẫu Imou và cách chọn camera, cáp mạng.
+title: Hàng mới về cuối năm: camera Imou, cáp mạng LS-DVH Cat6A, Hikvision Cat6 tại Tuyên Quang
+desc: Mạnh Oanh Tuyên Quang nhập thêm camera Wi-Fi Imou, cáp mạng LS-DVH Cat6A FTP 23AWG và Hikvision Cat6 UTP cuối năm 2026. Xem ảnh hàng thực tế, các mẫu Imou và cách chọn camera, cáp mạng.
 cats: camera-imou-wi-fi, cap-mang, cap-mang-phu-kien
 ---
-Những ngày cuối năm 2026, cửa hàng **Mạnh Oanh** tại 38 Quang Trung, Tuyên Quang vừa nhận thêm hàng **camera Wi-Fi Imou** và **cáp mạng LS-DVH Cat6A FTP 23AWG**, chuẩn bị cho mùa lắp đặt camera, mạng Internet trước Tết.
+Những ngày cuối năm 2026, cửa hàng **Mạnh Oanh** tại 38 Quang Trung, Tuyên Quang vừa nhận thêm hàng **camera Wi-Fi Imou**, **cáp mạng LS-DVH Cat6A FTP 23AWG** và **cáp mạng Hikvision Cat6 UTP**, chuẩn bị cho mùa lắp đặt camera, mạng Internet trước Tết.
 
 ![Thùng camera Imou mới về tại cửa hàng Mạnh Oanh, 38 Quang Trung, Tuyên Quang](/anh-tu-van/hang-moi-ve-camera-imou-tuyen-quang.webp)
 
@@ -32,6 +32,12 @@ Mẫu và số lượng có sẵn thay đổi theo từng đợt hàng, anh ch�
 ![Thùng cáp mạng LS-DVH Cat6A FTP 23AWG 305m tại cửa hàng Mạnh Oanh Tuyên Quang](/anh-tu-van/cap-mang-ls-dvh-cat6a-ftp-23awg-thuc-te.webp)
 
 Cáp [LS-DVH Cat6A FTP 23AWG](/sp/ls-dvh-cat-6a-ftp-23awg-vh-lsdvh-6a-ftp23/) do Việt Hàn sản xuất tại Việt Nam, đóng thùng **305m**. Cáp có lớp chống nhiễu FTP, phù hợp đi dây cố định trong tường, trần, tủ mạng cho văn phòng, nhà nhiều tầng, hệ thống camera IP. Đây cũng là loại cáp Mạnh Oanh dùng trong công trình [thi công hệ thống mạng, Wi-Fi 7](/tu-van/thi-cong-he-thong-mang-wifi-7-tuyen-quang/) gần đây.
+
+## Cáp mạng Hikvision Cat6 UTP 24AWG
+
+![Thùng cáp mạng Hikvision Cat6 UTP 305m màu xám tại cửa hàng Mạnh Oanh Tuyên Quang](/anh-tu-van/cap-mang-hikvision-cat6-utp-thuc-te.webp)
+
+Cáp [Hikvision Cat6 UTP 24AWG DS-1LN6UZG0](/sp/cap-mang-hikvision-cat6-utp-24awg-305m-ds-1ln6uzg0-mau-xam-oc-hikvision-cat6-utp-ds-1ln6uzg0/) màu xám, thùng **305m**, ruột đồng không oxy theo bao bì, vỏ PVC, bao bì ghi hỗ trợ PoE. Loại cáp không bọc chống nhiễu (UTP) này phù hợp đi dây trong nhà cho camera IP, Wi-Fi, máy tính văn phòng khi tuyến cáp không đi sát đường điện.
 
 Chưa biết nên chọn Cat5e, Cat6 hay Cat6A? Xem bài [chọn cáp mạng Cat5e, Cat6, Cat6A](/tu-van/chon-cap-mang-cat5e-cat6-cat6a/) và các loại cáp tại trang [cáp mạng Tuyên Quang](/cap-mang-tuyen-quang/).
 
