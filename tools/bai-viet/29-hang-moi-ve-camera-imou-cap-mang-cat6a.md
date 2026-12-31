@@ -37,7 +37,7 @@ Cáp [LS-DVH Cat6A FTP 23AWG](/sp/ls-dvh-cat-6a-ftp-23awg-vh-lsdvh-6a-ftp23/) do
 
 ![Thùng cáp mạng Hikvision Cat6 UTP 305m màu xám tại cửa hàng Mạnh Oanh Tuyên Quang](/anh-tu-van/cap-mang-hikvision-cat6-utp-thuc-te.webp)
 
-Cáp [Hikvision Cat6 UTP 24AWG DS-1LN6UZG0](/sp/cap-mang-hikvision-cat6-utp-24awg-305m-ds-1ln6uzg0-mau-xam-oc-hikvision-cat6-utp-ds-1ln6uzg0/) màu xám, thùng **305m**, ruột đồng không oxy theo bao bì, vỏ PVC, bao bì ghi hỗ trợ PoE. Loại cáp không bọc chống nhiễu (UTP) này phù hợp đi dây trong nhà cho camera IP, Wi-Fi, máy tính văn phòng khi tuyến cáp không đi sát đường điện.
+Cáp [Hikvision Cat6 UTP 24AWG DS-1LN6UZC0](/sp/cap-mang-hikvision-cat6-utp-24awg-305m-ds-1ln6uzc0-mau-xam-oc-hikvision-cat6-utp-ds-1ln6uzc0/) màu xám, thùng **305m**, ruột đồng không oxy theo bao bì, vỏ PVC, bao bì ghi hỗ trợ PoE. Loại cáp không bọc chống nhiễu (UTP) này phù hợp đi dây trong nhà cho camera IP, Wi-Fi, máy tính văn phòng khi tuyến cáp không đi sát đường điện.
 
 Chưa biết nên chọn Cat5e, Cat6 hay Cat6A? Xem bài [chọn cáp mạng Cat5e, Cat6, Cat6A](/tu-van/chon-cap-mang-cat5e-cat6-cat6a/) và các loại cáp tại trang [cáp mạng Tuyên Quang](/cap-mang-tuyen-quang/).
 
