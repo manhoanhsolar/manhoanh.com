@@ -398,6 +398,8 @@ if os.path.isdir(AD):
 ART_CSS = "<style>.art{background:#fff;border:1px solid #eee;border-radius:16px;padding:24px 28px;max-width:820px}.art p,.art li{font-size:16.5px}.art h2{margin-top:28px}table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}table.t th,table.t td{border:1px solid #e5e5e5;padding:8px;text-align:left}table.t th{background:#f6f6f6}.cta{background:#fff5f6;border:1px solid #f3c4cb;border-radius:12px;padding:16px;margin:22px 0}</style>"
 bycat = {}
 for it in items: bycat.setdefault(it["cat_slug"], []).append(it)
+# Bài mới nhất lên đầu (theo ngày đăng; cùng ngày thì bài số lớn hơn lên trước).
+ARTS_NEW = [arts[i] for i in sorted(range(len(arts)), key=lambda i: (arts[i]["dang"], i), reverse=True)]
 for a in arts:
     url = f"{SITE}/tu-van/{a['slug']}/"
     rel = []
@@ -405,7 +407,8 @@ for a in arts:
         pool = sorted(bycat.get(c, []), key=lambda x: (not x["img"], not x["price"]))
         rel += pool[:3]
     rel = rel[:8]
-    others = "".join(f'<li><a href="/tu-van/{o["slug"]}/">{E(o["title"])}</a></li>' for o in arts if o is not a)
+    a["thumb"] = a["img"] or next((x["img"] for x in rel if x["img"]), None) or "/mat-tien-manh-oanh.jpg"
+    others = "".join(f'<li><a href="/tu-van/{o["slug"]}/">{E(o["title"])}</a></li>' for o in ARTS_NEW if o is not a)
     catl = " · ".join(f'<a href="/danh-muc/{c}/">{E(bycat[c][0]["group"])}</a>' for c in a["cats"] if c in bycat)
     body = f"""{ART_CSS}<div class="crumb"><a href="/">Trang chủ</a> › <a href="/tu-van/">Tư vấn</a> › {E(a['title'])}</div>
 <article class="art"><h1>{E(a['title'])}</h1><div class="note">Mạnh Oanh Tuyên Quang · Đăng ngày {datetime.date.fromisoformat(a['dang']).strftime('%d/%m/%Y')}{(' · Cập nhật ' + datetime.date.fromisoformat(a['sua']).strftime('%d/%m/%Y')) if a['sua'] != a['dang'] else ''}</div>
@@ -425,20 +428,25 @@ for a in arts:
               {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}]
     write(f"tu-van/{a['slug']}/index.html", page(a["title"] + " | Mạnh Oanh", a["desc"], url, body, (SITE + a["img"]) if a["img"] else "", ld).replace('content="product"', 'content="article"'))
 if arts:
-    lst = "".join(f'<li><a href="/tu-van/{a["slug"]}/"><b>{E(a["title"])}</b></a><br><span class="note">{E(a["desc"])}</span></li>' for a in arts)
+    TV_CSS = "<style>.tv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tv-card{display:block;background:#fff;border:1px solid #eee;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}.tv-card img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;background:#f4f4f4}.tv-card .tv-t{padding:12px 14px 14px}.tv-card b{display:block;color:#c8102e;margin-bottom:6px;line-height:1.35}.tv-card span{display:block;font-size:14px;color:#666}.tv-card em{display:block;font-style:normal;font-size:12.5px;color:#999;margin-bottom:4px}@media(max-width:860px){.tv-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.tv-grid{grid-template-columns:1fr}}</style>"
+    def tvcard(a):
+        d = datetime.date.fromisoformat(a["dang"]).strftime("%d/%m/%Y")
+        return (f'<a class="tv-card" href="/tu-van/{a["slug"]}/"><img src="{E(a["thumb"])}" alt="{E(a["title"])}" width="400" height="300" loading="lazy">'
+                f'<div class="tv-t"><em>{d}</em><b>{E(a["title"])}</b><span>{E(a["desc"][:120])}…</span></div></a>')
+    lst = "".join(tvcard(a) for a in ARTS_NEW)
     write("tu-van/index.html", page("Tin tức, tư vấn chọn thiết bị | Mạnh Oanh Tuyên Quang",
           "Bài tư vấn của Mạnh Oanh Tuyên Quang: điện mặt trời, camera giám sát, máy in, máy chiếu, định vị GPS.", SITE + "/tu-van/",
-          f'<div class="crumb"><a href="/">Trang chủ</a> › Tin tức</div><h1>Tin tức, tư vấn chọn thiết bị</h1><ul class="sp" style="font-size:16px">{lst}</ul>', "", [
+          f'<div class="crumb"><a href="/">Trang chủ</a> › Tin tức</div><h1>Tin tức, tư vấn chọn thiết bị</h1>{TV_CSS}<div class="tv-grid">{lst}</div>', "", [
           {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Tin tức, tư vấn chọn thiết bị", "url": SITE + "/tu-van/", "inLanguage": "vi-VN",
            "isPartOf": {"@type": "WebSite", "name": "Mạnh Oanh", "url": SITE + "/"}, "about": {"@id": BIZ_ID},
-           "hasPart": [{"@type": "Article", "headline": a["title"], "url": f"{SITE}/tu-van/{a['slug']}/"} for a in arts]},
+           "hasPart": [{"@type": "Article", "headline": a["title"], "url": f"{SITE}/tu-van/{a['slug']}/"} for a in ARTS_NEW]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": SITE + "/"},
               {"@type": "ListItem", "position": 2, "name": "Tư vấn", "item": SITE + "/tu-van/"}]}]))
-    cards = "".join(f'<a class="tv-card" href="/tu-van/{a["slug"]}/"><b>{E(a["title"])}</b><span>{E(a["desc"][:120])}…</span></a>' for a in arts)
+    cards = lst
     ip = os.path.join(OUT, "index.html"); h = open(ip, encoding="utf-8").read()
     sec = f"""<section id="tu-van"><div class="wrap"><div class="sec-head"><h2>Tin tức, tư vấn</h2><p>Thông tin mới và kinh nghiệm chọn thiết bị từ kỹ thuật Mạnh Oanh. <a href="/tu-van/">Xem tất cả bài viết</a></p></div>
-<style>.tv-grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}}.tv-card{{display:block;background:#fff;border:1px solid #eee;border-radius:14px;padding:16px;text-decoration:none;color:inherit}}.tv-card b{{display:block;color:#c8102e;margin-bottom:6px;line-height:1.35}}.tv-card span{{font-size:14px;color:#666}}@media(max-width:860px){{.tv-grid{{grid-template-columns:1fr}}}}</style>
+{TV_CSS}
 <div class="tv-grid">{cards}</div></div></section>"""
     open(ip, "w", encoding="utf-8").write(h.replace("<!--TU-VAN-->", sec))
 
