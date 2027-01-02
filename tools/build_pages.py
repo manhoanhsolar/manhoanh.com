@@ -698,3 +698,18 @@ Khu vực phục vụ: lắp đặt tận nơi tại tỉnh Tuyên Quang; khách
 """)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 print(f"Đã tạo {len(items)} trang sản phẩm, {len(cats_html)} trang danh mục, {len(arts)} bài tư vấn, sitemap {len(urls)} địa chỉ.")
+
+# ---- Thẻ Google (gtag.js) cho Google Ads: chèn vào mọi trang HTML của bản build ----
+# Chèn sau khi tính lastmod nên không làm đổi ngày cập nhật của trang.
+GTAG_ID = "G-W6K2VKBKEZ"
+GTAG = (f'<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id={GTAG_ID}"></script>'
+        f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GTAG_ID}');</script>")
+_n_gtag = 0
+for dirpath, _dirs, filenames in os.walk(OUT):
+    for fn in filenames:
+        if not fn.endswith(".html"): continue
+        p_ = os.path.join(dirpath, fn)
+        s_ = open(p_, encoding="utf-8").read()
+        if "googletagmanager.com/gtag/js" in s_ or "</head>" not in s_: continue
+        open(p_, "w", encoding="utf-8").write(s_.replace("</head>", GTAG + "</head>", 1)); _n_gtag += 1
+print(f"Đã chèn thẻ Google {GTAG_ID} vào {_n_gtag} trang.")
